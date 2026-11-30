@@ -869,12 +869,12 @@ export const mediaItems: MediaItem[] = [
     musicUrl: getMediaUrl("消散对白 杜宣达.mp3"),
   },
   {
-    id: "mmxchsn-lkerlinke",
+    id: "mmxchsn-linning",
     title: "满目星辰皆是你",
-    imageUrl: getMediaUrl("满目星辰皆是你 LKer林柯.jpg"),
-    author: "LKer林柯",
-    lyricsUrl: getMediaUrl("满目星辰皆是你 LKer林柯.lrc"),
-    musicUrl: getMediaUrl("满目星辰皆是你 LKer林柯.mp3"),
+    imageUrl: getMediaUrl("满目星辰皆是你 林宁.jpg"),
+    author: "林宁", // 改名
+    lyricsUrl: getMediaUrl("满目星辰皆是你 林宁.lrc"),
+    musicUrl: getMediaUrl("满目星辰皆是你 林宁.mp3"),
   },
   {
     id: "bg-ndshj",
