@@ -47,7 +47,7 @@ export const batch06: Record<string, MediaThemePreset> = {
         ],
         lyricsIcons: ['Sparkles', 'Wind', 'Clock'],
     },
-    'mmxchsn-lkerlinke': {
+    'mmxchsn-linning': {
         name: '星河皆你',
         description: '浩瀚星河里，每一粒光都是你。',
         palette: ['#070b1a', '#101a38', '#1f3160', '#3f5a92', '#e6c56a', '#eef2fa'],
