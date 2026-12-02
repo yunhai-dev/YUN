@@ -55,17 +55,39 @@ const FPS_CAP_OPTIONS: Array<{value: PlayerFpsCap; label: string}> = [
     {value: 30, label: '30 fps'},
 ];
 
-const SettingRow = ({label, description, children}: {
-    label: string;
-    description?: string;
+const optionGrid = 'grid grid-cols-3 gap-0.5 rounded-lg border border-white/10 bg-white/5 p-0.5';
+const focusOutline = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300';
+
+const OptionButton = ({selected, onClick, children}: {
+    selected: boolean;
+    onClick: () => void;
     children: React.ReactNode;
 }) => (
-    <div className="flex items-center justify-between gap-4 py-3">
+    <button
+        type="button"
+        aria-pressed={selected}
+        onClick={onClick}
+        className={cn(
+            'min-h-7 rounded-md px-1 text-xs text-white/65 transition-colors hover:bg-white/8 hover:text-white',
+            'aria-pressed:bg-violet-300/15 aria-pressed:text-violet-100 aria-pressed:ring-1 aria-pressed:ring-violet-300/25 aria-pressed:ring-inset',
+            focusOutline,
+        )}
+    >
+        {children}
+    </button>
+);
+
+const SettingRow = ({label, description, children}: {
+    label: string;
+    description: string;
+    children: React.ReactNode;
+}) => (
+    <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-            <p className="text-sm text-white/85">{label}</p>
-            {description ? <p className="mt-0.5 text-[11px] leading-4 text-white/40">{description}</p> : null}
+            <p className="text-[13px] leading-4 font-medium text-white/90">{label}</p>
+            <p className="mt-0.5 text-[11px] leading-4 text-white/55">{description}</p>
         </div>
-        <div className="shrink-0">{children}</div>
+        {children}
     </div>
 );
 
@@ -76,22 +98,20 @@ const Toggle = ({active, label, onToggle}: {active: boolean; label: string; onTo
         aria-checked={active}
         aria-label={label}
         onClick={onToggle}
-        className={cn(
-            'relative h-5 w-9 rounded-full transition-colors',
-            active ? 'bg-white' : 'bg-white/20',
-        )}
+        className={cn('group relative inline-flex h-7 w-10 shrink-0 items-center rounded-full', focusOutline)}
     >
+        <span className="absolute inset-x-0 h-5 rounded-full border border-white/15 bg-white/10 transition-colors group-aria-checked:border-violet-300/65 group-aria-checked:bg-violet-300/45"/>
         <span
-            className={cn(
-                'absolute top-0.5 h-4 w-4 rounded-full transition-transform',
-                active ? 'translate-x-[18px] bg-black' : 'translate-x-0.5 bg-white/70',
-            )}
+            className="absolute left-1 size-3 rounded-full bg-white/65 shadow-sm transition-[translate,background-color] group-aria-checked:translate-x-5 group-aria-checked:bg-white motion-reduce:transition-none"
         />
     </button>
 );
 
-const SectionTitle = ({children}: {children: React.ReactNode}) => (
-    <h3 className="mt-5 mb-1 text-[11px] font-medium uppercase tracking-[0.22em] text-white/35">{children}</h3>
+const SettingsSection = ({title, children}: {title: string; children: React.ReactNode}) => (
+    <section className="grid gap-1.5 border-t border-white/10 pt-2.5">
+        <h3 className="text-[11px] leading-4 font-semibold tracking-wider text-white/55">{title}</h3>
+        {children}
+    </section>
 );
 
 /**
@@ -114,182 +134,150 @@ export const PlayerSettingsPanel = ({prefs, mode, onChange, onModeChange, onClos
                 role="dialog"
                 aria-modal="true"
                 aria-label="播放器设置"
-                className="absolute inset-y-3 right-3 flex w-[min(20rem,86vw)] flex-col overflow-y-auto rounded-2xl border border-white/10 bg-black/60 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.5)] backdrop-blur-2xl md:inset-y-4 md:right-4"
+                className="absolute inset-y-3 right-3 w-[min(20rem,calc(100vw-1.5rem))] space-y-2.5 overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-zinc-950/90 px-3 py-2.5 shadow-xl backdrop-blur-2xl md:inset-y-4 md:right-4"
                 onClick={event => event.stopPropagation()}
             >
                 <header className="flex items-center justify-between">
-                    <h2 className="text-base font-semibold tracking-wide text-white">播放器设置</h2>
+                    <h2 className="text-sm font-semibold text-white">播放器设置</h2>
                     <button
+                        type="button"
                         onClick={onClose}
-                        className="flex h-8 w-8 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+                        className={cn('grid size-7 place-items-center rounded-md text-white/65 transition-colors hover:bg-white/10 hover:text-white', focusOutline)}
                         title="关闭"
                         aria-label="关闭设置"
                     >
-                        <X size={18}/>
+                        <X size={16}/>
                     </button>
                 </header>
 
-                <SectionTitle>歌词样式</SectionTitle>
-                <div className="grid grid-cols-3 gap-1 rounded-xl border border-white/15 bg-white/5 p-1">
-                    {STYLE_OPTIONS.map(item => (
-                        <button
-                            key={item.id}
-                            onClick={() => onModeChange(item.id)}
-                            aria-pressed={mode === item.id}
-                            className={cn(
-                                'rounded-lg px-1.5 py-1.5 text-[11px] tracking-[0.08em] transition-colors',
-                                mode === item.id ? 'bg-white text-black' : 'text-white/60 hover:text-white',
-                            )}
-                        >
-                            {item.label}
-                        </button>
-                    ))}
-                </div>
+                <SettingsSection title="歌词样式">
+                    <div className={optionGrid}>
+                        {STYLE_OPTIONS.map(item => (
+                            <OptionButton key={item.id} selected={mode === item.id} onClick={() => onModeChange(item.id)}>
+                                {item.label}
+                            </OptionButton>
+                        ))}
+                    </div>
+                </SettingsSection>
 
-                <SectionTitle>背景</SectionTitle>
-                <div className="grid grid-cols-3 gap-1 rounded-xl border border-white/15 bg-white/5 p-1">
-                    {BACKGROUND_TYPE_OPTIONS.map(item => (
-                        <button
-                            key={item.type}
-                            onClick={() => onChange({backgroundType: item.type})}
-                            aria-pressed={prefs.backgroundType === item.type}
-                            className={cn(
-                                'rounded-lg px-1.5 py-1.5 text-[11px] tracking-[0.08em] transition-colors',
-                                prefs.backgroundType === item.type ? 'bg-white text-black' : 'text-white/60 hover:text-white',
-                            )}
-                        >
-                            {item.label}
-                        </button>
-                    ))}
-                </div>
-                {prefs.backgroundType === 'latent' && (
-                    <div className="mt-3">
-                        <p className="mb-1.5 text-[11px] text-white/45">隐现图层</p>
-                        <div className="flex items-center rounded-full border border-white/15 bg-white/5 p-1">
-                            {BACKGROUND_OPTIONS.map(item => (
-                                <button
-                                    key={item.id}
-                                    onClick={() => onChange({backgroundMode: item.id})}
-                                    aria-pressed={prefs.backgroundMode === item.id}
-                                    className={cn(
-                                        'flex-1 rounded-full px-2 py-1.5 text-[11px] transition-colors',
-                                        prefs.backgroundMode === item.id
-                                            ? 'bg-white text-black'
-                                            : 'text-white/60 hover:text-white',
-                                    )}
-                                >
+                <SettingsSection title="背景">
+                    <div className={optionGrid}>
+                        {BACKGROUND_TYPE_OPTIONS.map(item => (
+                            <OptionButton key={item.type} selected={prefs.backgroundType === item.type} onClick={() => onChange({backgroundType: item.type})}>
+                                {item.label}
+                            </OptionButton>
+                        ))}
+                    </div>
+                    {prefs.backgroundType === 'latent' && (
+                        <div className="grid gap-1">
+                            <p className="text-[11px] leading-4 text-white/55">隐现图层</p>
+                            <div className={optionGrid}>
+                                {BACKGROUND_OPTIONS.map(item => (
+                                    <OptionButton key={item.id} selected={prefs.backgroundMode === item.id} onClick={() => onChange({backgroundMode: item.id})}>
+                                        {item.label}
+                                    </OptionButton>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                    {prefs.backgroundType === 'url' && (
+                        <div className="grid gap-1">
+                            <input
+                                type="url"
+                                value={prefs.urlBackgroundUrl}
+                                onChange={event => onChange({urlBackgroundUrl: event.target.value})}
+                                placeholder="https://example.com/"
+                                aria-label="嵌入网址"
+                                className={cn('w-full rounded-md border border-white/10 bg-white/5 px-2 py-1.5 text-xs text-white/90 placeholder:text-white/40', focusOutline)}
+                            />
+                            <p className="text-[11px] leading-4 text-white/55">只支持 http(s) 页面，且站点需允许 iframe 嵌入。</p>
+                        </div>
+                    )}
+                    <SettingRow label="背景动效" description="关闭后当前背景保持静止">
+                        <Toggle
+                            active={prefs.backgroundMotion}
+                            label="背景动效"
+                            onToggle={() => onChange({backgroundMotion: !prefs.backgroundMotion})}
+                        />
+                    </SettingRow>
+                </SettingsSection>
+
+                <SettingsSection title="性能与画质">
+                    <div className="grid gap-1">
+                        <p className="text-[11px] leading-4 text-white/55">特效渲染分辨率（调低可显著降低 GPU 占用）</p>
+                        <div className={optionGrid}>
+                            {RENDER_SCALE_OPTIONS.map(item => (
+                                <OptionButton key={item.value} selected={prefs.renderScale === item.value} onClick={() => onChange({renderScale: item.value})}>
                                     {item.label}
-                                </button>
+                                </OptionButton>
                             ))}
                         </div>
                     </div>
-                )}
-                {prefs.backgroundType === 'url' && (
-                    <div className="mt-3">
-                        <input
-                            type="url"
-                            value={prefs.urlBackgroundUrl}
-                            onChange={event => onChange({urlBackgroundUrl: event.target.value})}
-                            placeholder="https://example.com/"
-                            aria-label="嵌入网址"
-                            className="w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs text-white/85 transition-colors outline-none placeholder:text-white/30 focus:border-white/30"
+                    <div className="grid gap-1">
+                        <p className="text-[11px] leading-4 text-white/55">特效帧率上限（限帧可降低高刷屏上的 GPU 占用）</p>
+                        <div className={optionGrid}>
+                            {FPS_CAP_OPTIONS.map(item => (
+                                <OptionButton key={item.value} selected={prefs.fpsCap === item.value} onClick={() => onChange({fpsCap: item.value})}>
+                                    {item.label}
+                                </OptionButton>
+                            ))}
+                        </div>
+                    </div>
+                </SettingsSection>
+
+                <SettingsSection title="歌词">
+                    <SettingRow label="底部字幕" description="在播放器上方显示当前歌词行">
+                        <Toggle
+                            active={prefs.subtitle}
+                            label="底部字幕"
+                            onToggle={() => onChange({subtitle: !prefs.subtitle})}
                         />
-                        <p className="mt-1.5 text-[11px] leading-4 text-white/40">只支持 http(s) 页面，且站点需允许 iframe 嵌入。</p>
-                    </div>
-                )}
-                <SettingRow label="背景动效" description="关闭后当前背景保持静止">
-                    <Toggle
-                        active={prefs.backgroundMotion}
-                        label="背景动效"
-                        onToggle={() => onChange({backgroundMotion: !prefs.backgroundMotion})}
-                    />
-                </SettingRow>
+                    </SettingRow>
+                </SettingsSection>
 
-                <SectionTitle>性能与画质</SectionTitle>
-                <div className="mt-1">
-                    <p className="mb-1.5 text-[11px] text-white/45">特效渲染分辨率（调低可显著降低 GPU 占用）</p>
-                    <div className="flex items-center rounded-full border border-white/15 bg-white/5 p-1">
-                        {RENDER_SCALE_OPTIONS.map(item => (
-                            <button
-                                key={item.value}
-                                onClick={() => onChange({renderScale: item.value})}
-                                aria-pressed={prefs.renderScale === item.value}
-                                className={cn(
-                                    'flex-1 rounded-full px-2 py-1.5 text-[11px] transition-colors',
-                                    prefs.renderScale === item.value
-                                        ? 'bg-white text-black'
-                                        : 'text-white/60 hover:text-white',
-                                )}
-                            >
-                                {item.label}
-                            </button>
-                        ))}
+                <SettingsSection title="播放">
+                    <SettingRow label="智能过渡" description="自动连播时，在歌曲末尾与下一首交叉淡化">
+                        <Toggle
+                            active={prefs.smartTransition}
+                            label="智能过渡"
+                            onToggle={() => onChange({smartTransition: !prefs.smartTransition})}
+                        />
+                    </SettingRow>
+                    <div className={cn('grid gap-0.5', !prefs.smartTransition && 'opacity-50')}>
+                        <div className="flex items-center justify-between gap-2 text-[11px] leading-4">
+                            <span className="text-white/55">过渡时长</span>
+                            <span className="tabular-nums text-white/75">{prefs.crossfadeSeconds} 秒</span>
+                        </div>
+                        <input
+                            type="range"
+                            min={CROSSFADE_MIN_SEC}
+                            max={CROSSFADE_MAX_SEC}
+                            step={1}
+                            value={prefs.crossfadeSeconds}
+                            disabled={!prefs.smartTransition}
+                            onChange={event => onChange({crossfadeSeconds: Number(event.target.value)})}
+                            aria-label="过渡时长"
+                            className={cn(
+                                'h-6 w-full cursor-pointer appearance-none rounded-md bg-transparent disabled:cursor-not-allowed',
+                                '[&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-white/20',
+                                '[&::-webkit-slider-thumb]:-mt-1 [&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-violet-300',
+                                '[&::-moz-range-track]:h-1 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-white/20',
+                                '[&::-moz-range-thumb]:size-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-violet-300',
+                                focusOutline,
+                            )}
+                        />
                     </div>
-                </div>
-                <div className="mt-3">
-                    <p className="mb-1.5 text-[11px] text-white/45">特效帧率上限（限帧可降低高刷屏上的 GPU 占用）</p>
-                    <div className="flex items-center rounded-full border border-white/15 bg-white/5 p-1">
-                        {FPS_CAP_OPTIONS.map(item => (
-                            <button
-                                key={item.value}
-                                onClick={() => onChange({fpsCap: item.value})}
-                                aria-pressed={prefs.fpsCap === item.value}
-                                className={cn(
-                                    'flex-1 rounded-full px-2 py-1.5 text-[11px] transition-colors',
-                                    prefs.fpsCap === item.value
-                                        ? 'bg-white text-black'
-                                        : 'text-white/60 hover:text-white',
-                                )}
-                            >
-                                {item.label}
-                            </button>
-                        ))}
-                    </div>
-                </div>
+                </SettingsSection>
 
-                <SectionTitle>歌词</SectionTitle>
-                <SettingRow label="底部字幕" description="在播放器上方显示当前歌词行">
-                    <Toggle
-                        active={prefs.subtitle}
-                        label="底部字幕"
-                        onToggle={() => onChange({subtitle: !prefs.subtitle})}
-                    />
-                </SettingRow>
-
-                <SectionTitle>智能过渡</SectionTitle>
-                <SettingRow label="智能过渡" description="自动连播时，在歌曲末尾与下一首交叉淡化">
-                    <Toggle
-                        active={prefs.smartTransition}
-                        label="智能过渡"
-                        onToggle={() => onChange({smartTransition: !prefs.smartTransition})}
-                    />
-                </SettingRow>
-                <div className={cn('pb-2', !prefs.smartTransition && 'opacity-40')}>
-                    <div className="flex items-center justify-between gap-3">
-                        <span className="text-[11px] text-white/45">过渡时长</span>
-                        <span className="text-[11px] tabular-nums text-white/70">{prefs.crossfadeSeconds} 秒</span>
-                    </div>
-                    <input
-                        type="range"
-                        min={CROSSFADE_MIN_SEC}
-                        max={CROSSFADE_MAX_SEC}
-                        step={1}
-                        value={prefs.crossfadeSeconds}
-                        disabled={!prefs.smartTransition}
-                        onChange={event => onChange({crossfadeSeconds: Number(event.target.value)})}
-                        aria-label="过渡时长"
-                        className="mt-2 h-1 w-full cursor-pointer appearance-none rounded-full bg-white/20 accent-white disabled:cursor-not-allowed [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white"
-                    />
-                </div>
-
-                <SectionTitle>控件</SectionTitle>
-                <SettingRow label="空闲自动隐藏" description="指针静止 3 秒后隐藏控件与光标">
-                    <Toggle
-                        active={prefs.autoHideChrome}
-                        label="空闲自动隐藏"
-                        onToggle={() => onChange({autoHideChrome: !prefs.autoHideChrome})}
-                    />
-                </SettingRow>
+                <SettingsSection title="控件">
+                    <SettingRow label="空闲自动隐藏" description="指针静止 3 秒后隐藏控件与光标">
+                        <Toggle
+                            active={prefs.autoHideChrome}
+                            label="空闲自动隐藏"
+                            onToggle={() => onChange({autoHideChrome: !prefs.autoHideChrome})}
+                        />
+                    </SettingRow>
+                </SettingsSection>
             </aside>
         </div>
     );
