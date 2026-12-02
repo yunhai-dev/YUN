@@ -8,7 +8,7 @@
 
 export const CROSSFADE_MIN_SEC = 1;
 export const CROSSFADE_MAX_SEC = 12;
-export const CROSSFADE_DEFAULT_SEC = 5;
+export const CROSSFADE_DEFAULT_SEC = 2;
 
 /** Coerces a stored preference to a whole number of seconds inside the supported range. */
 export const clampCrossfadeSeconds = (value: unknown): number => {

@@ -40,10 +40,10 @@ export interface PlayerPrefs {
 }
 
 export const DEFAULT_PLAYER_PREFS: PlayerPrefs = {
-    backgroundType: 'latent',
+    backgroundType: 'monet',
     backgroundMode: 'both',
     backgroundMotion: true,
-    renderScale: 1,
+    renderScale: 0.5,
     fpsCap: 60,
     urlBackgroundUrl: '',
     subtitle: true,
@@ -109,13 +109,11 @@ const hydrate = () => {
             if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
                 firstVisitPatch.backgroundMotion = false;
             }
-            // Touch / low-core devices default to single-layer mesh backdrop and 0.75x render scale
-            // to avoid dual full-screen WebGL + soft-light blend overhead.
+            // If switched to Latent, touch / low-core devices start with its lighter mesh-only mode.
             const isCoarsePointer = window.matchMedia?.('(hover: none)').matches ?? false;
             const isLowCore = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4;
             if (isCoarsePointer || isLowCore) {
                 firstVisitPatch.backgroundMode = 'mesh';
-                firstVisitPatch.renderScale = 0.75;
             }
             if (Object.keys(firstVisitPatch).length > 0) {
                 snapshot = {...snapshot, ...firstVisitPatch};

@@ -163,7 +163,7 @@ VisualizerPlayer
   - 两个常驻 `<audio>` deck 提升到 `app/media/layout.tsx`，歌曲间路由切换不再卸载音频。
   - 每路 `MediaElementSource → GainNode`，交叉点各 -3 dB（`equalPowerGains`）；元素音量保持 1，
     兼容 iOS Safari 的只读 `volume`。
-  - 自动连播且开启「智能过渡」时，在曲末 `N` 秒（默认 5，可调 1–12）启动；待机 deck 预载下一首，
+  - 自动连播且开启「智能过渡」时，在曲末 `N` 秒（默认 2，可调 1–12）启动；待机 deck 预载下一首，
     以自身 `currentTime` 为时钟，暂停/恢复不跳变；手动切歌、拖动进度、关闭开关都会取消并归零。
   - 设置面板新增开关与时长滑杆，偏好持久化到 `localStorage['folia-player-prefs']`。
   - 关闭过渡时保留原有「10 秒提示 + 到点硬切」行为。

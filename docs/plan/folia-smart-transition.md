@@ -13,7 +13,7 @@
 ### 成功标准
 
 - 开启自动连播 + 智能过渡后，歌曲末尾 `N` 秒与下一首交叉淡化，听不到明显断层。
-- 过渡时长可在 1–12 秒间调整（默认 5 秒），刷新后保留。
+- 过渡时长可在 1–12 秒间调整（默认 2 秒），刷新后保留。
 - 关闭智能过渡时，行为与现在完全一致（10 秒提示 + 到点硬切）。
 - 手动点上一首/下一首仍然直接切歌，不做过渡。
 - 过渡期间暂停、拖动进度、快速切歌都不会留下双声、静音或卡住的音量。
@@ -22,9 +22,9 @@
 
 - **只做等功率交叉淡化**，不做 BPM/响度/人声分离分析，不引入模型。
 - **只在自动连播时触发**；手动切歌直接切（沿用现有 `clearState` 语义）。
-- 设置项：开关 + 1–12 秒滑杆（默认开启、5 秒）。
+- 设置项：开关 + 1–12 秒滑杆（默认开启、2 秒）。
 - 视觉器/歌词/URL 在交叉淡化**开始时**切到下一首：路由在淡化启动的那一刻前进，下一首
-  歌词从 0 秒起就可见，不会在 5 秒的淡化里错过开头；切换本身走 View Transition 交叉
+  歌词从 0 秒起就可见，不会在淡化期间错过开头；切换本身走 View Transition 交叉
   淡化（见「视觉交接」），不做双视觉器同时挂载（旧页面的画面在交叉淡化期间是一张快照）。
 - 不实现上游的 `VisualizerStyleTransition` / `VisualizerBackgroundTransition`。
 
@@ -72,7 +72,7 @@ src/app/media/layout.tsx（服务端）
 ```ts
 export const CROSSFADE_MIN_SEC = 1;
 export const CROSSFADE_MAX_SEC = 12;
-export const CROSSFADE_DEFAULT_SEC = 5;
+export const CROSSFADE_DEFAULT_SEC = 2;
 
 export const clampCrossfadeSeconds = (value: unknown): number => {
     const n = typeof value === 'number' ? value : Number(value);
@@ -191,7 +191,7 @@ fading ──(暂停/拖动/手动切歌/关闭过渡)──> idle（取消并�
   `useAudio` 多个实例读到同一份值；保留现有 `folia-player-prefs` 键与逐项校验。
 - 新增字段：
   - `smartTransition: boolean`，默认 `true`；
-  - `crossfadeSeconds: number`，默认 `5`，读取时 `clampCrossfadeSeconds`。
+  - `crossfadeSeconds: number`，默认 `2`，读取时 `clampCrossfadeSeconds`。
 - `PlayerSettingsPanel` 新增「智能过渡」区：
   - 开关行：标题「智能过渡」，描述「自动连播时，在歌曲末尾与下一首交叉淡化」；
   - 时长行：`<input type="range" min=1 max=12 step=1>`，右侧显示「N 秒」；关闭时禁用。
@@ -234,8 +234,8 @@ fading ──(暂停/拖动/手动切歌/关闭过渡)──> idle（取消并�
 新页面要重新加载歌词 LRC、封面色板并初始化 Pixi/three 运行时，观感是「旧歌词 → 载入中 →
 新歌词」。补充三层：
 
-1. **路由随淡化开始前进**：第一版把 `advanceHandler` 放在淡化结束时，下一首歌词要等满
-   5 秒才出现，开头几行会被整段错过。现在 engine 在淡化**启动的那一帧**就互换
+1. **路由随淡化开始前进**：第一版把 `advanceHandler` 放在淡化结束时，下一首歌词要等到
+   淡化结束才出现，开头几行会被整段错过。现在 engine 在淡化**启动的那一帧**就互换
    active/standby 角色并把快照的 `trackId` 切到下一首，随即 push 路由；淡出 deck 作为待机
    继续发声。歌词从 0 秒起就在屏幕上，并与下一首的音频同步推进。`bindTrack` 在淡化期间
    跳过待机 deck 预载（那一路仍在播放），由 `completeFade` 在淡化结束时补上。
