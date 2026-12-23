@@ -43,7 +43,9 @@ export const DEFAULT_PLAYER_PREFS: PlayerPrefs = {
   backgroundType: "monet",
   backgroundMode: "both",
   backgroundMotion: true,
-  renderScale: 0.5,
+  // 0.5 turns the 1.5× Sonnet/WebGL texture density into 0.75× CSS resolution (then snapped
+  // lower), which makes lyric text visibly soft and grey; default to 1× for crisp glyphs.
+  renderScale: 1,
   fpsCap: 60,
   urlBackgroundUrl: "",
   subtitle: true,

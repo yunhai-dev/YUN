@@ -387,7 +387,7 @@ export const PlayerSettingsPanel = ({
         <SettingsSection title="性能与画质">
           <div className="grid gap-1">
             <p className="text-[11px] leading-4 text-white/55">
-              特效渲染分辨率（调低可显著降低 GPU 占用）
+              特效渲染分辨率（默认 1× 高清，文字更清晰；调低可降低 GPU 占用）
             </p>
             <div className={optionGrid}>
               {RENDER_SCALE_OPTIONS.map((item) => (

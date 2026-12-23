@@ -104,7 +104,7 @@ export const toFoliaTheme = (palette: string[], preset?: MediaTheme | null): The
     name: preset?.name ?? "YUN",
     description: preset?.description,
     backgroundColor: stageBackground(palette),
-    primaryColor: "#f2f5fb",
+    primaryColor: "#ffffff",
     accentColor,
     secondaryColor: mixHex("#c8d3e6", accentColor, 0.35),
     fontStyle: preset?.fontStyle ?? "sans",
