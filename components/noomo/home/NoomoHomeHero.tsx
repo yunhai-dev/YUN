@@ -28,7 +28,6 @@ export const NoomoHomeHero: React.FC<{ onStartByClick?: () => void }> = ({ onSta
   const titleRef = useRef<HTMLHeadingElement | null>(null);
   const deskRef = useRef<HTMLHeadingElement | null>(null);
   const [isVisible, setIsVisible] = useState(true);
-  const [hidden, setHidden] = useState(false);
 
   const handleMouseMove = () => {
     if (!isVisible || typeof window === "undefined" || window.innerWidth < 1024) return;
@@ -53,13 +52,6 @@ export const NoomoHomeHero: React.FC<{ onStartByClick?: () => void }> = ({ onSta
     noomoStore.setCursorText("");
     onStartByClick?.();
   };
-
-  useEffect(() => {
-    if (state.sceneLoaded) {
-      const t = window.setTimeout(() => setHidden(false), 100);
-      return () => window.clearTimeout(t);
-    }
-  }, [state.sceneLoaded]);
 
   useEffect(() => {
     const titleEl = titleRef.current;
@@ -153,10 +145,7 @@ export const NoomoHomeHero: React.FC<{ onStartByClick?: () => void }> = ({ onSta
         state.scrollCrutch ? "opacity-0" : ""
       }`}
     >
-      <div
-        className="h-full flex items-end w-full fixed top-0 left-0 z-1 xs:pb-40 lg:pb-0 transition-opacity duration-300 ease-in-out"
-        style={{ opacity: hidden ? 0 : 1 }}
-      >
+      <div className="h-full flex items-end w-full fixed top-0 left-0 z-1 xs:pb-40 lg:pb-0">
         <div className="container xs:pb-[30vh] lg:pb-0 relative">
           <h2 ref={deskRef} className="lg:text-sans-66 xs:text-sans-38 text-brand-black">
             从问题出发

@@ -7,10 +7,7 @@ import { useNoomoStore } from "@/hooks/use-noomo-store";
 interface LiquidGlassFilterOptions {
   width: number;
   height: number;
-  fragment: (
-    uv: { x: number; y: number },
-    mouse: { x: number; y: number },
-  ) => { x: number; y: number };
+  fragment: (uv: { x: number; y: number }) => { x: number; y: number };
 }
 
 function smoothstep(edge0: number, edge1: number, x: number): number {
@@ -29,8 +26,6 @@ class LiquidGlassFilter {
   height: number;
   fragment: LiquidGlassFilterOptions["fragment"];
   id: string;
-  mouse = { x: 0, y: 0 };
-  mouseUsed = false;
   svg!: SVGSVGElement;
   canvas!: HTMLCanvasElement;
   context!: CanvasRenderingContext2D;
@@ -92,14 +87,6 @@ class LiquidGlassFilter {
   }
 
   updateShader() {
-    const proxyMouse = new Proxy(this.mouse, {
-      get: (target, prop) => {
-        this.mouseUsed = true;
-        return Reflect.get(target, prop);
-      },
-    });
-    this.mouseUsed = false;
-
     const w = this.width;
     const h = this.height;
     const data = new Uint8ClampedArray(w * h * 4);
@@ -109,7 +96,7 @@ class LiquidGlassFilter {
     for (let i = 0; i < data.length; i += 4) {
       const px = (i / 4) % w;
       const py = Math.floor(i / 4 / w);
-      const q = this.fragment({ x: px / w, y: py / h }, proxyMouse);
+      const q = this.fragment({ x: px / w, y: py / h });
       const dx = q.x * w - px;
       const dy = q.y * h - py;
       maxDelta = Math.max(maxDelta, Math.abs(dx), Math.abs(dy));
@@ -204,9 +191,6 @@ export const NoomoLiquidCursor: React.FC<{
     let curY = initPos.y;
     let targetX = initPos.x;
     let targetY = initPos.y;
-    let lastClientX = 0;
-    let lastClientY = 0;
-    let hasMoved = false;
 
     const setPos = (x: number, y: number) => {
       root.style.left = `${x}px`;
@@ -258,26 +242,13 @@ export const NoomoLiquidCursor: React.FC<{
       const clamped = clampPos(cx - width / 2, cy - height / 2, width, height);
       targetX = clamped.x;
       targetY = clamped.y;
-      const rect = glass.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0 && filterRef.current) {
-        filterRef.current.mouse.x = (cx - rect.left) / rect.width;
-        filterRef.current.mouse.y = (cy - rect.top) / rect.height;
-        if (filterRef.current.mouseUsed) filterRef.current.updateShader();
-      }
       wake();
     };
 
     const onPointerMove = (e: PointerEvent) => {
       // The full-screen menu owns the pointer while it is open.
       if (noomoStore.getSnapshot().mobileMenuOpen) return;
-      lastClientX = e.clientX;
-      lastClientY = e.clientY;
-      hasMoved = true;
       updateTarget(e.clientX, e.clientY);
-    };
-
-    const onScroll = () => {
-      if (hasMoved) updateTarget(lastClientX, lastClientY);
     };
 
     const onResize = () => {
@@ -312,7 +283,6 @@ export const NoomoLiquidCursor: React.FC<{
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
     window.addEventListener("resize", onResize);
 
     let resetTimer: number | null = null;
@@ -331,7 +301,6 @@ export const NoomoLiquidCursor: React.FC<{
       if (resetTimer) window.clearTimeout(resetTimer);
       unsub();
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("scroll", onScroll, true);
       window.removeEventListener("resize", onResize);
       filterRef.current?.destroy();
       filterRef.current = null;

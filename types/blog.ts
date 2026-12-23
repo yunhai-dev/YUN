@@ -10,5 +10,4 @@ export interface BlogPost {
   excerpt?: string;
   imageUrl?: string;
   readingTime: string;
-  mtimeMs: number; // Add modification time
 }

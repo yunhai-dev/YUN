@@ -141,11 +141,6 @@ export class PlaybackEngine {
     return this.snapshot.autoPlay;
   }
 
-  /** The old "即将播放下一首" toast would compete with the fade, so suppress it. */
-  shouldSuppressEndToast(): boolean {
-    return this.settings.enabled && this.snapshot.autoPlay;
-  }
-
   isCrossfading(): boolean {
     return this.fading;
   }
@@ -167,18 +162,34 @@ export class PlaybackEngine {
     this.ensureRaf();
   }
 
-  detachDecks(): void {
-    if (!this.decks) return;
+  detachDecks(expectedDeck?: HTMLAudioElement): void {
+    if (!this.decks || (expectedDeck && expectedDeck !== this.decks[0])) return;
     for (const deck of this.decks) {
-      deck.pause();
       this.teardownDeck(deck);
+      deck.pause();
+      deck.removeAttribute("src");
+      deck.load();
+      this.deckGains.get(deck)?.disconnect();
+      this.deckGains.delete(deck);
+      this.connectedDecks.delete(deck);
     }
     this.stopRaf();
     this.decks = null;
+    this.activeIndex = 0;
+    this.track = null;
+    this.pendingTrack = null;
+    this.lastEmit = 0;
+    const context = this.audioContext;
+    this.masterGain?.disconnect();
+    this.audioContext = null;
+    this.masterGain = null;
+    if (context && context.state !== "closed") {
+      void context.close().catch((error) => console.warn("AudioContext could not close:", error));
+    }
     this.notifyActiveElementChange();
     this.fading = false;
     this.fadeOverlap = 0;
-    this.setSnapshot({ isPlaying: false });
+    this.setSnapshot({ ...INITIAL_SNAPSHOT, autoPlay: this.snapshot.autoPlay });
     this.clearMediaSessionHandlers();
   }
 
@@ -213,6 +224,7 @@ export class PlaybackEngine {
 
     this.ensureAudioGraph();
     await this.resumeAudioContext();
+    if (active !== this.getActiveElement()) return;
 
     try {
       const jobs: Promise<void>[] = [active.play()];

@@ -452,9 +452,11 @@ function MobileNavigation({
         >
           <X className="h-5 w-5" />
         </button>
-        <nav className="docs-mobile-nav" aria-label="文档导航">
-          <DocNavList docs={docs} currentSlug={currentSlug} />
-        </nav>
+        {isOpen && (
+          <nav className="docs-mobile-nav" aria-label="文档导航">
+            <DocNavList docs={docs} currentSlug={currentSlug} />
+          </nav>
+        )}
       </div>
     </div>
   );
@@ -494,7 +496,7 @@ function MobileTOC({
         >
           <X className="h-5 w-5" />
         </button>
-        <TocContent headings={headings} />
+        {isOpen && <TocContent headings={headings} />}
       </div>
     </div>
   );

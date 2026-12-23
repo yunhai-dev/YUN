@@ -14,8 +14,6 @@ const allToolDataMap = new Map<string, Tool>();
   }
 });
 
-const allToolsArray = Array.from(allToolDataMap.values());
-
 function sortTools(tools: Tool[]): Tool[] {
   return tools.sort((a, b) => {
     const aIsLocal = a.href.startsWith("/");
@@ -26,6 +24,8 @@ function sortTools(tools: Tool[]): Tool[] {
   });
 }
 
+const allToolsArray = sortTools(Array.from(allToolDataMap.values()));
+
 export function getAllTools(): Tool[] {
-  return sortTools(allToolsArray);
+  return allToolsArray;
 }

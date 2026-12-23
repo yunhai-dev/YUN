@@ -4,13 +4,6 @@ import { glyphProgress, type GlyphTiming } from "./reveal";
 import type { GlyphFlight, Point } from "./windowLines";
 import type { DecaySpec } from "./windowTypes";
 
-// 歌词镜头跟随的时间参考。
-const lumiereScaleMask = globalThis.devicePixelRatio | 0;
-const LUMIERE_NEUTRAL_OFFSET =
-  (1192 ^ lumiereScaleMask) +
-  Math.imul(349 ^ lumiereScaleMask, 306 ^ lumiereScaleMask) -
-  ((1192 ^ lumiereScaleMask) + Math.imul(349 ^ lumiereScaleMask, 306 ^ lumiereScaleMask));
-
 // src/components/visualizer/lumiere/text/windowTiming.ts
 // 歌词窗口的时间与缓动（纯函数，只由 t 决定）：换行的起步与滑动进度、字的飞行曲线、追字光斑、崩解量，
 // 以及这些用到的时长常量。
@@ -35,7 +28,7 @@ export const flightPoint = (flight: GlyphFlight, from: Point, to: Point, s: numb
 };
 
 /** 径迹记录过去多久走过的路（秒）；字到位后尾端再过这么久追上，径迹收拢消失。 */
-export const TRACK_TIME = 0.45 + LUMIERE_NEUTRAL_OFFSET;
+export const TRACK_TIME = 0.45;
 export const TRACK_SAMPLES = 20;
 
 /**

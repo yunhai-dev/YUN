@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { TableOfContents } from "@/lib/markdown";
 import { cn } from "@/lib/utils";
 
@@ -9,10 +9,12 @@ interface ArticleTocProps {
 }
 
 export function ArticleToc({ headings }: ArticleTocProps) {
-  const [activeId, setActiveId] = useState<string>(headings[0]?.id ?? "");
+  const items = useMemo(() => headings.filter((heading) => heading.level === 2), [headings]);
+  const [activeId, setActiveId] = useState("");
+  const visibleId = items.some((heading) => heading.id === activeId) ? activeId : items[0]?.id;
 
   useEffect(() => {
-    const targets = headings
+    const targets = items
       .map((heading) => document.getElementById(heading.id))
       .filter((element): element is HTMLElement => Boolean(element));
     if (targets.length === 0) return;
@@ -29,9 +31,8 @@ export function ArticleToc({ headings }: ArticleTocProps) {
 
     targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
-  }, [headings]);
+  }, [items]);
 
-  const items = headings.filter((heading) => heading.level === 2);
   if (items.length === 0) return null;
 
   return (
@@ -43,7 +44,7 @@ export function ArticleToc({ headings }: ArticleTocProps) {
             <a
               href={`#${heading.id}`}
               onClick={() => setActiveId(heading.id)}
-              className={cn("article-toc-link", activeId === heading.id && "is-active")}
+              className={cn("article-toc-link", visibleId === heading.id && "is-active")}
             >
               {heading.title}
             </a>

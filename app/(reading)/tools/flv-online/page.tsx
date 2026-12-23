@@ -61,6 +61,7 @@ const FlvOnlinePage = () => {
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const playerRef = useRef<Player | null>(null);
+  const videoCleanupRef = useRef<(() => void) | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
 
@@ -94,6 +95,8 @@ const FlvOnlinePage = () => {
     }
 
     // 清理旧的播放器
+    videoCleanupRef.current?.();
+    videoCleanupRef.current = null;
     if (playerRef.current) {
       try {
         playerRef.current.pause();
@@ -191,15 +194,17 @@ const FlvOnlinePage = () => {
         // 监听视频元素的事件
         if (videoRef.current) {
           const videoElement = videoRef.current;
+          let liveSeekTimer: number | undefined;
 
           const onLoadedMetadata = () => {
             console.log("Video metadata loaded");
             setIsLoading(false);
 
             // 对于直播流，自动跳到最新位置
-            if (url.includes("live") || url.includes("rtmp")) {
+            if (isLiveStream) {
               // 获取缓冲区的最大时间并跳转到接近实时的位置
-              setTimeout(() => {
+              clearTimeout(liveSeekTimer);
+              liveSeekTimer = window.setTimeout(() => {
                 if (videoElement.buffered.length > 0) {
                   const bufferedEnd = videoElement.buffered.end(videoElement.buffered.length - 1);
                   // 跳到缓冲区末尾前0.5秒的位置
@@ -222,11 +227,7 @@ const FlvOnlinePage = () => {
 
           // 监听时间更新，保持在直播流的最新位置
           const onTimeUpdate = () => {
-            if (
-              videoElement.buffered.length > 0 &&
-              isPlaying &&
-              (url.includes("live") || url.includes("rtmp"))
-            ) {
+            if (videoElement.buffered.length > 0 && !videoElement.paused && isLiveStream) {
               const bufferedEnd = videoElement.buffered.end(videoElement.buffered.length - 1);
               const currentTime = videoElement.currentTime;
               const delay = bufferedEnd - currentTime;
@@ -242,6 +243,12 @@ const FlvOnlinePage = () => {
           videoElement.addEventListener("loadedmetadata", onLoadedMetadata);
           videoElement.addEventListener("canplay", onCanPlay);
           videoElement.addEventListener("timeupdate", onTimeUpdate);
+          videoCleanupRef.current = () => {
+            clearTimeout(liveSeekTimer);
+            videoElement.removeEventListener("loadedmetadata", onLoadedMetadata);
+            videoElement.removeEventListener("canplay", onCanPlay);
+            videoElement.removeEventListener("timeupdate", onTimeUpdate);
+          };
         }
 
         flvPlayer.load();
@@ -439,6 +446,8 @@ const FlvOnlinePage = () => {
   // 清理播放器
   useEffect(() => {
     return () => {
+      videoCleanupRef.current?.();
+      videoCleanupRef.current = null;
       if (playerRef.current) {
         try {
           playerRef.current.pause();
@@ -457,6 +466,7 @@ const FlvOnlinePage = () => {
   useEffect(() => {
     const videoElement = videoRef.current;
     if (!videoElement) return;
+    let playSeekTimer: number | undefined;
 
     const handlePlay = () => {
       console.log("Video play event");
@@ -464,7 +474,8 @@ const FlvOnlinePage = () => {
 
       // 播放时跳到最新位置（针对直播流）
       if (flvUrl && (flvUrl.includes("live") || flvUrl.includes("rtmp"))) {
-        setTimeout(() => {
+        clearTimeout(playSeekTimer);
+        playSeekTimer = window.setTimeout(() => {
           if (videoElement.buffered.length > 0) {
             const bufferedEnd = videoElement.buffered.end(videoElement.buffered.length - 1);
             videoElement.currentTime = Math.max(0, bufferedEnd - 0.5);
@@ -479,10 +490,6 @@ const FlvOnlinePage = () => {
       setIsPlaying(false);
     };
 
-    const handleWaiting = () => {
-      console.log("Video waiting for data");
-    };
-
     const handlePlaying = () => {
       console.log("Video is playing");
       setIsPlaying(true);
@@ -490,13 +497,12 @@ const FlvOnlinePage = () => {
 
     videoElement.addEventListener("play", handlePlay);
     videoElement.addEventListener("pause", handlePause);
-    videoElement.addEventListener("waiting", handleWaiting);
     videoElement.addEventListener("playing", handlePlaying);
 
     return () => {
+      clearTimeout(playSeekTimer);
       videoElement.removeEventListener("play", handlePlay);
       videoElement.removeEventListener("pause", handlePause);
-      videoElement.removeEventListener("waiting", handleWaiting);
       videoElement.removeEventListener("playing", handlePlaying);
     };
   }, [flvUrl]);

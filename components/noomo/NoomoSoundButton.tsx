@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { noomoStore } from "@/lib/noomo/store";
 import { useNoomoStore } from "@/hooks/use-noomo-store";
@@ -12,6 +12,13 @@ export const NoomoSoundButton: React.FC = () => {
   const circleRef = useRef<HTMLDivElement | null>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
   const lastColorIdxRef = useRef(-1);
+
+  useEffect(
+    () => () => {
+      tweenRef.current?.kill();
+    },
+    [],
+  );
 
   const pickColor = () => {
     let idx = Math.floor(Math.random() * WAVE_COLORS.length);

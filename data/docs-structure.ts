@@ -7,20 +7,21 @@ const docsDirectory = path.join(process.cwd(), "content/docs");
 
 function findDocNavigation(directory = docsDirectory): DocItem[] {
   const docsTree: DocItem[] = [];
-  fs.readdirSync(directory).forEach((entry) => {
-    const fullPath = path.join(directory, entry);
-    if (fs.statSync(fullPath).isDirectory()) {
+  fs.readdirSync(directory, { withFileTypes: true }).forEach((entry) => {
+    const fullPath = path.join(directory, entry.name);
+    const linkedStats = entry.isSymbolicLink() ? fs.statSync(fullPath) : undefined;
+    if (entry.isDirectory() || linkedStats?.isDirectory()) {
       docsTree.push({
-        title: entry,
-        slug: entry,
+        title: entry.name,
+        slug: entry.name,
         items: findDocNavigation(fullPath),
         mtimeMs: 0,
       });
       return;
     }
-    if (!entry.endsWith(".md")) return;
+    if (!entry.name.endsWith(".md")) return;
     const fileContents = fs.readFileSync(fullPath, "utf8");
-    const stats = fs.statSync(fullPath);
+    const stats = linkedStats ?? fs.statSync(fullPath);
     const { data } = matter(fileContents);
     const slug = path
       .relative(docsDirectory, fullPath)

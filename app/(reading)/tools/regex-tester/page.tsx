@@ -28,27 +28,15 @@ const RegexTesterPage = () => {
     if (!pattern || !testText) return null;
     try {
       const regex = new RegExp(pattern, flags);
-      const matches: { match: string; index: number; groups?: string[] }[] = [];
-      let match;
-
-      if (flags.includes("g")) {
-        while ((match = regex.exec(testText)) !== null) {
-          matches.push({
-            match: match[0],
-            index: match.index,
-            groups: match.slice(1).length > 0 ? match.slice(1) : undefined,
-          });
-        }
-      } else {
-        match = regex.exec(testText);
-        if (match) {
-          matches.push({
-            match: match[0],
-            index: match.index,
-            groups: match.slice(1).length > 0 ? match.slice(1) : undefined,
-          });
-        }
-      }
+      const singleMatch = regex.global ? null : regex.exec(testText);
+      const matches = Array.from(
+        regex.global ? testText.matchAll(regex) : singleMatch ? [singleMatch] : [],
+        (result) => ({
+          match: result[0],
+          index: result.index,
+          groups: result.length > 1 ? result.slice(1) : undefined,
+        }),
+      );
       return { matches, error: null };
     } catch (e) {
       return { matches: [], error: (e as Error).message };

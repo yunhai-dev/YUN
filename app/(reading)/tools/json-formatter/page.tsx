@@ -573,7 +573,6 @@ const JsonFormatterPage = () => {
                             setInputJson(newJsonStr);
                             setOutputJson(newJsonStr);
                           }}
-                          isRoot={true}
                         />
                       ) : (
                         <div className="text-muted-foreground text-sm flex items-center justify-center h-full">

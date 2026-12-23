@@ -590,7 +590,7 @@ export const devTools: Tool[] = [
   {
     id: "p2p-transfer",
     name: "P2P 文件传输",
-    description: "点对点文件传输工具，支持流式写入磁盘，无需服务器中转，局域网内可用",
+    description: "点对点文件传输工具，无需服务器中转，局域网内可用",
     href: "/tools/p2p-transfer",
     category: "效率工具",
   },

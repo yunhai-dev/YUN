@@ -386,8 +386,8 @@ const ExpenseTrackerPage = () => {
   }, [expenses]);
 
   useEffect(() => {
-    if (expenses.length > 0 || typeof window === "undefined") saveExpenses(expenses);
-  }, [expenses]);
+    if (hydrated) saveExpenses(expenses);
+  }, [expenses, hydrated]);
 
   useEffect(() => {
     saveView(view);

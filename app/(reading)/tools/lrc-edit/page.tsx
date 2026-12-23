@@ -73,6 +73,10 @@ const LrcEditorPage = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
+  useEffect(() => {
+    if (audioUrl) return () => URL.revokeObjectURL(audioUrl);
+  }, [audioUrl]);
+
   // 更新当前播放时间和歌词同步
   useEffect(() => {
     const audio = audioRef.current;

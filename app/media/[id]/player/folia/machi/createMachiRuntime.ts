@@ -75,10 +75,7 @@ import { createMachiSnowUniforms, setMachiSnowRoofs } from "./engine/snow";
 import { resolveMachiSceneId } from "./machiTuning";
 import { MACHI_SCENES } from "./scenes";
 import type { MachiScene, MachiSceneContent, MachiSceneContext } from "./scenes/types";
-import { isGpuAnalysisActive } from "../services/analysis/gpuActivity";
 import { useVisualizerSettingsStore } from "../stores/useVisualizerSettingsStore";
-import { reportMachiDegrade, withdrawMachiDegrade } from "./degradeStatus";
-import { reportMachiShownScene, withdrawMachiShownScene } from "./shownScene";
 import type { MachiCameraView, MachiQuality, MachiSceneId, MachiTuning } from "./types";
 
 // src/components/visualizer/machi/createMachiRuntime.ts
@@ -119,8 +116,6 @@ export interface MachiRuntimeOptions {
   transparent: boolean;
   /** 自定义视角下拖动停稳了：新视角（相对默认构图）与它属于哪个场景，交给外面存进 tuning。 */
   onViewChange?: (view: MachiCameraView, scene: MachiSceneId) => void;
-  /** 换上了一个场景（取景控制条按它调视角）。 */
-  onSceneShown?: (scene: MachiSceneId) => void;
   /** 主题没有图标时招牌上的兜底图标。 */
   fallbackIcons: readonly string[];
   /** WebGL 上下文丢了：外壳重建运行时。 */
@@ -268,8 +263,6 @@ export class MachiRuntime {
   private degradeScreen = "";
   /** 这之前的帧不算进自动降级（NaN：还没开始渲染，第一次检查时从那一刻起算）。 */
   private settleUntil = Number.NaN;
-  /** 最近一次看到 GPU 分析任务（拍点、鼓点分离）在跑的时刻：这段时间的帧不算进自动降级。 */
-  private analysisSeenAt = Number.NEGATIVE_INFINITY;
   private size = { width: 1, height: 1 };
   private readonly audio = new MachiAudioFollower();
   private boardTarget: MachiBoardTarget | null = null;
@@ -411,7 +404,6 @@ export class MachiRuntime {
   /** 场景和着色器都好了：接上拖拽和时钟，画第一帧，开始循环。 */
   private start() {
     this.holding = false;
-    this.reportDegrade();
     if (!this.options.previewMode) this.camera.attach(this.renderer.domElement);
     this.clockTimer = window.setInterval(this.onClockCheck, CLOCK_CHECK_MS);
     // 第一帧在 create 里画好：换样式的过渡等它（firstFrame.ts）。
@@ -530,11 +522,8 @@ export class MachiRuntime {
     this.camera.setFraming(stage.framing, this.customView(id));
   }
 
-  /** 新场景画上招牌（歌、主题、调色板、字体、图标），颜色同步一次，报出换上了哪个场景。 */
+  /** 新场景画上招牌（歌、主题、调色板、字体、图标），颜色同步一次。 */
   private fillStage() {
-    const id = this.stageId;
-    reportMachiShownScene(this, id);
-    this.options.onSceneShown?.(id);
     this.stage.setContent(this.sceneContent());
     this.boardTarget = null;
     this.environmentDirty = true;
@@ -680,22 +669,15 @@ export class MachiRuntime {
     this.frameTimes.length = 0;
     this.degradeState = { ...this.degradeState, slowChecks: 0 };
     this.settleUntil = performance.now() + DEGRADE_SETTLE_MS;
-    this.reportDegrade();
     this.wake();
   }
 
   /** 帧时一直偏高就在用户那套画质之下再压一格（engine/quality.ts 的顺序），只降不升；自动降级关着时不管。 */
   private adaptQuality(now: number) {
     if (this.options.previewMode || !this.tuning.quality.adaptive) return;
-    // 刚起来或刚换画质（热身）、暂停、窗口在后台、GPU 分析任务（换歌时的拍点、鼓点分离）占着 GPU：这段的帧不算，攒的也清掉，回来重新攒。
-    if (isGpuAnalysisActive(now)) this.analysisSeenAt = now;
+    // 热身、暂停或窗口在后台时清掉样本，恢复后重新计时。
     if (Number.isNaN(this.settleUntil)) this.settleUntil = now + DEGRADE_SETTLE_MS;
-    if (
-      now < this.settleUntil ||
-      this.clock.paused ||
-      document.visibilityState !== "visible" ||
-      now - this.analysisSeenAt < DEGRADE_WINDOW_MS
-    ) {
+    if (now < this.settleUntil || this.clock.paused || document.visibilityState !== "visible") {
       this.frameTimes.length = 0;
       if (this.degradeState.slowChecks !== 0)
         this.degradeState = { ...this.degradeState, slowChecks: 0 };
@@ -1155,11 +1137,6 @@ export class MachiRuntime {
     this.applyQuality();
   }
 
-  /** 报出自动降级压了几格（面板上看）；预览不降级，不报，免得盖住播放页那个。 */
-  private reportDegrade() {
-    if (!this.options.previewMode) reportMachiDegrade(this, this.renderQuality.degrade);
-  }
-
   setPaused(paused: boolean) {
     this.paused = paused;
     this.clock.paused = this.paused || this.staticMode;
@@ -1260,8 +1237,6 @@ export class MachiRuntime {
     window.clearInterval(this.clockTimer);
     this.resizeObserver.disconnect();
     this.camera.dispose();
-    withdrawMachiShownScene(this);
-    withdrawMachiDegrade(this);
     const canvas = this.renderer.domElement;
     canvas.removeEventListener("webglcontextlost", this.onContextLost);
     // 起步中途被拆时场景可能还没建。

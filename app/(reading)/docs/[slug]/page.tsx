@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import type { Metadata } from "next";
 import fs from "fs";
 import path from "path";
@@ -12,26 +12,27 @@ import { ReadingProgress } from "@/components/blog/reading-progress";
 
 const docsDirectory = path.join(process.cwd(), "content/docs");
 
-async function getDocBySlug(slug: string) {
+const getDocBySlug = cache(async (slug: string) => {
   try {
     const relativePath = `${slug.replace(/-yun-/g, "/")}.md`;
     const fullPath = path.resolve(docsDirectory, relativePath);
     if (!fullPath.startsWith(`${docsDirectory}${path.sep}`)) return null;
     const fileContents = fs.readFileSync(fullPath, "utf8");
-    const stat = fs.statSync(fullPath);
     const { data, content } = matter(fileContents);
     return {
       slug,
       title: data.title || "无标题",
       description: data.description || "",
       keywords: data.keywords || [],
-      date: data.date ? new Date(data.date).toISOString() : stat.mtime.toISOString(),
+      date: data.date
+        ? new Date(data.date).toISOString()
+        : fs.statSync(fullPath).mtime.toISOString(),
       content,
     };
   } catch {
     return null;
   }
-}
+});
 
 export async function generateStaticParams() {
   return docsSlugs.map((slug) => ({ slug }));

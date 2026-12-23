@@ -69,3 +69,12 @@
 - Phases:
   1. [x] Bridge the two route groups without moving WebGL
   2. [x] Connect shared navigation and verify both directions
+
+## Code and performance audit
+
+- Status: completed; browser and GPU smoke not run
+- Detailed plan: [docs/plan/code-performance-audit.md](./plan/code-performance-audit.md)
+- Phases:
+  1. [x] Audit application paths, dependencies, and runtime hotspots
+  2. [x] Remove verified dead code and fix measurable overhead
+  3. [x] Verify affected routes and record remaining findings

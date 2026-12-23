@@ -51,13 +51,6 @@ export function useScrollRestoration(storageKey: string) {
     });
   }, [storageKey]);
 
-  // 清除保存的滚动位置
-  const clearScrollPosition = useCallback(() => {
-    if (typeof window !== "undefined") {
-      sessionStorage.removeItem(storageKey);
-    }
-  }, [storageKey]);
-
   // 组件挂载时恢复滚动位置
   useEffect(() => {
     restoreScrollPosition();
@@ -94,18 +87,4 @@ export function useScrollRestoration(storageKey: string) {
       window.removeEventListener("beforeunload", saveScrollPosition);
     };
   }, [saveScrollPosition]);
-
-  return {
-    saveScrollPosition,
-    restoreScrollPosition,
-    clearScrollPosition,
-  };
-}
-
-/**
- * 滚动位置恢复组件
- */
-export function ScrollRestoration({ storageKey }: { storageKey: string }) {
-  useScrollRestoration(storageKey);
-  return null;
 }

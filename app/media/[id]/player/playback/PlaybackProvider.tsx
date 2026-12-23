@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import { usePlayerPrefs } from "../hooks/usePlayerPrefs";
@@ -33,21 +33,28 @@ const markMediaHandoff = () => {
  * Owns the two audio decks. Mounted by app/media/layout.tsx, so the decks survive navigation
  * between songs — that is what makes a crossfade across a route change possible.
  *
- * The deck refs are attached in an effect; MusicDetail's bindTrack effect may run first on the
- * initial mount, and the engine keeps that pending track until the decks are available.
+ * Attach the decks before track effects bind a song. Effect replay can reuse the same elements.
  */
 export const PlaybackProvider = ({ children }: Props) => {
   const deckARef = useRef<HTMLAudioElement>(null);
   const deckBRef = useRef<HTMLAudioElement>(null);
+  const deckLease = useRef<object | null>(null);
   const router = useRouter();
   const { toast } = useToast();
   const { prefs } = usePlayerPrefs();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const deckA = deckARef.current;
     const deckB = deckBRef.current;
-    if (deckA && deckB) playbackEngine.attachDecks(deckA, deckB);
-    return () => playbackEngine.detachDecks();
+    if (!deckA || !deckB) return;
+    const lease = {};
+    deckLease.current = lease;
+    playbackEngine.attachDecks(deckA, deckB);
+    return () => {
+      queueMicrotask(() => {
+        if (deckLease.current === lease) playbackEngine.detachDecks(deckA);
+      });
+    };
   }, []);
 
   useEffect(() => {

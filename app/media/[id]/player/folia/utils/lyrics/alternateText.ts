@@ -33,18 +33,6 @@ const resolveTrackText = (source: AlternateTextSource, role: SubtitleTrackRole):
   return directText?.trim() || findAlternateText(source.alternateTexts, role);
 };
 
-/** Single-track text for a mode; 'both' is treated as translation (see resolveSingleTrackSubtitleMode). */
-export const resolveLyricAlternateText = (
-  source: AlternateTextSource | null | undefined,
-  mode: SubtitleContentMode,
-): string | null => {
-  const singleTrackMode = resolveSingleTrackSubtitleMode(mode);
-  if (!source || singleTrackMode === "none") {
-    return null;
-  }
-  return resolveTrackText(source, singleTrackMode);
-};
-
 /**
  * Ordered subtitle rows for the shared bottom overlay: romanization first, translation second.
  * Single-source modes return at most one row; 'both' returns whichever of the two exist, so a
@@ -79,10 +67,3 @@ export const resolveSubtitleContentMode = (
   mode: SubtitleContentMode | undefined,
   legacyShowTranslation = true,
 ): SubtitleContentMode => mode ?? (legacyShowTranslation ? "translation" : "none");
-
-/** Command-palette cycle: translation -> romanization -> both -> translation ('none' re-enters at translation). */
-export const cycleSubtitleContentMode = (mode: SubtitleContentMode): SubtitleContentMode => {
-  if (mode === "translation") return "romanization";
-  if (mode === "romanization") return "both";
-  return "translation";
-};

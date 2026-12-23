@@ -12,10 +12,7 @@ export type JsonArray = JsonValue[];
 
 interface JsonTreeProps {
   data: JsonValue;
-  level?: number;
   onUpdate?: (newData: JsonValue) => void;
-  isRoot?: boolean;
-  path?: (string | number)[]; // 用于调试或追踪路径
 }
 
 const isObject = (val: JsonValue): val is JsonObject =>
@@ -33,7 +30,6 @@ const EditableInput = ({
   onChange: (val: string) => void;
   className?: string;
   autoFocus?: boolean;
-  placeholder?: string;
 }) => {
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -61,7 +57,7 @@ const EditableInput = ({
   );
 };
 
-const JsonTree: React.FC<JsonTreeProps> = ({ data, level = 0, onUpdate, path = [] }) => {
+const JsonTree: React.FC<JsonTreeProps> = ({ data, onUpdate }) => {
   const [collapsed, setCollapsed] = useState(false);
 
   // 处理基本类型值的更新
@@ -286,12 +282,7 @@ const JsonTree: React.FC<JsonTreeProps> = ({ data, level = 0, onUpdate, path = [
 
               {/* 值 */}
               <div className="flex-1">
-                <JsonTree
-                  data={value}
-                  level={level + 1}
-                  onUpdate={(newVal) => handleChildUpdate(key, newVal)}
-                  path={[...path, key]}
-                />
+                <JsonTree data={value} onUpdate={(newVal) => handleChildUpdate(key, newVal)} />
               </div>
 
               {/* 行尾逗号 */}

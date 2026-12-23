@@ -62,7 +62,7 @@ The code in this directory is vendored from **Folia**:
   `sceneLayout.ts` for the same reason.
   `services/lucideIconResolver.ts` is implemented locally against a closed 37-icon vocabulary,
   using static deep imports of `lucide-react` icon modules.
-  Additional neutral stubs: `services/analysis/{drumHits,gpuActivity,vocalEnvelope}`,
+  Additional neutral stubs: `services/analysis/{drumHits,vocalEnvelope}`,
   `stores/useVisualizerSettingsStore.ts`,
   `pixi/firstFrameStub.ts`, `tuningDefinition.ts`, `utils/lyrics/parserCore.ts` (interlude
   predicate only), `utils/lyrics/glowBlurQuantize` consumers and `utils/themeColorMath.ts`.

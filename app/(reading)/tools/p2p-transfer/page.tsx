@@ -18,10 +18,6 @@ import {
   Zap,
 } from "lucide-react";
 
-interface WindowWithFileSystem extends Window {
-  showSaveFilePicker(options?: unknown): Promise<FileSystemFileHandle>;
-}
-
 type ConnectionRole = "sender" | "receiver" | null;
 type ConnectionStep =
   | "select-role"
@@ -53,12 +49,11 @@ const P2PTransferPage = () => {
   const [transferStatus, setTransferStatus] = useState<string>("");
   const [isTransferring, setIsTransferring] = useState(false);
   const [receivingFile, setReceivingFile] = useState<FileMetadata | null>(null);
-  const [useStreamWrite] = useState(false);
 
   // WebRTC refs
   const pcRef = useRef<RTCPeerConnection | null>(null);
   const dcRef = useRef<RTCDataChannel | null>(null);
-  const fileWriterRef = useRef<FileSystemWritableFileStream | null>(null);
+  const receivingFileRef = useRef<FileMetadata | null>(null);
   const receivedBytesRef = useRef<number>(0);
   const receiveBuffersRef = useRef<ArrayBuffer[]>([]);
 
@@ -70,10 +65,6 @@ const P2PTransferPage = () => {
       }
       if (pcRef.current) {
         pcRef.current.close();
-      }
-      if (fileWriterRef.current) {
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        fileWriterRef.current.close();
       }
     };
   }, []);
@@ -148,7 +139,7 @@ const P2PTransferPage = () => {
             const meta: FileMetadata = {
               name: msg.name,
               size: msg.size,
-              type: msg.fileType || msg.type || "application/octet-stream",
+              type: msg.fileType || "application/octet-stream",
             };
             await handleReceiveFileMeta(meta);
           } else if (msg.type === "done") {
@@ -166,6 +157,7 @@ const P2PTransferPage = () => {
   };
 
   const handleReceiveFileMeta = async (meta: FileMetadata) => {
+    receivingFileRef.current = meta;
     setReceivingFile(meta);
     setTransferProgress(0);
     receivedBytesRef.current = 0;
@@ -183,6 +175,7 @@ const P2PTransferPage = () => {
     // 先保存到内存缓冲区
     receiveBuffersRef.current.push(data);
 
+    const receivingFile = receivingFileRef.current;
     if (receivingFile) {
       const progress = (receivedBytesRef.current / receivingFile.size) * 100;
       setTransferProgress(progress);
@@ -190,9 +183,10 @@ const P2PTransferPage = () => {
   };
 
   const handleReceiveComplete = async () => {
+    const receivingFile = receivingFileRef.current;
     const fileName = receivingFile?.name || "download";
 
-    if (receiveBuffersRef.current.length === 0) {
+    if (receiveBuffersRef.current.length === 0 && receivingFile?.size !== 0) {
       toast({
         title: "接收失败",
         description: "未接收到文件数据",
@@ -206,33 +200,7 @@ const P2PTransferPage = () => {
         type: receivingFile?.type || "application/octet-stream",
       });
 
-      // 尝试使用 File System Access API（需要用户交互）
-      if ("showSaveFilePicker" in window && useStreamWrite) {
-        try {
-          const handle = await (window as unknown as WindowWithFileSystem).showSaveFilePicker({
-            suggestedName: fileName,
-            types: [
-              {
-                description: "File",
-                accept: { [receivingFile?.type || "*/*"]: [] },
-              },
-            ],
-          });
-          const writable = await handle.createWritable();
-          await writable.write(blob);
-          await writable.close();
-        } catch (err: unknown) {
-          // 用户取消或不支持，降级为自动下载
-          const isAbortError = err instanceof Error && err.name === "AbortError";
-          if (!isAbortError) {
-            console.warn("showSaveFilePicker 失败，使用降级方案", err);
-          }
-          triggerDownload(blob, fileName);
-        }
-      } else {
-        // 直接触发下载
-        triggerDownload(blob, fileName);
-      }
+      triggerDownload(blob, fileName);
 
       receiveBuffersRef.current = [];
       setIsTransferring(false);
@@ -446,7 +414,9 @@ const P2PTransferPage = () => {
   const handleReset = () => {
     if (dcRef.current) dcRef.current.close();
     if (pcRef.current) pcRef.current.close();
-    if (fileWriterRef.current) fileWriterRef.current.close();
+    receiveBuffersRef.current = [];
+    receivedBytesRef.current = 0;
+    receivingFileRef.current = null;
 
     setRole(null);
     setStep("select-role");

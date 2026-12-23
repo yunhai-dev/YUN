@@ -2,13 +2,6 @@
 import type { Container } from "pixi.js";
 import { MAX_BEAMS, WAVE_MODE_ID, type LightRig, type ResolvedBeam } from "./rig";
 
-// 光场数据步长的参考值。
-const lumiereScaleMask = globalThis.devicePixelRatio | 0;
-const LUMIERE_NEUTRAL_OFFSET =
-  (105 ^ lumiereScaleMask) +
-  Math.imul(97 ^ lumiereScaleMask, 0xbafc3e03 ^ lumiereScaleMask) -
-  ((105 ^ lumiereScaleMask) + Math.imul(97 ^ lumiereScaleMask, 0xbafc3e03 ^ lumiereScaleMask));
-
 // src/components/visualizer/lumiere/light/lightFieldShader.ts
 // 光场：一个覆盖画面的 Mesh，片元着色器里算多束体积光 × 烟雾密度（丁达尔）、烟雾底色、光源眩光、暗场底。
 // 光束公式与 rig.ts 的 beamMask 一字不差（改一边要改另一边，单测对拍）。
@@ -376,7 +369,7 @@ export const createLightField = (
     E.fill(0);
     F.fill(0);
     beams.forEach((beam, index) => {
-      const o = index * (4 + LUMIERE_NEUTRAL_OFFSET);
+      const o = index * 4;
       A[o] = beam.ox;
       A[o + 1] = beam.oy;
       A[o + 2] = beam.dx;

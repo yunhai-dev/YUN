@@ -117,23 +117,35 @@ const fitDistance = (focus: Focus, margin: number, aspect: number) =>
   (Math.max(focus.height / 2, focus.width / (2 * Math.max(0.2, aspect))) * margin) /
   Math.tan((METAPHOR_FOV * Math.PI) / 360);
 
+const PULLBACK_STEPS = 3;
+const pullbackTimings = new WeakMap<MetaphorShot, { layout: MetaphorLayout; times: number[] }>();
+
 /**
  * 一个镜头分几档跳切时，time 这一刻跳到了第几档（0..steps）。跳的时刻取镜头里词开唱的时刻（卡在词上）；
  * 镜头里的词不够就按时间均分。
  */
-const stepAt = (shot: MetaphorShot, layout: MetaphorLayout, time: number, steps: number) => {
+const buildPullbackTimings = (shot: MetaphorShot, layout: MetaphorLayout): number[] => {
   const onsets = [...new Set(layout.words.map((word) => word.t0))]
     .filter((onset) => onset > shot.start + 0.3 && onset < shot.end - 0.3)
     .sort((a, b) => a - b);
-  const times: number[] = [];
-  if (onsets.length >= steps) {
-    for (let index = 0; index < steps; index += 1)
-      times.push(onsets[Math.floor((index * onsets.length) / steps)]);
-  } else {
-    for (let index = 1; index <= steps; index += 1)
-      times.push(shot.start + ((shot.end - shot.start) * index) / (steps + 1));
+  return Array.from({ length: PULLBACK_STEPS }, (_, index) =>
+    onsets.length >= PULLBACK_STEPS
+      ? onsets[Math.floor((index * onsets.length) / PULLBACK_STEPS)]
+      : shot.start + ((shot.end - shot.start) * (index + 1)) / (PULLBACK_STEPS + 1),
+  );
+};
+
+const pullbackStepAt = (shot: MetaphorShot, layout: MetaphorLayout, time: number) => {
+  let cached = pullbackTimings.get(shot);
+  if (cached?.layout !== layout) {
+    cached = { layout, times: buildPullbackTimings(shot, layout) };
+    pullbackTimings.set(shot, cached);
   }
-  return times.filter((at) => at <= time).length;
+  let step = 0;
+  for (const at of cached.times) {
+    if (at <= time) step += 1;
+  }
+  return step;
 };
 
 /** 极慢的漂：十几秒才晃一个来回。 */
@@ -142,7 +154,6 @@ const wobble = (time: number, phase: number) =>
 
 /** 全景里整句占画面的几分之一的倒数：字尽量大，四周只留一圈边。 */
 const WIDE_MARGIN = 1.1;
-const PULLBACK_STEPS = 3;
 const PUSHIN_STEPS = 3;
 /** 大特写只框住一个字的一部分（比 1 小）。 */
 const MACRO_MARGIN = 0.8;
@@ -206,7 +217,7 @@ const plannedPose = ({ shot, layout, time, aspect, motion }: MetaphorPoseInput):
     case "pullback": {
       // 从正在唱的词上一格一格跳开，最后露出整句和周围的墨
       const near = wordFocus(layout, shot.start, shot.seed);
-      const out = stepAt(shot, layout, time, PULLBACK_STEPS) / PULLBACK_STEPS;
+      const out = pullbackStepAt(shot, layout, time) / PULLBACK_STEPS;
       focus = {
         x: lerp(near.x, whole.x, out),
         y: lerp(near.y, whole.y, out),

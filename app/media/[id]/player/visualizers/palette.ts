@@ -13,12 +13,6 @@ export function hexToRgb(hex: string): Rgb | null {
   ];
 }
 
-export function toRgba(hex: string, alpha: number): string {
-  const rgb = hexToRgb(hex);
-  if (!rgb) return `rgba(255, 255, 255, ${alpha})`;
-  return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${Math.max(0, Math.min(1, alpha))})`;
-}
-
 export function mixHex(a: string, b: string, amount: number): string {
   const left = hexToRgb(a);
   const right = hexToRgb(b);

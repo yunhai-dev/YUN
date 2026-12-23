@@ -1,7 +1,5 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-
 export interface ScrollSectionConfig {
   id: string;
   scrollLength: number;
@@ -68,7 +66,6 @@ export interface ScrollControllerHandle {
 }
 
 export interface NoomoState {
-  sceneQuality: "high" | "low";
   soundEnabled: boolean;
   sceneLoaded: boolean;
   scroll: ScrollControllerHandle | null;
@@ -88,12 +85,9 @@ export interface NoomoState {
   cursorTransition: number;
   currentPage: NoomoPageType;
   videoElement: HTMLVideoElement | null;
-  casePageTopFrost: number;
-  casePageBottomFrost: number;
   fireSection: boolean;
   mobileMenuOpen: boolean;
   iceCubesPosition: Record<string, CrystalPosition>;
-  firstClick: boolean;
   soundEnabledBeforeTabHidden: boolean;
   scrollCrutch: boolean;
   savedScrollTop: number;
@@ -101,7 +95,6 @@ export interface NoomoState {
 }
 
 export type NoomoActionName =
-  | "setSceneQuality"
   | "setScroll"
   | "setScrollProgress"
   | "setSectionColor"
@@ -118,19 +111,15 @@ export type NoomoActionName =
   | "setCursorTransition"
   | "setCurrentPage"
   | "setVideoElement"
-  | "setCasePageTopFrost"
-  | "setCasePageBottomFrost"
   | "changeBirdColor"
   | "setFireSection"
   | "setMobileMenuOpen"
   | "setIceCubePositionByIndex"
   | "setEnableSound"
-  | "setFirstClick"
   | "setSoundEnabledBeforeTabHidden"
   | "setScrollCrutch"
   | "setSavedScrollTop"
   | "setTransitionActive"
-  | "playWingsSound"
   | "playCubeSound"
   | "toCase"
   | "setScrollSections";
@@ -139,7 +128,6 @@ type ActionListener = (event: { name: NoomoActionName; args: unknown[] }) => voi
 
 class NoomoStore {
   private state: NoomoState = {
-    sceneQuality: "high",
     soundEnabled: false,
     sceneLoaded: false,
     scroll: null,
@@ -159,17 +147,15 @@ class NoomoStore {
     cursorTransition: 0,
     currentPage: "",
     videoElement: null,
-    casePageTopFrost: -0.5,
-    casePageBottomFrost: -0.5,
     fireSection: false,
     mobileMenuOpen: false,
     iceCubesPosition: createInitialCrystals(),
-    firstClick: false,
     soundEnabledBeforeTabHidden: false,
     scrollCrutch: false,
     savedScrollTop: 0,
     transitionActive: false,
   };
+  private isDesktop = true;
 
   private listeners = new Set<() => void>();
   private actionListeners = new Set<ActionListener>();
@@ -233,19 +219,11 @@ class NoomoStore {
     this.actionListeners.forEach((fn) => fn({ name, args }));
   }
 
-  getTotalScrollLength(): number {
-    return this.state.scrollSections.reduce((acc, s) => acc + s.scrollLength, 0);
-  }
-
   setScrollSections = (isDesktop: boolean) => {
+    if (isDesktop === this.isDesktop) return;
+    this.isDesktop = isDesktop;
     this.emit("setScrollSections", [isDesktop], () => {
       this.state.scrollSections = getScrollSectionsForViewport(isDesktop);
-    });
-  };
-
-  setSceneQuality = (q: "high" | "low") => {
-    this.emit("setSceneQuality", [q], () => {
-      this.state.sceneQuality = q;
     });
   };
 
@@ -347,18 +325,6 @@ class NoomoStore {
     });
   };
 
-  setCasePageTopFrost = (val: number) => {
-    this.emit("setCasePageTopFrost", [val], () => {
-      this.state.casePageTopFrost = val;
-    });
-  };
-
-  setCasePageBottomFrost = (val: number) => {
-    this.emit("setCasePageBottomFrost", [val], () => {
-      this.state.casePageBottomFrost = val;
-    });
-  };
-
   changeBirdColor = (mode: "bird" | "fire") => {
     this.emit("changeBirdColor", [mode]);
   };
@@ -393,12 +359,6 @@ class NoomoStore {
     });
   };
 
-  setFirstClick = (val: boolean) => {
-    this.emit("setFirstClick", [val], () => {
-      this.state.firstClick = val;
-    });
-  };
-
   setSoundEnabledBeforeTabHidden = (val: boolean) => {
     this.emit("setSoundEnabledBeforeTabHidden", [val], () => {
       this.state.soundEnabledBeforeTabHidden = val;
@@ -423,10 +383,6 @@ class NoomoStore {
     });
   };
 
-  playWingsSound = () => {
-    this.emit("playWingsSound", []);
-  };
-
   playCubeSound = () => {
     this.emit("playCubeSound", []);
   };
@@ -437,7 +393,3 @@ class NoomoStore {
 }
 
 export const noomoStore = new NoomoStore();
-
-export function useNoomoStore(): NoomoState {
-  return useSyncExternalStore(noomoStore.subscribe, noomoStore.getSnapshot, noomoStore.getSnapshot);
-}

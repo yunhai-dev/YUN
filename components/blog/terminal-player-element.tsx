@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { createRoot, type Root } from "react-dom/client";
 import TerminalPlayer, { TerminalCommand } from "@/components/blog/terminal-player";
 
 export interface TerminalPlayerComponentProps {
@@ -24,6 +25,8 @@ const TerminalPlayerComponent: React.FC<TerminalPlayerComponentProps> = ({ comma
  */
 if (typeof window !== "undefined" && !customElements.get("terminal-player")) {
   class TerminalPlayerElement extends HTMLElement {
+    private reactRoot: Root | null = null;
+
     connectedCallback() {
       const commandsJson = this.getAttribute("data-commands");
       if (commandsJson) {
@@ -45,15 +48,18 @@ if (typeof window !== "undefined" && !customElements.get("terminal-player")) {
           root.style.height = "100%";
           this.appendChild(root);
 
-          // 动态导入 React 并渲染
-          import("react-dom/client").then(({ createRoot }) => {
-            const reactRoot = createRoot(root);
-            reactRoot.render(<TerminalPlayerComponent commands={commands} />);
-          });
+          this.reactRoot = createRoot(root);
+          this.reactRoot.render(<TerminalPlayerComponent commands={commands} />);
         } catch (e) {
           console.error("Failed to parse terminal-player commands:", e);
         }
       }
+    }
+
+    disconnectedCallback() {
+      const root = this.reactRoot;
+      this.reactRoot = null;
+      if (root) queueMicrotask(() => root.unmount());
     }
   }
 

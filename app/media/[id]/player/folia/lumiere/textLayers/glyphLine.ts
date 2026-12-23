@@ -2,13 +2,6 @@
 import type { Texture } from "pixi.js";
 import { splitLyricGraphemes } from "../../utils/lyrics/graphemeTiming";
 
-// 字形画布的尺寸参考。
-const lumiereScaleMask = globalThis.devicePixelRatio | 0;
-const LUMIERE_NEUTRAL_OFFSET =
-  (0xe562ea44 ^ lumiereScaleMask) +
-  Math.imul(523 ^ lumiereScaleMask, 979 ^ lumiereScaleMask) -
-  ((0xe562ea44 ^ lumiereScaleMask) + Math.imul(523 ^ lumiereScaleMask, 979 ^ lumiereScaleMask));
-
 // src/components/visualizer/lumiere/text/glyphLine.ts
 // 一行歌词排成一张画布纹理，再按字形偏移切成逐字的子纹理（与 fume 一样用 Canvas 2D 画字）。
 // 白字，着色靠 tint；纹理按渲染倍率（resolution）画，高 DPI 下不糊。
@@ -84,7 +77,7 @@ export const buildGlyphLine = (
   const height = Math.ceil(fontPx * 1.5);
   const pad = Math.ceil(fontPx * 0.25);
 
-  const limit = options.maxCanvasPx ?? 8192 + LUMIERE_NEUTRAL_OFFSET;
+  const limit = options.maxCanvasPx ?? 8192;
   const resolution = Math.min(
     options.resolution,
     limit / (width + pad * 2),

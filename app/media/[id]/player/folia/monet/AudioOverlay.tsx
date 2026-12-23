@@ -36,9 +36,8 @@ const buildSpectrumAnchors = (bands: number[]) => {
   ].map((value) => Math.max(0, Math.min(1, value)));
 };
 
-const sampleSpectrumProfile = (bands: number[], normalizedIndex: number) => {
+const sampleSpectrumProfile = (anchors: number[], normalizedIndex: number) => {
   const clampedIndex = Math.max(0, Math.min(1, normalizedIndex));
-  const anchors = buildSpectrumAnchors(bands);
   const logIndex = Math.log10(1 + clampedIndex * 9);
   const scaledIndex = logIndex * (anchors.length - 1);
   const lowerIndex = Math.floor(scaledIndex);
@@ -231,15 +230,17 @@ const AudioOverlay: React.FC<AudioOverlayProps> = ({
       }
 
       context.clearRect(0, 0, width, height);
-      const bands = [
-        audioBands.bass.get() / 255,
-        audioBands.lowMid.get() / 255,
-        audioBands.mid.get() / 255,
-        audioBands.vocal.get() / 255,
-        audioBands.treble.get() / 255,
-      ];
-      const rawSpectrum = audioBands.spectrum?.get() ?? new Uint8Array(0);
-      const hasRawSpectrum = rawSpectrum.length > MIN_RAW_SPECTRUM_BIN;
+      const spectrum = audioBands.spectrum?.get();
+      const rawSpectrum = spectrum && spectrum.length > MIN_RAW_SPECTRUM_BIN ? spectrum : null;
+      const anchors = rawSpectrum
+        ? null
+        : buildSpectrumAnchors([
+            audioBands.bass.get() / 255,
+            audioBands.lowMid.get() / 255,
+            audioBands.mid.get() / 255,
+            audioBands.vocal.get() / 255,
+            audioBands.treble.get() / 255,
+          ]);
       const energy = Math.min(1, Math.max(0.08, audioPower.get() / 255));
       const { gradient, fillGradient } = resolveGradients(width, height);
       context.fillStyle = gradient;
@@ -252,9 +253,9 @@ const AudioOverlay: React.FC<AudioOverlayProps> = ({
         for (let index = 0; index < BAR_COUNT; index += 1) {
           const x = (index / (BAR_COUNT - 1)) * width;
           const spectrumIndex = index / (BAR_COUNT - 1);
-          const band = hasRawSpectrum
+          const band = rawSpectrum
             ? sampleRawSpectrumProfile(rawSpectrum, spectrumIndex)
-            : sampleSpectrumProfile(bands, spectrumIndex);
+            : sampleSpectrumProfile(anchors!, spectrumIndex);
           const wave =
             Math.sin(index * 0.24 + performance.now() * 0.004) * 0.08 +
             Math.sin(index * 0.68 + performance.now() * 0.0028) * 0.05;
@@ -295,9 +296,9 @@ const AudioOverlay: React.FC<AudioOverlayProps> = ({
         const gap = width / BAR_COUNT;
         for (let index = 0; index < BAR_COUNT; index += 1) {
           const spectrumIndex = index / (BAR_COUNT - 1);
-          const band = hasRawSpectrum
+          const band = rawSpectrum
             ? sampleRawSpectrumProfile(rawSpectrum, spectrumIndex)
-            : sampleSpectrumProfile(bands, spectrumIndex);
+            : sampleSpectrumProfile(anchors!, spectrumIndex);
           const pulse = Math.sin(index * 0.45 + performance.now() * 0.006) * 0.5 + 0.5;
 
           const envelope = Math.sin(spectrumIndex * Math.PI);

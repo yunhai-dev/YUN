@@ -105,11 +105,19 @@ async function BlogArticle({ params }: { params: Promise<{ slug: string }> }) {
   const articleUrl = `${baseUrl}/blog/${slug}`;
 
   const primaryCat = post.category.split(",")[0]?.trim();
-  const otherPosts = allPosts.filter((p) => p.slug !== post.slug);
-  const sameCat = primaryCat ? otherPosts.filter((p) => p.category.includes(primaryCat)) : [];
-  const fallbackPool = otherPosts.filter((p) => !sameCat.some((s) => s.slug === p.slug));
-  const relatedPosts: BlogResourceSummary[] = [...sameCat, ...fallbackPool]
-    .slice(0, 3)
+  const sameCategory: typeof allPosts = [];
+  const fallback: typeof allPosts = [];
+  for (const candidate of allPosts) {
+    if (candidate.slug === slug) continue;
+    if (primaryCat && candidate.category.includes(primaryCat)) {
+      sameCategory.push(candidate);
+      if (sameCategory.length === 3) break;
+    } else if (fallback.length < 3) {
+      fallback.push(candidate);
+    }
+  }
+  const relatedPosts: BlogResourceSummary[] = sameCategory
+    .concat(fallback.slice(0, 3 - sameCategory.length))
     .map((p) => ({
       slug: p.slug,
       title: p.title,

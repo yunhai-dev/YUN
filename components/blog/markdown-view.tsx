@@ -1,21 +1,24 @@
 "use client";
 import { useEffect, useRef } from "react";
-import "@/components/blog/terminal-player-element";
 import "highlight.js/styles/github.css";
 
 const MarkdownView = ({ contentHtml }: { contentHtml: string }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const mermaidInitialized = useRef(false);
 
   useEffect(() => {
-    if (mermaidInitialized.current) return;
     const container = containerRef.current;
     if (!container) return;
 
-    const nodes = Array.from(container.querySelectorAll<HTMLElement>(".mermaid"));
+    if (container.querySelector("terminal-player")) {
+      void import("./terminal-player-element").catch((error) => {
+        console.error("[markdown-view] terminal player load failed:", error);
+      });
+    }
+    const nodes = Array.from(
+      container.querySelectorAll<HTMLElement>(".mermaid:not([data-processed])"),
+    );
     if (nodes.length === 0) return;
 
-    mermaidInitialized.current = true;
     let cancelled = false;
 
     void import("mermaid")

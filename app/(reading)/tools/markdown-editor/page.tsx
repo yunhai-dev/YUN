@@ -489,7 +489,7 @@ ${selection}
       document.body.appendChild(tempContainer);
 
       // 使用html2canvas将内容转为canvas
-      html2canvas(clonedContent, {
+      await html2canvas(clonedContent, {
         scale: 2, // 高分辨率
         useCORS: true, // 允许跨域图片
         allowTaint: true,

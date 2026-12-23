@@ -24,14 +24,13 @@ const fetchLyrics = async (url: string, attempt = 0): Promise<LyricLine[]> => {
     });
 
     if (!response.ok) {
-      console.error("Failed to fetch lyrics:", url);
+      throw new Error(`Failed to fetch lyrics (HTTP ${response.status})`);
     }
 
     return parseLyrics(await response.text());
   } catch (error: unknown) {
     const retryable =
-      error instanceof Error &&
-      (error.message.includes("DNS") || error.message.includes("network"));
+      error instanceof TypeError || (error instanceof Error && /dns|network/i.test(error.message));
     if (retryable && attempt < 3) {
       await new Promise((resolve) => setTimeout(resolve, Math.pow(2, attempt) * 1000));
       return fetchLyrics(url, attempt + 1);

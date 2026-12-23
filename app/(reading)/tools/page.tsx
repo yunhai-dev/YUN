@@ -68,47 +68,46 @@ const ToolsPage = () => {
     return ["全部", ...Array.from(uniqueCategories)] as string[];
   }, [allTools]);
 
-  const getCategoryFromHash = () => {
-    if (typeof window === "undefined") return "全部";
-    const hash = window.location.hash.slice(1);
-    if (!hash) return "全部";
-    const decodedHash = decodeURIComponent(hash);
-    return categories.includes(decodedHash) ? decodedHash : "全部";
-  };
-
   const [selectedCategory, setSelectedCategory] = useState<string>("全部");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [filteredTools, setFilteredTools] = useState<Tool[]>(allTools);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const itemsPerPage = 30;
 
   useEffect(() => {
-    setSelectedCategory(getCategoryFromHash());
-    const handleHashChange = () => setSelectedCategory(getCategoryFromHash());
+    const handleHashChange = () => {
+      const hash = window.location.hash.slice(1);
+      const category = hash ? decodeURIComponent(hash) : "全部";
+      setSelectedCategory(categories.includes(category) ? category : "全部");
+      setCurrentPage(1);
+    };
+    handleHashChange();
     window.addEventListener("hashchange", handleHashChange);
     return () => window.removeEventListener("hashchange", handleHashChange);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [categories]);
 
   const handleCategoryChange = (category: string) => {
     setSelectedCategory(category);
+    setCurrentPage(1);
     const newHash = category === "全部" ? "" : `#${encodeURIComponent(category)}`;
     window.history.pushState(null, "", `/tools${newHash}`);
   };
 
-  useEffect(() => {
+  const handleSearchChange = (query: string) => {
+    setSearchQuery(query);
+    setCurrentPage(1);
+  };
+
+  const filteredTools = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const base =
       selectedCategory === "全部"
         ? allTools
         : allTools.filter((tool) => tool.category === selectedCategory);
-    const result = q
+    return q
       ? base.filter(
           (t) => t.name.toLowerCase().includes(q) || t.description.toLowerCase().includes(q),
         )
       : base;
-    setFilteredTools(result);
-    setCurrentPage(1);
   }, [selectedCategory, searchQuery, allTools]);
 
   const totalPages = Math.ceil(filteredTools.length / itemsPerPage);
@@ -149,7 +148,7 @@ const ToolsPage = () => {
             <input
               type="search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="检索工具名称或描述…"
               aria-label="搜索工具"
               className="paper-input h-11 pl-10 pr-9 text-sm"
@@ -157,7 +156,7 @@ const ToolsPage = () => {
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery("")}
+                onClick={() => handleSearchChange("")}
                 aria-label="清空搜索"
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"
               >

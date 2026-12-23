@@ -25,8 +25,7 @@ if (typeof window !== "undefined") {
 export const NoomoExperienceShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname();
   const router = useRouter();
-  const smootherRef = useRef<ScrollSmoother | null>(null);
-  const speedResetTimerRef = useRef<number | null>(null);
+  const sectionEndsRef = useRef<number[]>([]);
   const routeTransitionRef = useRef<{
     pathname: string | null;
     cancel: () => void;
@@ -38,10 +37,16 @@ export const NoomoExperienceShell: React.FC<{ children: React.ReactNode }> = ({ 
     document.body.classList.add("noomo-active");
 
     const updateVh = () => {
-      const vh = (window.visualViewport?.height ?? window.innerHeight) * 0.01;
-      document.documentElement.style.setProperty("--app-vh", `${vh}px`);
+      const height = window.visualViewport?.height ?? window.innerHeight;
+      document.documentElement.style.setProperty("--app-vh", `${height * 0.01}px`);
       const isDesktop = window.innerWidth >= 1024;
       noomoStore.setScrollSections(isDesktop);
+      const scrollHeight = Math.max(1, isDesktop ? window.innerHeight : height);
+      let end = 0;
+      sectionEndsRef.current = noomoStore.getSnapshot().scrollSections.map(({ scrollLength }) => {
+        end += (scrollLength * scrollHeight) / 100;
+        return end;
+      });
     };
 
     updateVh();
@@ -60,35 +65,16 @@ export const NoomoExperienceShell: React.FC<{ children: React.ReactNode }> = ({ 
     const content = document.getElementById("smooth-content");
     if (!wrapper || !content) return;
 
-    const computeAppVhPx = () => {
-      const b = getComputedStyle(document.documentElement).getPropertyValue("--app-vh").trim();
-      const parsed = Number.parseFloat(b);
-      return Number.isFinite(parsed) && parsed > 0
-        ? parsed * 100
-        : (window.visualViewport?.height ?? window.innerHeight);
-    };
-
     const computeSectionProgress = (scrollTop: number) => {
-      const sections = noomoStore.getSnapshot().scrollSections;
-      const isTouchOrTablet = window.innerWidth < 1024;
-      const vhPx = Math.max(1, isTouchOrTablet ? computeAppVhPx() : window.innerHeight);
-      const totalPx = sections.reduce((acc, s) => acc + (s.scrollLength * vhPx) / 100, 0);
-      const clamped = Math.max(0, Math.min(scrollTop, totalPx));
-      let cursor = 0;
-      for (let i = 0; i < sections.length; i++) {
-        const sec = sections[i];
-        if (!sec) continue;
-        const lenPx = (sec.scrollLength * vhPx) / 100;
-        const start = cursor;
-        const end = cursor + lenPx;
-        if (clamped >= start && clamped <= end) {
-          const localProgress = lenPx > 0 ? (clamped - start) / lenPx : 0;
-          const val = i + 1 + localProgress;
-          return Math.max(1, Math.min(val, sections.length + 1)) - 1;
-        }
-        cursor += lenPx;
+      const ends = sectionEndsRef.current;
+      const clamped = Math.max(0, Math.min(scrollTop, ends.at(-1) ?? 0));
+      let start = 0;
+      for (let i = 0; i < ends.length; i++) {
+        const end = ends[i];
+        if (clamped <= end) return i + (end > start ? (clamped - start) / (end - start) : 0);
+        start = end;
       }
-      return sections.length + 1;
+      return ends.length + 1;
     };
 
     const smoother = ScrollSmoother.create({
@@ -107,7 +93,6 @@ export const NoomoExperienceShell: React.FC<{ children: React.ReactNode }> = ({ 
       },
     });
 
-    smootherRef.current = smoother;
     if (!noomoStore.getSnapshot().sceneLoaded) {
       smoother.paused(true);
     }
@@ -132,9 +117,7 @@ export const NoomoExperienceShell: React.FC<{ children: React.ReactNode }> = ({ 
     });
 
     return () => {
-      if (speedResetTimerRef.current) window.clearTimeout(speedResetTimerRef.current);
       smoother.kill();
-      smootherRef.current = null;
       noomoStore.setScroll(null);
     };
   }, []);

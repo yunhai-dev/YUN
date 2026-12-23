@@ -305,7 +305,6 @@ const VisualizerCadenza: React.FC<VisualizerProps> = (props) => {
         lineLayer.style.transform = "scale(1)";
         lineLayer.style.perspective = "1000px";
         clearOverlayWordNodes(overlayNodesRef.current);
-        if (!paused) frameId = window.requestAnimationFrame(draw);
         return;
       }
 

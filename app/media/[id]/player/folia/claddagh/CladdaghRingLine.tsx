@@ -5,10 +5,7 @@ import { buildLineGraphemeTimeline, splitLyricGraphemes } from "../utils/lyrics/
 import { resolveThemeFontStack, resolveThemeFontWeight } from "../utils/fontStacks";
 import { colorWithAlpha, mixColors } from "../colorMix";
 import { isGlowBlurQuantized, quantizeShadowBlur } from "../utils/glowBlurQuantize";
-import {
-  cancelUncappedAnimationFrame,
-  requestUncappedAnimationFrame,
-} from "../utils/frameRateLimiter";
+import { cancelNativeFrame, requestNativeFrame } from "../fpsCap";
 import { buildWordColorRanges } from "../wordColoring";
 import {
   adjustCladdaghTimeline,
@@ -45,7 +42,7 @@ let ringSettledAt: CSSNumberish | null = null;
 const runRingSettle = () => {
   ringSettledAt = document.timeline.currentTime;
   ringSettleCallbacks.forEach((callback) => callback());
-  ringSettleFrame = ringSettleCallbacks.size > 0 ? requestUncappedAnimationFrame(runRingSettle) : 0;
+  ringSettleFrame = ringSettleCallbacks.size > 0 ? requestNativeFrame(runRingSettle) : 0;
 };
 
 /**
@@ -58,11 +55,15 @@ const joinRingSettle = (callback: () => void) => {
   // settle is rewritten now, and the rest of this frame counts as settled.
   ringSettleCallbacks.forEach((waiting) => waiting());
   ringSettleCallbacks.add(callback);
-  cancelUncappedAnimationFrame(ringSettleFrame);
-  ringSettleFrame = requestUncappedAnimationFrame(runRingSettle);
+  cancelNativeFrame(ringSettleFrame);
+  ringSettleFrame = requestNativeFrame(runRingSettle);
   ringSettledAt = document.timeline.currentTime;
   return () => {
     ringSettleCallbacks.delete(callback);
+    if (ringSettleCallbacks.size === 0) {
+      cancelNativeFrame(ringSettleFrame);
+      ringSettleFrame = 0;
+    }
   };
 };
 

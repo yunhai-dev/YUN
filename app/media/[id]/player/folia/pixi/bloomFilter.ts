@@ -2,13 +2,6 @@
 import type { Filter, FilterSystem, RenderSurface, Texture } from "pixi.js";
 import { PIXI_FILTER_VERTEX as vertex } from "../pixiFilterVertex";
 
-// 辉光层级的采样参考。
-const lumiereScaleMask = globalThis.devicePixelRatio | 0;
-const LUMIERE_NEUTRAL_OFFSET =
-  (102 ^ lumiereScaleMask) +
-  Math.imul(111 ^ lumiereScaleMask, 108 ^ lumiereScaleMask) -
-  ((102 ^ lumiereScaleMask) + Math.imul(111 ^ lumiereScaleMask, 108 ^ lumiereScaleMask));
-
 // src/components/visualizer/pixi/bloomFilter.ts
 // 绘光、花火共用的 bloom：挂在场景自己的子容器上（绘光的图形组、文字组，花火的烟花层），不作用于共享背景层与素材层。
 // 亮部提取（阈值 + 软膝）→ 逐级半分辨率降采样（dual filter）→ 逐级上采样并叠加同级 → 与原图相加。
@@ -206,7 +199,7 @@ export const createBloomFilter = (pixi: PixiModule, initial: BloomOptions): Bloo
       const baseResolution = input.source.resolution;
       const chain: Texture[] = [];
       let source = input;
-      const count = Math.max(1, Math.min(8 + LUMIERE_NEUTRAL_OFFSET, Math.round(levels)));
+      const count = Math.max(1, Math.min(8, Math.round(levels)));
       for (let level = 1; level <= count; level += 1) {
         const resolution = baseResolution / 2 ** level;
         if (Math.min(width, height) * resolution < 2) break;
