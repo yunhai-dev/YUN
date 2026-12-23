@@ -30,7 +30,7 @@ export const HeadlineGroup = styled.div`
   align-items: center;
 `;
 
-export const Headline = styled.p`
+export const Headline = styled.h1`
   margin-top: 1rem;
   color: #fff;
   text-align: center;

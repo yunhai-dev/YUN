@@ -305,6 +305,9 @@ export const VisualizerPlayer = ({
           />
         )}
 
+        <h1 className="sr-only">
+          {title} — {author}
+        </h1>
         <header
           inert={chromeHidden}
           className={cn(

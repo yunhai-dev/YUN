@@ -26,7 +26,7 @@ export const NoomoHomeHero: React.FC<{ onStartByClick?: () => void }> = ({ onSta
   const state = useNoomoStore();
   const heroParentRef = useRef<HTMLDivElement | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
-  const deskRef = useRef<HTMLHeadingElement | null>(null);
+  const deskRef = useRef<HTMLParagraphElement | null>(null);
   const [isVisible, setIsVisible] = useState(true);
 
   const handleMouseMove = () => {
@@ -147,14 +147,14 @@ export const NoomoHomeHero: React.FC<{ onStartByClick?: () => void }> = ({ onSta
     >
       <div className="h-full flex items-end w-full fixed top-0 left-0 z-1 xs:pb-40 lg:pb-0">
         <div className="container xs:pb-[30vh] lg:pb-0 relative">
-          <h2 ref={deskRef} className="lg:text-sans-66 xs:text-sans-38 text-brand-black">
+          <p ref={deskRef} className="lg:text-sans-66 xs:text-sans-38 text-brand-black">
             从问题出发
             <br />
             <span className="xs:text-serif-26 lg:text-serif-66 font-300 xs:mt-10 lg:mt-0 lg:ml-60 xs:mr-0 lg:mr-15">
               把想法
             </span>
             写成工具
-          </h2>
+          </p>
           <h1 ref={titleRef} className="pointer-events-none">
             云云亦海
           </h1>

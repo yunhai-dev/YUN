@@ -1,72 +1,43 @@
 import type { Metadata } from "next";
 import { getAllBlogPosts } from "@/lib/blog-posts";
 import { avatarImage, baseUrl, siteName } from "@/lib/site";
-import type { BlogResourceSummary } from "@/components/blog/ResourceCard";
+import { getBlogArchivePageCount } from "@/lib/blog-pagination";
+import BlogArchivePage from "@/components/blog/BlogArchivePage";
 import { BlogScrollRestoration } from "./BlogScrollRestoration";
-import { BlogResourcesBrowser } from "./BlogResourcesBrowser";
+
+const title = "技术博客 - AI 开发与全栈开发文章";
+const description = `${siteName} 博客 - 技术文章、AI 开发、全栈开发经验与项目分享。`;
 
 export const metadata: Metadata = {
-  title: "技术博客 - AI开发与全栈开发文章",
-  description: `${siteName} 博客 - 技术文章、AI开发、全栈开发经验与项目分享。`,
-  keywords: ["技术博客", "AI开发", "Python", "Next.js", "全栈开发", "YunHai"],
+  title,
+  description,
+  keywords: ["技术博客", "AI 开发", "Python", "Next.js", "全栈开发", "YunHai"],
+  alternates: { canonical: `${baseUrl}/blog` },
   openGraph: {
-    title: `博客 | ${siteName}`,
-    description: `${siteName} 博客 - 技术文章、AI开发、全栈开发经验与项目分享。`,
-    url: `${baseUrl}/blog`,
-    images: [avatarImage],
     type: "website",
+    title: `博客 | ${siteName}`,
+    description,
+    url: `${baseUrl}/blog`,
+    siteName,
+    locale: "zh_CN",
+    images: [avatarImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `博客 | ${siteName}`,
-    description: `${siteName} 博客 - 技术文章、AI开发、全栈开发经验与项目分享。`,
+    description,
     images: [avatarImage],
-  },
-  alternates: {
-    canonical: `${baseUrl}/blog`,
   },
 };
 
 export default async function BlogPage() {
   const allPosts = await getAllBlogPosts();
-
-  const summaries: BlogResourceSummary[] = allPosts.map((post) => ({
-    slug: post.slug,
-    title: post.title,
-    category: post.category,
-    lastEdited: post.lastEdited,
-    excerpt: post.excerpt,
-    imageUrl: post.imageUrl,
-    tags: post.tags,
-    readingTime: post.readingTime,
-  }));
-
-  const collectionSchema = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: `博客 | ${siteName}`,
-    description: `${siteName} 博客 - 技术文章、AI开发、全栈开发经验与项目分享。`,
-    url: `${baseUrl}/blog`,
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: allPosts.slice(0, 10).map((post, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        url: `${baseUrl}/blog/${post.slug}`,
-        name: post.title,
-      })),
-    },
-  };
+  const totalPages = getBlogArchivePageCount(allPosts.length);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
-      />
       <BlogScrollRestoration />
-
-      <BlogResourcesBrowser allPosts={summaries} />
+      <BlogArchivePage allPosts={allPosts} page={1} totalPages={totalPages} />
     </>
   );
 }

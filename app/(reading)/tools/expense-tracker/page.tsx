@@ -483,10 +483,13 @@ const ExpenseTrackerPage = () => {
     e.target.value = "";
   }
 
+  const title = "固定支出管理";
   if (!hydrated) {
     return (
       <main className="min-h-screen flex flex-col">
-        <div className="main pt-32 pb-16" />
+        <div className="main pt-32 pb-16">
+          <h1 className="sr-only">{title}</h1>
+        </div>
       </main>
     );
   }
@@ -499,7 +502,7 @@ const ExpenseTrackerPage = () => {
           <div className="flex items-center gap-3">
             <Wallet className="h-8 w-8 text-primary" />
             <div>
-              <h1 className="text-4xl font-bold">固定支出管理</h1>
+              <h1 className="text-4xl font-bold">{title}</h1>
               <p className="text-sm text-muted-foreground">
                 记录每月固定支出，日历 / 列表 / 汇总视图，本地存储
               </p>

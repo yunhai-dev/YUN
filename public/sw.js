@@ -15,10 +15,12 @@ const TOOL_ROUTES = [
   '/tools/flv-online',
   '/tools/comment-system',
   '/tools/p2p-transfer',
+  '/tools/expense-tracker',
 ];
 const PRECACHE_URLS = [
   ...TOOL_ROUTES,
   '/tools/manifest.json',
+  '/tools/icon.svg',
   '/JetBrainsMono-Regular.woff2',
   '/JetBrainsMono-SemiBold.woff2',
 ];
@@ -56,8 +58,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (request.mode === 'navigate' && url.pathname.startsWith('/tools')) {
-    event.respondWith(networkFirst(request, '/tools'));
+  if (request.mode === 'navigate') {
+    if (url.pathname === '/tools' || url.pathname.startsWith('/tools/')) {
+      event.respondWith(networkFirst(request, '/tools'));
+    }
     return;
   }
 

@@ -79,7 +79,7 @@ export const NoomoCaseView: React.FC<{ data: CaseStudyData }> = ({ data }) => {
                     key={tag}
                     className="xs:text-sans-16 lg:text-sans-18 text-white flex xs:mr-16 lg:mr-25"
                   >
-                    <img alt="star" className="w-10 mr-4" src="/noomo/images/svg/tagsStar.svg" />
+                    <img alt="" className="w-10 mr-4" src="/noomo/images/svg/tagsStar.svg" />
                     <span dangerouslySetInnerHTML={{ __html: tag }} />
                   </span>
                 ))}
@@ -133,6 +133,7 @@ export const NoomoCaseView: React.FC<{ data: CaseStudyData }> = ({ data }) => {
           >
             <Link
               href="/"
+              aria-label="返回云海全景"
               onNavigate={(event) => {
                 event.preventDefault();
                 navigateWithTransition("/");
@@ -144,11 +145,11 @@ export const NoomoCaseView: React.FC<{ data: CaseStudyData }> = ({ data }) => {
                 <div className="gradient gradient-2 absolute w-full h-full top-0 left-0 z-2" />
                 <div className="bb lg:hidden xs:block" />
                 <img
-                  alt="circle"
+                  alt=""
                   src="/noomo/images/svg/soundBorder.svg"
                   className="lg:block xs:hidden border-circle scale-104 absolute z-3 w-57 h-57 top-1 left-1 transition-all duration-600"
                 />
-                <img alt="arrow" className="rotate-180" src="/noomo/images/svg/backArrowNew.svg" />
+                <img alt="" className="rotate-180" src="/noomo/images/svg/backArrowNew.svg" />
               </div>
               <div className="ml-28 relative lg:block xs:hidden">
                 <p className="text-sans-18 text-white mb-8">Back to</p>
@@ -182,12 +183,12 @@ export const NoomoCaseView: React.FC<{ data: CaseStudyData }> = ({ data }) => {
                 <div className="gradient gradient-2 absolute w-full h-full top-0 left-0 z-2" />
                 <div className="bb lg:hidden xs:block" />
                 <img
-                  alt="circle"
+                  alt=""
                   src="/noomo/images/svg/soundBorder.svg"
                   className="lg:block xs:hidden border-circle scale-104 absolute z-3 w-57 h-57 top-1 left-1 transition-all duration-600"
                 />
                 <p className="text-sans-18 xs:block lg:hidden text-white mr-9">Next Project</p>
-                <img alt="arrow" src="/noomo/images/svg/backArrowNew.svg" />
+                <img alt="" src="/noomo/images/svg/backArrowNew.svg" />
               </div>
             </Link>
           </div>

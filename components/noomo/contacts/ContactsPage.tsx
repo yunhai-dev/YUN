@@ -38,7 +38,7 @@ export default function ContactsPage() {
             <MoreLink
               onMouseEnter={() => noomoStore.setCursorHover(true)}
               onMouseLeave={() => noomoStore.setCursorHover(false)}
-              href="/contact/"
+              href="/contact"
             >
               更多联系方式 &amp; FAQ
             </MoreLink>

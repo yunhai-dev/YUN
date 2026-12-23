@@ -963,7 +963,7 @@ School.vue
 
 ​	使用方法：
 
-​		打标识：<h1 ref="xx"></h1>或<school ref="xx"></school>
+​		打标识：`<h1 ref="xx"></h1>` 或 `<school ref="xx"></school>`
 
 ​		获取：this.$refs.xx
 

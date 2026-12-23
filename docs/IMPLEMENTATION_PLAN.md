@@ -78,3 +78,13 @@
   1. [x] Audit application paths, dependencies, and runtime hotspots
   2. [x] Remove verified dead code and fix measurable overhead
   3. [x] Verify affected routes and record remaining findings
+
+## SEO remediation
+
+- Status: completed. Browser and deployed-site checks remain unverified.
+- Detailed plan: [docs/plan/seo-remediation.md](./plan/seo-remediation.md)
+- Phases:
+  1. [x] Fix page-level metadata, canonical URLs, and structured data
+  2. [x] Restore robots, sitemap, RSS, and legacy contact content
+  3. [x] Fix heading semantics, crawlable links, and PWA manifest scope
+  4. [x] Verify generated routes and SEO output

@@ -4,6 +4,13 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 Visit `/about` from the site menu to meet YunHai and read about his work and Yunnan roots. The page shares the 3D scene with `/contacts`.
 
+## Public URLs
+
+- `/contact` contains the original contact information and FAQ. `/contacts` opens the 3D contact page.
+- `/blog` starts the archive. `/blog/page/2` and subsequent pages have their own URLs.
+- `/robots.txt` points to `/sitemap.xml`, which lists the site's canonical pages. Subscribe to recent blog posts at `/rss.xml`.
+- The installable tools app opens at `/tools` and includes the individual tool pages.
+
 ## Getting Started
 
 First, run the development server:

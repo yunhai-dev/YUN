@@ -39,7 +39,7 @@ export async function generateMetadata({
       title: post.title,
       description: post.excerpt,
       type: "article",
-      publishedTime: post.lastEdited,
+      publishedTime: formatDateToISO(post.lastEdited),
       authors: [post.author],
       images: [imageUrl],
       url: canonicalUrl,
@@ -64,16 +64,17 @@ export async function generateMetadata({
   };
 }
 
-function formatDateToISO(dateStr: string): string {
+function formatDateToISO(dateStr: string): string | undefined {
   const match = dateStr.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
   if (match) {
     const year = match[1];
     const month = match[2].padStart(2, "0");
     const day = match[3].padStart(2, "0");
-    return `${year}-${month}-${day}T00:00:00+08:00`;
+    const parsed = new Date(`${year}-${month}-${day}T00:00:00+08:00`);
+    return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
   }
   const parsed = new Date(dateStr);
-  return Number.isNaN(parsed.getTime()) ? new Date().toISOString() : parsed.toISOString();
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
 }
 
 export default function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -100,7 +101,7 @@ async function BlogArticle({ params }: { params: Promise<{ slug: string }> }) {
     notFound();
   }
 
-  const { content, headings } = await markdownToHtml(post.content);
+  const { content, headings } = await markdownToHtml(post.content, { headingOffset: 1 });
   const isoDate = formatDateToISO(post.lastEdited);
   const articleUrl = `${baseUrl}/blog/${slug}`;
 
@@ -174,7 +175,9 @@ async function BlogArticle({ params }: { params: Promise<{ slug: string }> }) {
       <ReadingProgress />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
       />
       <script
         type="application/ld+json"
@@ -188,7 +191,7 @@ async function BlogArticle({ params }: { params: Promise<{ slug: string }> }) {
               name: item.name,
               item: item.url.startsWith("http") ? item.url : `${baseUrl}${item.url}`,
             })),
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
 

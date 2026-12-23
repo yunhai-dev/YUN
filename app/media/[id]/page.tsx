@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Script from "next/script";
 import { notFound } from "next/navigation";
 import { getAllMediaItems, getMediaItemById } from "@/data/media";
 import type { MediaItem } from "@/types/media";
@@ -29,16 +28,9 @@ export async function generateMetadata({
       title: `${musicItem.title} | ${siteName}音乐`,
       description: `在${siteName}欣赏 ${musicItem.title} 的音乐作品与介绍`,
       type: "music.song",
-      images: musicItem.imageUrl
-        ? [
-            {
-              url: musicItem.imageUrl,
-              width: 1200,
-              height: 630,
-              alt: musicItem.title,
-            },
-          ]
-        : undefined,
+      url: `${baseUrl}/media/${musicItem.id}`,
+      locale: "zh_CN",
+      images: musicItem.imageUrl ? [{ url: musicItem.imageUrl, alt: musicItem.title }] : undefined,
       siteName,
     },
     twitter: {
@@ -79,16 +71,17 @@ async function MediaDetailContent({ params }: { params: Promise<{ id: string }> 
     url: `${baseUrl}/media/${musicItem.id}`,
     byArtist: {
       "@type": "MusicGroup",
-      name: siteName,
+      name: musicItem.author,
     },
   };
 
   return (
     <>
-      <Script
-        id="music-structured-data"
+      <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
       />
       <MusicDetail musicItem={musicItem} />
     </>

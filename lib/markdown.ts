@@ -62,7 +62,9 @@ const renderColorCode = (text: string): string | null => {
 
 export async function markdownToHtml(
   markdown: string,
+  options: { headingOffset?: number } = {},
 ): Promise<{ content: string; headings: TableOfContents[] }> {
+  const headingOffset = options.headingOffset ?? 0;
   const headings: TableOfContents[] = [];
   const idCount: Record<string, number> = {};
   let mermaidIdCounter = 0;
@@ -123,8 +125,9 @@ export async function markdownToHtml(
       const customIdMatch = text.match(/\s*\{#([A-Za-z0-9_-]+)}$/);
       const title = customIdMatch ? text.slice(0, customIdMatch.index) : text;
       const id = customIdMatch ? customIdMatch[1] : generateHeadingId(title);
-      headings.push({ id, title: title.replace(/<[^>]*>/g, ""), level: depth });
-      return `<h${depth} id="${id}">${title}</h${depth}>\n`;
+      const level = Math.min(6, depth + headingOffset);
+      headings.push({ id, title: title.replace(/<[^>]*>/g, ""), level });
+      return `<h${level} id="${id}">${title}</h${level}>\n`;
     },
 
     // 处理段落

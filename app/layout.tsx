@@ -49,15 +49,12 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL(baseUrl),
-  alternates: {
-    canonical: baseUrl,
-  },
   openGraph: {
     title: siteName,
     description,
     url: baseUrl,
     siteName,
-    images: [{ url: avatarImage, width: 1200, height: 630 }],
+    images: [avatarImage],
     locale: "zh_CN",
     type: "website",
   },
@@ -96,6 +93,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var p=window.location.pathname;if(p==='/'||p==='/cases'||p.indexOf('/cases/')===0||p==='/contacts'||p==='/contacts/'||p==='/about'||p==='/about/'){document.documentElement.classList.add('noomo-active');var vh=((window.visualViewport&&window.visualViewport.height)||window.innerHeight)*0.01;document.documentElement.style.setProperty('--app-vh',vh+'px');}}catch(e){}})();`,
           }}
+        />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={`${siteName} RSS`}
+          href="/rss.xml"
         />
       </head>
       <body className={`${inter.className} min-h-full`}>

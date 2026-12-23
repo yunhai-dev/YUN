@@ -2,20 +2,31 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ResourceCard, type BlogResourceSummary } from "@/components/blog/ResourceCard";
 import { CategoryFeatureCarousel } from "@/components/blog/CategoryFeatureCarousel";
+import {
+  BLOG_ARCHIVE_PAGE_SIZE,
+  BLOG_FEATURED_POST_COUNT,
+  getBlogArchivePageHref,
+} from "@/lib/blog-pagination";
 
 interface ClaudeResourcesBrowserProps {
   allPosts: BlogResourceSummary[];
+  initialPage?: number;
+  totalPages?: number;
 }
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = BLOG_ARCHIVE_PAGE_SIZE;
 const TOP_CATEGORY_LIMIT = 12;
 const MIN_CATEGORY_COUNT = 2;
-
-export function BlogResourcesBrowser({ allPosts }: ClaudeResourcesBrowserProps) {
+export function BlogResourcesBrowser({
+  allPosts,
+  initialPage = 1,
+  totalPages: staticTotalPages,
+}: ClaudeResourcesBrowserProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
@@ -59,20 +70,14 @@ export function BlogResourcesBrowser({ allPosts }: ClaudeResourcesBrowserProps) 
     };
   }, [allPosts]);
 
-  // Carousel featured posts (5 posts)
-  const carouselPosts = useMemo(() => allPosts.slice(0, 5), [allPosts]);
-
+  const carouselPosts = useMemo(() => allPosts.slice(0, BLOG_FEATURED_POST_COUNT), [allPosts]);
   const hasActiveFilter = !!activeCategory || !!searchQuery.trim();
 
   // Filtered list for grid. While filtering, the carousel is hidden so every match is reachable.
   const filteredPosts = useMemo(() => {
+    if (!hasActiveFilter) return allPosts.slice(BLOG_FEATURED_POST_COUNT);
     const q = searchQuery.trim().toLowerCase();
-    const featuredSlugs = hasActiveFilter
-      ? new Set<string>()
-      : new Set(carouselPosts.map((post) => post.slug));
     return allPosts.filter((post) => {
-      if (featuredSlugs.has(post.slug)) return false;
-
       if (activeCategory) {
         const categories = post.category
           .split(",")
@@ -89,14 +94,14 @@ export function BlogResourcesBrowser({ allPosts }: ClaudeResourcesBrowserProps) 
 
       return true;
     });
-  }, [allPosts, carouselPosts, activeCategory, searchQuery, hasActiveFilter]);
+  }, [allPosts, activeCategory, searchQuery, hasActiveFilter]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE));
-  const safePage = Math.min(currentPage, totalPages);
+  const totalPages = hasActiveFilter
+    ? Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE))
+    : (staticTotalPages ?? Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE)));
+  const safePage = hasActiveFilter ? Math.min(currentPage, totalPages) : initialPage;
   const pageStart = (safePage - 1) * PAGE_SIZE;
   const pagedPosts = filteredPosts.slice(pageStart, pageStart + PAGE_SIZE);
-  const matchCount = hasActiveFilter ? filteredPosts.length : allPosts.length;
-
   const pageItems: Array<number | "ellipsis-start" | "ellipsis-end"> = [];
   if (totalPages <= 7) {
     for (let page = 1; page <= totalPages; page += 1) pageItems.push(page);
@@ -140,10 +145,11 @@ export function BlogResourcesBrowser({ allPosts }: ClaudeResourcesBrowserProps) 
   return (
     <section className="reading-browser">
       <div className="page-container">
-        {/* Featured carousel */}
-        {!hasActiveFilter && <CategoryFeatureCarousel posts={carouselPosts} />}
+        {initialPage === 1 && !hasActiveFilter && <CategoryFeatureCarousel posts={carouselPosts} />}
 
-        {/* Section heading + toolbar */}
+        <h1 className="reading-section-title">
+          {initialPage === 1 ? "技术博客：AI 应用与全栈开发" : `技术博客文章第 ${initialPage} 页`}
+        </h1>
         <div ref={listTopRef} className="reading-section-head">
           <div>
             <p className="reading-section-label">Archive</p>
@@ -318,7 +324,7 @@ export function BlogResourcesBrowser({ allPosts }: ClaudeResourcesBrowserProps) 
                     onClick={() => setShowFilters(false)}
                     className="h-10 flex-1 cursor-pointer rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
                   >
-                    查看 {matchCount} 篇文章
+                    查看 {hasActiveFilter ? filteredPosts.length : allPosts.length} 篇文章
                   </button>
                 </div>
               </aside>
@@ -329,16 +335,27 @@ export function BlogResourcesBrowser({ allPosts }: ClaudeResourcesBrowserProps) 
         {/* Pagination */}
         {totalPages > 1 && (
           <nav className="blog-pagination" aria-label="文章分页">
-            <button
-              type="button"
-              onClick={() => goToPage(safePage - 1)}
-              disabled={safePage <= 1}
-              aria-label="上一页"
-              className="blog-page-btn"
-            >
-              <ChevronLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">上一页</span>
-            </button>
+            {hasActiveFilter || safePage <= 1 ? (
+              <button
+                type="button"
+                onClick={() => goToPage(safePage - 1)}
+                disabled={safePage <= 1}
+                aria-label="上一页"
+                className="blog-page-btn"
+              >
+                <ChevronLeft className="h-4 w-4" />
+                <span className="hidden sm:inline">上一页</span>
+              </button>
+            ) : (
+              <Link
+                href={getBlogArchivePageHref(safePage - 1)}
+                aria-label="上一页"
+                className="blog-page-btn"
+              >
+                <ChevronLeft className="h-4 w-4" />
+                <span className="hidden sm:inline">上一页</span>
+              </Link>
+            )}
 
             <div className="blog-pagination-pages">
               {pageItems.map((item) => {
@@ -350,7 +367,7 @@ export function BlogResourcesBrowser({ allPosts }: ClaudeResourcesBrowserProps) 
                   );
                 }
                 const active = item === safePage;
-                return (
+                return hasActiveFilter ? (
                   <button
                     key={item}
                     type="button"
@@ -364,6 +381,19 @@ export function BlogResourcesBrowser({ allPosts }: ClaudeResourcesBrowserProps) 
                   >
                     {item}
                   </button>
+                ) : (
+                  <Link
+                    key={item}
+                    href={getBlogArchivePageHref(item)}
+                    aria-label={`第 ${item} 页`}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "blog-page-btn blog-page-number",
+                      active && "blog-page-btn--active",
+                    )}
+                  >
+                    {item}
+                  </Link>
                 );
               })}
             </div>
@@ -372,16 +402,27 @@ export function BlogResourcesBrowser({ allPosts }: ClaudeResourcesBrowserProps) 
               {safePage} / {totalPages}
             </span>
 
-            <button
-              type="button"
-              onClick={() => goToPage(safePage + 1)}
-              disabled={safePage >= totalPages}
-              aria-label="下一页"
-              className="blog-page-btn"
-            >
-              <span className="hidden sm:inline">下一页</span>
-              <ChevronRight className="h-4 w-4" />
-            </button>
+            {hasActiveFilter || safePage >= totalPages ? (
+              <button
+                type="button"
+                onClick={() => goToPage(safePage + 1)}
+                disabled={safePage >= totalPages}
+                aria-label="下一页"
+                className="blog-page-btn"
+              >
+                <span className="hidden sm:inline">下一页</span>
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            ) : (
+              <Link
+                href={getBlogArchivePageHref(safePage + 1)}
+                aria-label="下一页"
+                className="blog-page-btn"
+              >
+                <span className="hidden sm:inline">下一页</span>
+                <ChevronRight className="h-4 w-4" />
+              </Link>
+            )}
           </nav>
         )}
       </div>
