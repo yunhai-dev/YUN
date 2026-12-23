@@ -6,7 +6,6 @@ const quickLinks = [
   { href: "/blog/", label: "博客" },
   { href: "/docs/", label: "文档" },
   { href: "/tools/", label: "工具" },
-  { href: "/api/", label: "API" },
   { href: "/media/", label: "音乐" },
   { href: "/about", label: "关于" },
   { href: "/contacts", label: "联系" },

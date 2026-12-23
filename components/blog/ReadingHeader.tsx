@@ -3,11 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  NoomoSiteMenu,
-  siteMenuExploreItems,
-  siteMenuPrimaryItems,
-} from "@/components/noomo/NoomoSiteMenu";
+import { NoomoSiteMenu, siteMenuPrimaryItems } from "@/components/noomo/NoomoSiteMenu";
 import { avatarImage } from "@/lib/site";
 
 export function ReadingHeader() {
@@ -28,10 +24,7 @@ export function ReadingHeader() {
     const normalized = href.replace(/\/$/, "") || "/";
     return pathname === normalized || pathname.startsWith(`${normalized}/`);
   };
-  const primaryActiveIndex = siteMenuPrimaryItems.findIndex((item) => isPathActive(item.href));
-  const exploreActive = siteMenuExploreItems.some((item) => isPathActive(item.href));
-  const menuActiveIndex =
-    primaryActiveIndex >= 0 ? primaryActiveIndex : exploreActive ? siteMenuPrimaryItems.length : -1;
+  const activeIndex = siteMenuPrimaryItems.findIndex((item) => isPathActive(item.href));
 
   return (
     <>
@@ -72,8 +65,7 @@ export function ReadingHeader() {
       <NoomoSiteMenu
         open={isOpen}
         onClose={closeMenu}
-        activeIndex={menuActiveIndex}
-        exploreActive={exploreActive}
+        activeIndex={activeIndex}
         menuId="reading-site-menu"
       />
     </>

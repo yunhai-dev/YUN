@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import NextLink from "next/link";
 import { SiGitee, SiGithub, SiRss } from "react-icons/si";
 
@@ -24,12 +24,6 @@ export const siteMenuPrimaryItems: SiteMenuLink[] = [
   { href: "/contacts", label: "Contact", zh: "联系" },
 ];
 
-export const siteMenuExploreItems: SiteMenuLink[] = [
-  { href: "/api/", label: "API", zh: "接口" },
-  { href: "/anniversary/", label: "Days", zh: "纪念日" },
-  { href: "/test/", label: "Lab", zh: "测试" },
-];
-
 const socialItems = [
   { href: "https://github.com/yunhai-dev", label: "GitHub", external: true, icon: SiGithub },
   { href: "https://gitee.com/yun2hai", label: "Gitee", external: true, icon: SiGitee },
@@ -41,8 +35,6 @@ interface NoomoSiteMenuProps {
   onClose: () => void;
   /** Index into `siteMenuPrimaryItems` for the current page; -1 when none. */
   activeIndex?: number;
-  /** Highlight and expand Explore when the current page is one of its links. */
-  exploreActive?: boolean;
   menuId?: string;
   /** Lets hosts keep their own router link (e.g. next-view-transitions). */
   linkComponent?: React.ElementType;
@@ -53,7 +45,6 @@ export const NoomoSiteMenu: React.FC<NoomoSiteMenuProps> = ({
   open,
   onClose,
   activeIndex = -1,
-  exploreActive = false,
   menuId = "noomo-site-menu",
   linkComponent,
   onNavigate,
@@ -61,19 +52,10 @@ export const NoomoSiteMenu: React.FC<NoomoSiteMenuProps> = ({
   const LinkComponent = linkComponent ?? NextLink;
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const onCloseRef = useRef(onClose);
-  const [exploreOpen, setExploreOpen] = useState(false);
 
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
-
-  useEffect(() => {
-    if (!open) {
-      setExploreOpen(false);
-      return;
-    }
-    setExploreOpen(exploreActive);
-  }, [open, exploreActive]);
 
   useEffect(() => {
     if (!open) return;
@@ -87,7 +69,6 @@ export const NoomoSiteMenu: React.FC<NoomoSiteMenuProps> = ({
 
   // Anchor the active page at level 0; rows outside it step back one step per row.
   const stairLevel = (index: number) => (activeIndex >= 0 ? Math.abs(index - activeIndex) : index);
-  const exploreLevel = stairLevel(siteMenuPrimaryItems.length);
   const handleItemClick = (event: React.MouseEvent, href: string) => {
     onClose();
     onNavigate?.(event, href);
@@ -213,93 +194,6 @@ export const NoomoSiteMenu: React.FC<NoomoSiteMenuProps> = ({
                     </LinkComponent>
                   );
                 })}
-
-                <div
-                  className="flex flex-col items-start self-stretch"
-                  style={{
-                    transitionDelay: open ? `${120 + siteMenuPrimaryItems.length * 35}ms` : "0ms",
-                    opacity: open ? 1 : 0,
-                    transform: open ? "translateY(0)" : "translateY(16px)",
-                    transitionProperty: "opacity, transform",
-                    transitionDuration: "500ms",
-                    transitionTimingFunction: "ease-out",
-                  }}
-                  onMouseLeave={() => setExploreOpen(false)}
-                  onBlurCapture={(event) => {
-                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                      setExploreOpen(false);
-                    }
-                  }}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={exploreOpen}
-                    aria-controls={`${menuId}-explore`}
-                    onMouseEnter={() => setExploreOpen(true)}
-                    onClick={() => setExploreOpen((value) => !value)}
-                    className="group flex items-baseline gap-14 border-b border-[#29345a]/10 py-9 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#6248a4]/40"
-                    style={{ marginLeft: `calc(var(--stair-step) * ${exploreLevel})` }}
-                  >
-                    <span className="w-24 shrink-0 noomo-menu-sans-16 tabular-nums text-[#6248a4]/40">
-                      {String(siteMenuPrimaryItems.length + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      className={`text-[clamp(24px,3.6vw,40px)] leading-[1.08] transition-colors duration-300 ${
-                        exploreOpen || exploreActive
-                          ? "text-[#29345a]"
-                          : "text-[#29345a]/60 group-hover:text-[#29345a]"
-                      }`}
-                    >
-                      Explore <span className="opacity-60">· 探索</span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={`self-center noomo-menu-sans-16 transition-transform duration-300 ${
-                        exploreOpen
-                          ? "rotate-45 text-[#6248a4]"
-                          : "text-[#29345a]/25 group-hover:text-[#29345a]/55"
-                      }`}
-                    >
-                      +
-                    </span>
-                  </button>
-
-                  <div
-                    id={`${menuId}-explore`}
-                    inert={!exploreOpen}
-                    aria-hidden={!exploreOpen}
-                    className={`grid self-stretch transition-[grid-template-rows,opacity] duration-500 ease-out ${
-                      exploreOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="flex flex-col items-start pb-10 pt-6">
-                        {siteMenuExploreItems.map((item, index) => (
-                          <LinkComponent
-                            key={item.href}
-                            href={item.href}
-                            onClick={(event: React.MouseEvent) => handleItemClick(event, item.href)}
-                            className="group flex items-baseline gap-8 border-b border-[#29345a]/10 py-5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#6248a4]/40"
-                            style={{
-                              // Children start one step past Explore, then keep stepping right.
-                              marginLeft: `calc(var(--stair-step) * ${exploreLevel + 1 + index * 0.67})`,
-                            }}
-                          >
-                            <span className="w-16 shrink-0 noomo-menu-sans-16 tabular-nums text-[#6248a4]/40">
-                              {String.fromCharCode(97 + index)}
-                            </span>
-                            <span className="noomo-menu-sans-18 text-[#29345a]/55 transition-colors duration-300 group-hover:text-[#29345a]">
-                              {item.label} <span className="opacity-60">· {item.zh}</span>
-                            </span>
-                            <span className="noomo-menu-sans-16 text-[#29345a]/25 transition-colors duration-300 group-hover:text-[#29345a]/55">
-                              ↗
-                            </span>
-                          </LinkComponent>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
               </nav>
             </div>
 
