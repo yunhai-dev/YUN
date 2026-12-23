@@ -3,15 +3,6 @@ import styled from "styled-components";
 const sansType = "var(--font-sans-regular), sans-serif";
 const serifType = "var(--font-serif), serif";
 
-export const PageRoot = styled.div<{ $visible: boolean }>`
-  min-height: 100vh;
-  position: relative;
-  z-index: 1000;
-  opacity: 0;
-  transition: opacity 0.5s cubic-bezier(0.65, 0.05, 0.36, 1);
-  ${({ $visible }) => $visible && "opacity: 1;"}
-`;
-
 export const ContactsFooter = styled.footer`
   display: flex;
   flex-direction: column;

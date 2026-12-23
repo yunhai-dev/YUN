@@ -1,5 +1,9 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## About
+
+Visit `/about` from the site menu to meet YunHai and read about his work and Yunnan roots. The page shares the 3D scene with `/contacts`.
+
 ## Getting Started
 
 First, run the development server:

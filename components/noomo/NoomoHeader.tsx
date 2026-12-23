@@ -15,7 +15,7 @@ export const NoomoHeader: React.FC<{
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const handleLink = (e: React.MouseEvent, target: string) => {
-    if (onNavigate) {
+    if (onNavigate && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
       e.preventDefault();
       onNavigate(target);
     }
@@ -67,7 +67,8 @@ export const NoomoHeader: React.FC<{
 
   const isActive = (href: string) =>
     (href === "/" && state.currentPage === "home") ||
-    (href === "/contacts" && state.currentPage === "contacts");
+    (href === "/contacts" && state.currentPage === "contacts") ||
+    (href === "/about" && state.currentPage === "about");
   const activePrimaryIndex = siteMenuPrimaryItems.findIndex((item) => isActive(item.href));
 
   return (
@@ -152,7 +153,7 @@ export const NoomoHeader: React.FC<{
         activeIndex={activePrimaryIndex}
         menuId="noomo-site-menu"
         onNavigate={(event, href) => {
-          if (href === "/" || href === "/contacts") handleLink(event, href);
+          if (href === "/" || href === "/contacts" || href === "/about") handleLink(event, href);
         }}
       />
     </>

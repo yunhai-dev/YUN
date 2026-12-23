@@ -171,11 +171,11 @@ export const NoomoExperienceShell: React.FC<{ children: React.ReactNode }> = ({ 
 
       const fromHome = cur === "/";
       const fromCase = cur.startsWith("/cases/");
-      const fromContacts = cur === "/contacts";
+      const fromContactScene = cur === "/contacts" || cur === "/about";
 
       const toHome = next === "/";
       const toCase = next.startsWith("/cases/");
-      const toContacts = next === "/contacts";
+      const contactPage = next === "/about" ? "about" : next === "/contacts" ? "contacts" : null;
 
       const finish = () => {
         router.push(targetPath);
@@ -188,9 +188,9 @@ export const NoomoExperienceShell: React.FC<{ children: React.ReactNode }> = ({ 
         cursor: snap.cursorTransition,
       };
 
-      if (fromHome && toContacts) {
+      if (fromHome && contactPage) {
         noomoStore.setCursorTransition(1);
-        noomoStore.setCurrentPage("contacts");
+        noomoStore.setCurrentPage(contactPage);
         noomoStore.setSectionColor("dark");
         gsap.to(tweenObj, {
           contact: 1,
@@ -236,7 +236,7 @@ export const NoomoExperienceShell: React.FC<{ children: React.ReactNode }> = ({ 
         return;
       }
 
-      if (fromCase && toContacts) {
+      if (fromCase && contactPage) {
         snap.scroll?.paused(true);
         gsap.to(tweenObj, {
           ice: 1,
@@ -247,17 +247,16 @@ export const NoomoExperienceShell: React.FC<{ children: React.ReactNode }> = ({ 
             noomoStore.setContactTransition(tweenObj.contact);
           },
           onComplete: () => {
-            noomoStore.setCurrentPage("contacts");
+            noomoStore.setCurrentPage(contactPage);
             snap.scroll?.paused(false);
             snap.scroll?.scrollTop(0, false);
-            noomoStore.setVideoElement(null);
             finish();
           },
         });
         return;
       }
 
-      if (fromContacts && toHome) {
+      if (fromContactScene && toHome) {
         noomoStore.setSectionColor("light");
         noomoStore.setVideoTransition(0);
         noomoStore.setIceTransition(0);
@@ -273,7 +272,7 @@ export const NoomoExperienceShell: React.FC<{ children: React.ReactNode }> = ({ 
         return;
       }
 
-      if (fromContacts && toCase) {
+      if (fromContactScene && toCase) {
         noomoStore.setCurrentPage("cases");
         noomoStore.setSectionColor("dark");
         gsap.to(tweenObj, {

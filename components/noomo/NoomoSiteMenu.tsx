@@ -20,7 +20,7 @@ export const siteMenuPrimaryItems: SiteMenuLink[] = [
   { href: "/docs/", label: "Docs", zh: "文档" },
   { href: "/tools/", label: "Tools", zh: "工具" },
   { href: "/media/", label: "Media", zh: "音乐" },
-  { href: "/about/", label: "About", zh: "关于" },
+  { href: "/about", label: "About", zh: "关于" },
   { href: "/contacts", label: "Contact", zh: "联系" },
 ];
 

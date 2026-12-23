@@ -13,7 +13,7 @@ export interface CrystalPosition {
 }
 
 export type SectionColor = "light" | "dark";
-export type NoomoPageType = "home" | "cases" | "contacts" | "";
+export type NoomoPageType = "home" | "cases" | "contacts" | "about" | "";
 
 const CRYSTAL_IDS = [
   "crystal0",

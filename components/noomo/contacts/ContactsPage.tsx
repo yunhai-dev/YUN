@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { noomoStore } from "@/lib/noomo/store";
-import { useNoomoStore } from "@/hooks/use-noomo-store";
+import { ContactScene } from "../ContactScene";
 import {
   BottomRow,
   CenterColumn,
@@ -12,27 +11,13 @@ import {
   HeadlineGroup,
   MoreLink,
   MoreLinkColumn,
-  PageRoot,
   SocialColumn,
   SocialLink,
 } from "./ContactsPage.styles";
 
 export default function ContactsPage() {
-  const state = useNoomoStore();
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    noomoStore.setCurrentPage("contacts");
-    noomoStore.setCursorHover(false);
-    noomoStore.setContactTransition(1);
-    noomoStore.setCursorTransition(1);
-    noomoStore.setSectionColor("dark");
-    const timer = window.setTimeout(() => setVisible(true), 0);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   return (
-    <PageRoot $visible={visible && !state.mobileMenuOpen}>
+    <ContactScene page="contacts">
       <ContactsFooter>
         <HeadlineGroup>
           <Headline>
@@ -90,6 +75,6 @@ export default function ContactsPage() {
           </SocialColumn>
         </BottomRow>
       </ContactsFooter>
-    </PageRoot>
+    </ContactScene>
   );
 }

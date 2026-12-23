@@ -93,7 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var p=window.location.pathname;if(p==='/'||p==='/cases'||p.indexOf('/cases/')===0||p==='/contacts'||p.indexOf('/contacts/')===0){document.documentElement.classList.add('noomo-active');var vh=((window.visualViewport&&window.visualViewport.height)||window.innerHeight)*0.01;document.documentElement.style.setProperty('--app-vh',vh+'px');}}catch(e){}})();`,
+            __html: `(function(){try{var p=window.location.pathname;if(p==='/'||p==='/cases'||p.indexOf('/cases/')===0||p==='/contacts'||p==='/contacts/'||p==='/about'||p==='/about/'){document.documentElement.classList.add('noomo-active');var vh=((window.visualViewport&&window.visualViewport.height)||window.innerHeight)*0.01;document.documentElement.style.setProperty('--app-vh',vh+'px');}}catch(e){}})();`,
           }}
         />
       </head>
