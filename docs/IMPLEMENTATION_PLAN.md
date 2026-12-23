@@ -22,3 +22,23 @@
   3. [x] Blog index (hero + carousel/search/tags/cards)
   4. [x] Blog article page (metadata, markdown, related, reading progress)
   5. [x] Verification (lint, typecheck, format, build)
+
+## Docs migration
+
+- Status: completed
+- Detailed plan: [docs/plan/docs-migration.md](./plan/docs-migration.md)
+- Phases:
+  1. [x] Copy docs content and navigation tree loader
+  2. [x] Add `/docs` redirect and `/docs/[slug]` static route
+  3. [x] Restyle docs client preserving original three-column layout
+  4. [x] Verification (lint, typecheck, format, build)
+
+## Tools migration
+
+- Status: completed
+- Detailed plan: [docs/plan/tools-migration.md](./plan/tools-migration.md)
+- Phases:
+  1. [x] Copy tools pages, metadata, and shared UI/hooks dependencies
+  2. [x] Wrap `/tools` under the reading shell with shared light palette tokens
+  3. [x] Adapt PWA manifest/service worker, imports, types, and legacy lint overrides
+  4. [x] Verification (format, lint, typecheck, build)

@@ -32,8 +32,9 @@ export interface TableOfContents {
   number?: string;
 }
 
-// 定义 SVG 图标
-const clipboardSvg = `<svg width="16" height="16" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M13 12.4316V7.8125C13 6.2592 14.2592 5 15.8125 5H40.1875C41.7408 5 43 6.2592 43 7.8125V32.1875C43 33.7408 41.7408 35 40.1875 35H35.5163" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32.1875 13H7.8125C6.2592 13 5 14.2592 5 15.8125V40.1875C5 41.7408 6.2592 43 7.8125 43H32.1875C33.7408 43 35 41.7408 35 40.1875V15.8125C35 14.2592 33.7408 13 32.1875 13Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>`;
+// 定义 SVG 图标（与页面 lucide Copy / Check 图标保持一致）
+const copySvg = `<svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+const checkSvg = `<svg class="copy-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
 
 const htmlEscapeMap: Record<string, string> = {
   "&": "&amp;",
@@ -99,7 +100,7 @@ export async function markdownToHtml(
       const highlighted = hljs.highlight(text, { language: validLang }).value;
       const macAction =
         '<div class="size-[12px] bg-red-600 rounded-full"></div> <div class="size-[12px] bg-yellow-600 rounded-full"></div> <div class="size-[12px] bg-green-600 rounded-full"></div>';
-      const header = `<div class="flex justify-between items-center code-header"><div class="filename flex items-center gap-1">${macAction}${filename ? filename : ""}</div><div class="flex items-center gap-2"><div class="langname">${langName}</div><button class="copy-btn" data-code="${encodeURIComponent(text)}" title="复制代码">${clipboardSvg}</button></div></div>`;
+      const header = `<div class="flex justify-between items-center code-header"><div class="filename flex items-center gap-1">${macAction}${filename ? filename : ""}</div><div class="flex items-center gap-2"><div class="langname">${langName}</div><button type="button" class="copy-btn" data-code="${encodeURIComponent(text)}" title="复制代码" aria-label="复制代码">${copySvg}${checkSvg}</button></div></div>`;
 
       return `<pre>${header}<code class="hljs ${validLang}">${highlighted}</code></pre>`;
     },
@@ -143,7 +144,7 @@ export async function markdownToHtml(
         .map((cell) => {
           const align = cell.align ? ` style="text-align:${cell.align}"` : "";
           const content = this.parser!.parseInline(cell.tokens);
-          return `<th${align}>${content}</th>`;
+          return `<th data-slot="table-head" class="h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground"${align}>${content}</th>`;
         })
         .join("\n");
 
@@ -153,14 +154,14 @@ export async function markdownToHtml(
             .map((cell) => {
               const align = cell.align ? ` style="text-align:${cell.align}"` : "";
               const content = this.parser!.parseInline(cell.tokens);
-              return `<td${align}>${content}</td>`;
+              return `<td data-slot="table-cell" class="p-2 align-middle whitespace-normal"${align}>${content}</td>`;
             })
             .join("\n");
-          return `<tr>\n${cells}\n</tr>`;
+          return `<tr data-slot="table-row" class="border-b border-border transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">\n${cells}\n</tr>`;
         })
         .join("\n");
 
-      return `<div class="overflow-x-auto marked-table"><table>\n<thead>\n<tr>\n${headerCells}\n</tr>\n</thead>\n<tbody>\n${bodyRows}\n</tbody>\n</table></div>\n`;
+      return `<div data-slot="table-container" class="not-prose relative my-6 w-full overflow-x-auto rounded-lg border border-border bg-card">\n<table data-slot="table" class="w-full caption-bottom text-sm">\n<thead data-slot="table-header" class="[&_tr]:border-b">\n<tr data-slot="table-row" class="border-b border-border transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">\n${headerCells}\n</tr>\n</thead>\n<tbody data-slot="table-body" class="[&_tr:last-child]:border-0">\n${bodyRows}\n</tbody>\n</table>\n</div>\n`;
     },
 
     // 处理链接

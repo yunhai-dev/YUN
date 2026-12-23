@@ -5,19 +5,29 @@ import MarkdownView from "@/components/blog/markdown-view";
 const BlogClient = ({ content }: { content: string }) => {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
+  const copiedButtonRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const handleCopyClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      const btn = target.closest(".copy-btn") as HTMLElement | null;
+      const target = e.target as Element | null;
+      const btn = target?.closest(".copy-btn") as HTMLElement | null;
       if (!btn) return;
       const code = decodeURIComponent(btn.getAttribute("data-code") || "");
       const copy = async () => {
         try {
           await navigator.clipboard.writeText(code);
+          if (copiedButtonRef.current && copiedButtonRef.current !== btn) {
+            copiedButtonRef.current.classList.remove("is-copied");
+          }
+          btn.classList.add("is-copied");
+          copiedButtonRef.current = btn;
           setCopied(true);
           if (timerRef.current) window.clearTimeout(timerRef.current);
-          timerRef.current = window.setTimeout(() => setCopied(false), 2000);
+          timerRef.current = window.setTimeout(() => {
+            btn.classList.remove("is-copied");
+            copiedButtonRef.current = null;
+            setCopied(false);
+          }, 2000);
         } catch {
           // Clipboard access can be denied by the browser; keep reading uninterrupted.
         }
@@ -28,6 +38,7 @@ const BlogClient = ({ content }: { content: string }) => {
     return () => {
       window.removeEventListener("click", handleCopyClick);
       if (timerRef.current) window.clearTimeout(timerRef.current);
+      copiedButtonRef.current?.classList.remove("is-copied");
     };
   }, []);
 

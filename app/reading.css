@@ -1005,17 +1005,47 @@
 
 .reading-shell pre .copy-btn {
   display: inline-flex;
+  width: 28px;
+  height: 28px;
   align-items: center;
+  justify-content: center;
   cursor: pointer;
   color: var(--code-header-text);
   background: transparent;
   border: 0;
-  padding: 4px;
-  border-radius: 4px;
+  padding: 0;
+  border-radius: 6px;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .reading-shell pre .copy-btn:hover {
   background: rgba(16, 24, 40, 0.06);
+  color: var(--foreground);
+}
+
+.reading-shell pre .copy-btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.reading-shell pre .copy-btn .copy-check {
+  display: none;
+}
+
+.reading-shell pre .copy-btn.is-copied {
+  color: var(--primary);
+  background: rgba(79, 91, 213, 0.1);
+}
+
+.reading-shell pre .copy-btn.is-copied .copy-icon {
+  display: none;
+}
+
+.reading-shell pre .copy-btn.is-copied .copy-check {
+  display: block;
 }
 
 .reading-shell pre code.hljs,
@@ -1045,17 +1075,6 @@
   font-family:
     JetBrainsMono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
-}
-
-.reading-shell .marked-table {
-  overflow-x: auto;
-  margin: 1.5rem 0;
-}
-
-.reading-shell .marked-table table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.94rem;
 }
 
 .reading-article .prose .alert {
@@ -1113,6 +1132,394 @@
   height: 0.8em;
   border-radius: 3px;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 20%, transparent);
+}
+
+/* Docs: preserve the original three-column documentation layout ---------- */
+
+.paper-divider {
+  height: 1px;
+  background: var(--border);
+}
+
+.reading-shell .main {
+  flex: 1 1 0%;
+  width: 100%;
+  min-height: 100vh;
+  padding-inline: 20px;
+}
+
+@media (min-width: 1024px) {
+  .reading-shell .main {
+    padding-inline: 54px;
+  }
+}
+
+.reading-docs {
+  position: relative;
+  padding-bottom: 96px;
+}
+
+.reading-docs-layout {
+  width: 100%;
+  align-items: stretch;
+}
+
+.docs-sidebar {
+  width: 208px;
+  flex-shrink: 0;
+  margin-right: 32px;
+}
+
+.docs-sidebar-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding-top: 104px;
+}
+
+.docs-sidebar-nav {
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  padding: 16px 16px 16px 0;
+  scrollbar-width: thin;
+}
+
+.docs-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-nav-item {
+  min-width: 0;
+}
+
+.docs-nav-children {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 2px;
+  margin-left: 6px;
+  border-left: 1px solid var(--border);
+  padding-left: 10px;
+}
+
+.docs-nav-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #5f6672;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.docs-nav-row:hover {
+  background: rgba(94, 106, 210, 0.06);
+  color: #111318;
+}
+
+.docs-nav-row.is-active {
+  background: rgba(94, 106, 210, 0.1);
+  color: #111318;
+  font-weight: 600;
+}
+
+.reading-docs-article.reading-article {
+  width: 100%;
+  max-width: 720px;
+  margin-top: 112px;
+  margin-inline: auto;
+  margin-bottom: 30vh;
+  padding: 0;
+}
+
+@media (min-width: 1024px) {
+  .reading-docs-article.reading-article {
+    margin-top: 136px;
+  }
+}
+
+.reading-docs-title {
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #111318;
+}
+
+.docs-toc {
+  width: 100%;
+  max-width: 268px;
+  flex-shrink: 0;
+}
+
+.docs-toc-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding-top: 124px;
+}
+
+.docs-toc-nav {
+  display: flex;
+  max-height: calc(100vh - 124px);
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16px 16px 16px 0;
+  scrollbar-width: none;
+}
+
+.docs-toc-content {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.docs-toc-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0 14px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #737373;
+}
+
+.docs-toc-head svg {
+  color: #737373;
+}
+
+.docs-toc-list {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding-block: 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 16px,
+    #000 calc(100% - 16px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 16px,
+    #000 calc(100% - 16px),
+    transparent
+  );
+}
+
+.docs-toc-list::-webkit-scrollbar {
+  display: none;
+}
+
+.docs-toc-link {
+  position: relative;
+  display: block;
+  padding: 6px 0 6px 20px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #737373;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.15s ease;
+}
+
+.docs-toc-link.is-first {
+  padding-top: 0;
+}
+
+.docs-toc-link.is-last {
+  padding-bottom: 0;
+}
+
+.docs-toc-link:hover {
+  color: #111318;
+}
+
+.docs-toc-link.is-active {
+  color: #171717;
+}
+
+.docs-toc-text {
+  position: relative;
+  z-index: 2;
+}
+
+.docs-toc-rail {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  height: calc(100% + 6px);
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.docs-toc-rail--short {
+  height: 100%;
+}
+
+.docs-toc-rail line,
+.docs-toc-rail path {
+  fill: none;
+  stroke: rgba(10, 10, 10, 0.12);
+  stroke-width: 1;
+}
+
+.docs-toc-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  pointer-events: none;
+  transition: clip-path 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.docs-toc-overlay-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+
+.docs-toc-overlay-svg path {
+  fill: none;
+  stroke: #171717;
+  stroke-width: 1;
+}
+
+.docs-toc-thumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #171717;
+  pointer-events: none;
+  z-index: 4;
+  transition:
+    offset-distance 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s ease;
+}
+
+.docs-mobile-toc .docs-toc-list {
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.docs-mobile-nav {
+  height: 100%;
+  overflow-y: auto;
+  padding: 64px 16px 24px;
+}
+
+.docs-icon-button {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #5f6672;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.docs-icon-button:hover {
+  background: var(--muted);
+  color: #111318;
+}
+
+.docs-mobile-control {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #4b5260;
+  box-shadow: 0 12px 28px -12px rgba(16, 24, 40, 0.35);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.docs-mobile-control:hover {
+  background: #f7f8fa;
+  color: #111318;
+}
+
+@media (min-width: 1024px) {
+  .reading-docs-layout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .docs-sidebar {
+    grid-column: 1 / span 2;
+    width: auto;
+    margin-right: 0;
+  }
+
+  .reading-docs-article.reading-article {
+    grid-column: 4 / span 6;
+    width: auto;
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .docs-toc {
+    grid-column: 10 / -1;
+    width: 100%;
+    max-width: 268px;
+    justify-self: end;
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .docs-sidebar-sticky {
+    padding-top: 122px;
+  }
+
+  .docs-sidebar-nav {
+    max-height: calc(100vh - 122px);
+  }
 }
 
 /* JetBrains Mono used by code blocks (copied from the original site). */

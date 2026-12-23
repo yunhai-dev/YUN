@@ -43,5 +43,27 @@
     "jsx-a11y/media-has-caption": "off",
     "nextjs/no-img-element": "off",
     "nextjs/no-html-link-for-pages": "off"
-  }
+  },
+  "overrides": [
+    {
+      "files": [
+        "app/(reading)/tools/**/*.{ts,tsx}",
+        "components/ui/**/*.{ts,tsx}",
+        "components/ai-elements/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "react/static-components": "off",
+        "react/immutability": "off",
+        "react/purity": "off",
+        "promise/valid-params": "off",
+        "eslint/no-useless-catch": "off",
+        "eslint/no-unused-vars": "warn",
+        "jsx-a11y/label-has-associated-control": "warn",
+        "jsx-a11y/control-has-associated-label": "warn",
+        "jsx-a11y/no-autofocus": "warn",
+        "jsx-a11y/no-noninteractive-tabindex": "warn",
+        "jsx-a11y/anchor-has-content": "warn"
+      }
+    }
+  ]
 }
