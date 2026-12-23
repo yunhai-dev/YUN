@@ -1,0 +1,4707 @@
+{
+  "version": 1,
+  "source": "https://folium-compound.cielaniska.top/?c=visualizer",
+  "generatedAt": "2026-12-18T05:08:42.976Z",
+  "mods": [
+    {
+      "modeId": "mod:zichao:zichao",
+      "modId": "zichao",
+      "entryId": "zichao",
+      "client": "client.mjs",
+      "label": "字潮",
+      "order": 63,
+      "hostLayers": {
+        "background": true,
+        "subtitles": false
+      },
+      "settings": [
+        {
+          "key": "layout",
+          "type": "select",
+          "label": "排版",
+          "description": "丰富用全部 16 种构图；简单只用横排行。",
+          "options": [
+            {
+              "value": "rich",
+              "label": "丰富"
+            },
+            {
+              "value": "simple",
+              "label": "简单"
+            }
+          ],
+          "defaultValue": "rich"
+        },
+        {
+          "key": "lyricsLead",
+          "type": "number",
+          "label": "歌词提前",
+          "description": "歌词比声音提前多少秒，Muci 默认 0.2。",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.2
+        },
+        {
+          "key": "tempo",
+          "type": "number",
+          "label": "节奏",
+          "description": "入场快慢与镜头切换速度，越大越快。",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.5
+        },
+        {
+          "key": "texture",
+          "type": "number",
+          "label": "质感",
+          "description": "柔焦、色散、热浪和颗粒的总量，Muci 默认 0.5。",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.5
+        },
+        {
+          "key": "emphasis",
+          "type": "number",
+          "label": "重音",
+          "description": "hero 词的辉光与放大。",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.75
+        },
+        {
+          "key": "camera",
+          "type": "number",
+          "label": "镜头摆动",
+          "description": "镜头的漂移、俯仰和倾斜。",
+          "min": 0,
+          "max": 3,
+          "step": 0.1,
+          "defaultValue": 1.6
+        },
+        {
+          "key": "bounce",
+          "type": "number",
+          "label": "弹性",
+          "description": "逐字入场的弹簧回弹。",
+          "min": 0,
+          "max": 0.6,
+          "step": 0.05,
+          "defaultValue": 0.35
+        },
+        {
+          "key": "perspective",
+          "type": "number",
+          "label": "透视",
+          "description": "镜头俯仰时的透视强度。",
+          "min": 0.1,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "lut",
+          "type": "select",
+          "label": "色彩",
+          "description": "Muci 自带的四个电影 LUT。",
+          "options": [
+            {
+              "value": "",
+              "label": "无"
+            },
+            {
+              "value": "luts/F-8840-LOG.cube",
+              "label": "中性"
+            },
+            {
+              "value": "luts/F-9300-LOG.cube",
+              "label": "电影"
+            },
+            {
+              "value": "luts/DELUTS_CLOG3_Look_29.cube",
+              "label": "复古"
+            },
+            {
+              "value": "luts/C-8020-LOG.cube",
+              "label": "绚烂"
+            }
+          ],
+          "defaultValue": "luts/F-8840-LOG.cube"
+        },
+        {
+          "key": "lutAmount",
+          "type": "number",
+          "label": "色彩强度",
+          "description": "LUT 的混合量。",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.5
+        },
+        {
+          "key": "cinema",
+          "type": "boolean",
+          "label": "电影模式",
+          "description": "按画幅加黑边并抽帧。",
+          "defaultValue": false
+        },
+        {
+          "key": "cinemaAspect",
+          "type": "select",
+          "label": "画幅",
+          "description": "电影模式的黑边比例。",
+          "options": [
+            {
+              "value": "none",
+              "label": "无"
+            },
+            {
+              "value": "academy",
+              "label": "学院 1.37"
+            },
+            {
+              "value": "imax",
+              "label": "IMAX 1.43"
+            },
+            {
+              "value": "flat",
+              "label": "标准 1.85"
+            },
+            {
+              "value": "scope",
+              "label": "宽银幕 2.39"
+            }
+          ],
+          "defaultValue": "scope"
+        },
+        {
+          "key": "cinemaStyle",
+          "type": "select",
+          "label": "电影风格",
+          "description": "抽离 6fps / 滞留 15fps / 经典 24fps / 纯净。",
+          "options": [
+            {
+              "value": "none",
+              "label": "无"
+            },
+            {
+              "value": "detached",
+              "label": "抽离 6fps"
+            },
+            {
+              "value": "linger",
+              "label": "滞留 15fps"
+            },
+            {
+              "value": "classic",
+              "label": "经典 24fps"
+            },
+            {
+              "value": "pure",
+              "label": "纯净"
+            }
+          ],
+          "defaultValue": "none"
+        },
+        {
+          "key": "comets",
+          "type": "boolean",
+          "label": "彗星",
+          "description": "hero 词周围的弧线轨迹。",
+          "defaultValue": true
+        },
+        {
+          "key": "cometSize",
+          "type": "number",
+          "label": "彗星大小",
+          "min": 0.4,
+          "max": 3,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "grainRate",
+          "type": "number",
+          "label": "颗粒帧率",
+          "description": "胶片颗粒每秒跳几次。",
+          "min": 1,
+          "max": 24,
+          "step": 1,
+          "defaultValue": 6
+        },
+        {
+          "key": "defocus",
+          "type": "number",
+          "label": "虚焦机会",
+          "description": "重音句里镜头失去焦点的概率。",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "defaultValue": 0.05
+        },
+        {
+          "key": "drift",
+          "type": "number",
+          "label": "漂移",
+          "min": 0,
+          "max": 3,
+          "step": 0.1,
+          "defaultValue": 1
+        },
+        {
+          "key": "glowSaturation",
+          "type": "number",
+          "label": "辉光饱和度",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 0.2
+        }
+      ],
+      "modName": "字潮 Word Tide",
+      "version": "1.5.1",
+      "author": "furry-maimai-fork",
+      "folia": ">=0.8.0",
+      "license": "AGPL-3.0",
+      "licenseFile": "LICENSE",
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/zichao-1.5.1.zip"
+    },
+    {
+      "modeId": "mod:go-code-lyrics:editor",
+      "modId": "go-code-lyrics",
+      "entryId": "editor",
+      "client": "client.mjs",
+      "label": "Go Code",
+      "order": 425,
+      "hostLayers": {
+        "background": true,
+        "subtitles": false
+      },
+      "settings": [
+        {
+          "key": "theme",
+          "type": "select",
+          "label": "Editor theme",
+          "group": "Appearance",
+          "options": [
+            {
+              "value": "dark",
+              "label": "Code Dark"
+            },
+            {
+              "value": "olive",
+              "label": "Reference Olive"
+            },
+            {
+              "value": "night",
+              "label": "Tokyo Night"
+            }
+          ],
+          "defaultValue": "olive"
+        },
+        {
+          "key": "transparentBg",
+          "type": "boolean",
+          "label": "Transparent background",
+          "group": "Appearance",
+          "defaultValue": false
+        },
+        {
+          "key": "font",
+          "type": "select",
+          "label": "Font family",
+          "group": "Appearance",
+          "options": [
+            {
+              "value": "jetbrains",
+              "label": "JetBrains Mono"
+            },
+            {
+              "value": "system",
+              "label": "System monospace"
+            }
+          ],
+          "defaultValue": "jetbrains"
+        },
+        {
+          "key": "size",
+          "type": "number",
+          "label": "Font size",
+          "group": "Appearance",
+          "min": 16,
+          "max": 54,
+          "step": 1,
+          "defaultValue": 32
+        },
+        {
+          "key": "lineHeight",
+          "type": "number",
+          "label": "Line height",
+          "group": "Appearance",
+          "min": 1.15,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1.5
+        },
+        {
+          "key": "opacity",
+          "type": "number",
+          "label": "Editor opacity",
+          "group": "Appearance",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 94
+        },
+        {
+          "key": "numbers",
+          "type": "boolean",
+          "label": "Line numbers",
+          "group": "Appearance",
+          "defaultValue": true
+        },
+        {
+          "key": "tabs",
+          "type": "boolean",
+          "label": "File tabs",
+          "group": "Appearance",
+          "defaultValue": true
+        },
+        {
+          "key": "breadcrumbs",
+          "type": "boolean",
+          "label": "Breadcrumbs",
+          "group": "Appearance",
+          "defaultValue": false
+        },
+        {
+          "key": "minimap",
+          "type": "boolean",
+          "label": "Minimap",
+          "group": "Appearance",
+          "defaultValue": false
+        },
+        {
+          "key": "status",
+          "type": "boolean",
+          "label": "Status bar",
+          "group": "Appearance",
+          "defaultValue": false
+        },
+        {
+          "key": "smooth",
+          "type": "number",
+          "label": "Typing smoothness",
+          "group": "Animation",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 50
+        },
+        {
+          "key": "cursor",
+          "type": "select",
+          "label": "Cursor style",
+          "group": "Animation",
+          "options": [
+            {
+              "value": "bar",
+              "label": "Bar"
+            },
+            {
+              "value": "block",
+              "label": "Block"
+            },
+            {
+              "value": "underline",
+              "label": "Underline"
+            }
+          ],
+          "defaultValue": "bar"
+        },
+        {
+          "key": "blink",
+          "type": "boolean",
+          "label": "Cursor blinking",
+          "group": "Animation",
+          "defaultValue": true
+        },
+        {
+          "key": "scroll",
+          "type": "number",
+          "label": "Scroll smoothing",
+          "group": "Animation",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 60
+        },
+        {
+          "key": "zoom",
+          "type": "number",
+          "label": "Camera zoom",
+          "group": "Animation",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 68
+        },
+        {
+          "key": "highlight",
+          "type": "boolean",
+          "label": "Active line",
+          "group": "Animation",
+          "defaultValue": true
+        },
+        {
+          "key": "intensity",
+          "type": "number",
+          "label": "Animation intensity",
+          "group": "Animation",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 80
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": "Composition",
+          "group": "Code generation",
+          "options": [
+            {
+              "value": "creative",
+              "label": "Creative"
+            },
+            {
+              "value": "literal",
+              "label": "Literal"
+            }
+          ],
+          "defaultValue": "creative"
+        },
+        {
+          "key": "lyricLanguage",
+          "type": "select",
+          "label": "Lyric language filter",
+          "group": "Code generation",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto · hide likely translation lines"
+            },
+            {
+              "value": "all",
+              "label": "Keep unmarked lines"
+            },
+            {
+              "value": "nonCjk",
+              "label": "Hide Chinese, Japanese and Korean lines"
+            }
+          ],
+          "defaultValue": "auto"
+        },
+        {
+          "key": "hideCredits",
+          "type": "boolean",
+          "label": "Hide lyric credits",
+          "group": "Code generation",
+          "defaultValue": true
+        },
+        {
+          "key": "density",
+          "type": "select",
+          "label": "Code density",
+          "group": "Code generation",
+          "options": [
+            {
+              "value": "compact",
+              "label": "Compact"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "spacious",
+              "label": "Spacious"
+            }
+          ],
+          "defaultValue": "medium"
+        },
+        {
+          "key": "template",
+          "type": "select",
+          "label": "Template",
+          "group": "Code generation",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Auto"
+            },
+            {
+              "value": "slice",
+              "label": "State and collections"
+            },
+            {
+              "value": "calls",
+              "label": "Selectors and calls"
+            },
+            {
+              "value": "struct",
+              "label": "Control flow"
+            },
+            {
+              "value": "dispatch",
+              "label": "Switch and channels"
+            },
+            {
+              "value": "table",
+              "label": "Map entries"
+            }
+          ],
+          "defaultValue": "auto"
+        },
+        {
+          "key": "fillPortrait",
+          "type": "boolean",
+          "label": "Fill height in portrait",
+          "description": "Uses the full height of tall surfaces. Turn off to apply Maximum visible rows in portrait.",
+          "group": "Code generation",
+          "defaultValue": true
+        },
+        {
+          "key": "maxLines",
+          "type": "number",
+          "label": "Maximum visible rows",
+          "group": "Code generation",
+          "min": 4,
+          "max": 32,
+          "step": 1,
+          "defaultValue": 14
+        },
+        {
+          "key": "boilerplate",
+          "type": "boolean",
+          "label": "Surrounding Go boilerplate",
+          "group": "Code generation",
+          "defaultValue": true
+        },
+        {
+          "key": "glow",
+          "type": "boolean",
+          "label": "Cursor glow",
+          "group": "Effects",
+          "defaultValue": false
+        },
+        {
+          "key": "visualFx",
+          "type": "select",
+          "label": "Visual effects preset",
+          "group": "Effects",
+          "options": [
+            {
+              "value": "cinema",
+              "label": "Cinematic"
+            },
+            {
+              "value": "impact",
+              "label": "Impact"
+            },
+            {
+              "value": "off",
+              "label": "Off"
+            }
+          ],
+          "defaultValue": "cinema"
+        },
+        {
+          "key": "sway",
+          "type": "number",
+          "label": "Camera sway",
+          "group": "Effects",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 75
+        },
+        {
+          "key": "filter",
+          "type": "number",
+          "label": "Lens and color grade",
+          "group": "Effects",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 66
+        },
+        {
+          "key": "letterFx",
+          "type": "number",
+          "label": "Letter reveal effects",
+          "group": "Effects",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 90
+        },
+        {
+          "key": "brackets",
+          "type": "boolean",
+          "label": "Matching brackets",
+          "group": "Effects",
+          "defaultValue": false
+        },
+        {
+          "key": "glitch",
+          "type": "boolean",
+          "label": "Glitch transitions",
+          "group": "Effects",
+          "defaultValue": false
+        },
+        {
+          "key": "autocomplete",
+          "type": "boolean",
+          "label": "Autocomplete suggestions",
+          "group": "Effects",
+          "defaultValue": false
+        },
+        {
+          "key": "errors",
+          "type": "boolean",
+          "label": "Decorative diagnostics",
+          "group": "Effects",
+          "defaultValue": false
+        },
+        {
+          "key": "backgroundFx",
+          "type": "boolean",
+          "label": "Background lighting",
+          "group": "Effects",
+          "defaultValue": false
+        },
+        {
+          "key": "terminal",
+          "type": "boolean",
+          "label": "Terminal on wide shots",
+          "group": "Effects",
+          "defaultValue": false
+        }
+      ],
+      "modName": "Go Code Lyrics",
+      "version": "1.2.4",
+      "author": "Go Code Lyrics contributors",
+      "folia": ">=0.8.2 <0.9.0",
+      "license": "AGPL-3.0",
+      "licenseFile": "LICENSE",
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/go-code-lyrics-1.2.4.zip"
+    },
+    {
+      "modeId": "mod:visualizer52hz:rings",
+      "modId": "visualizer52hz",
+      "entryId": "rings",
+      "client": "client.mjs",
+      "label": "52Hz",
+      "order": 430,
+      "hostLayers": {
+        "background": true,
+        "subtitles": true
+      },
+      "settings": [
+        {
+          "key": "reach",
+          "type": "number",
+          "label": "扩散速度",
+          "description": "波纹向外传播的速度；无论快慢，抵达屏幕边缘时都已淡出",
+          "min": 0.4,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "beatSensitivity",
+          "type": "number",
+          "label": "节拍灵敏度",
+          "description": "年轮在节拍上产生；越大越容易判定为节拍，年轮越密",
+          "min": 0.4,
+          "max": 2.5,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "sensitivity",
+          "type": "number",
+          "label": "响度灵敏度",
+          "description": "响度决定年轮的粗细和亮度",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "opacity",
+          "type": "number",
+          "label": "波纹不透明度",
+          "min": 0.1,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.8
+        },
+        {
+          "key": "fontScale",
+          "type": "number",
+          "label": "字号",
+          "min": 0.6,
+          "max": 1.6,
+          "step": 0.05,
+          "defaultValue": 1
+        }
+      ],
+      "modName": "52Hz",
+      "version": "1.0.1",
+      "author": "Folia Mod Samples",
+      "folia": "",
+      "license": "No license file in distribution",
+      "licenseFile": null,
+      "experimental": [
+        "ponder.targets"
+      ],
+      "source": "https://folium-compound.cielaniska.top/downloads/visualizer52hz-1.0.1.zip"
+    },
+    {
+      "modeId": "mod:cinerama:cinerama-screen",
+      "modId": "cinerama",
+      "entryId": "cinerama-screen",
+      "client": "client.mjs",
+      "label": "巨幕",
+      "order": 430,
+      "hostLayers": {
+        "background": true,
+        "subtitles": true
+      },
+      "settings": [
+        {
+          "key": "heroWeight",
+          "type": "number",
+          "label": "大字报",
+          "description": "整行按词切块、逐块闪现，每块都在屏内。",
+          "group": "内容与概率",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.4
+        },
+        {
+          "key": "smallWeight",
+          "type": "number",
+          "label": "小字报",
+          "description": "兜底样式，任何行都排得下，整行一个字号。",
+          "group": "内容与概率",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.2
+        },
+        {
+          "key": "ribbonWeight",
+          "type": "number",
+          "label": "斜切丝带",
+          "description": "整句上带、斜切拼贴，不与跑马灯带同现。",
+          "group": "内容与概率",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.4
+        },
+        {
+          "key": "layoutEarlyWeight",
+          "type": "number",
+          "label": "偏置落点",
+          "description": "上/下三分之一、左右两栏这几档合在一起的权重。它们都离开画面正中，给多了整屏居中的那一档就少。",
+          "group": "内容与概率",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "layoutLetterboxWeight",
+          "type": "number",
+          "label": "宽银幕字幕条",
+          "description": "电影字幕那一档：字号更小、字距更宽，压在屏体下缘。",
+          "group": "内容与概率",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.5
+        },
+        {
+          "key": "heroChunkChance",
+          "type": "number",
+          "label": "并词强度",
+          "description": "大字报按词分词，收一个词后按此概率再并下一个。0 最碎，一词一闪；1 装得下就并到底。",
+          "group": "歌词处理",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.55
+        },
+        {
+          "key": "unitStagger",
+          "type": "number",
+          "label": "逐段落位节奏",
+          "description": "整行各段落位的快慢。调大各段叠得多，像一道扫过去；调小一段一段点着来。不改出词的时刻。",
+          "group": "歌词处理",
+          "min": 0.4,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 0.6
+        },
+        {
+          "key": "heroMotion",
+          "type": "number",
+          "label": "块级运动强度",
+          "description": "大字报每块挂住时的持续动作幅度：推近、拉远、横移、摊开一起缩。0 落定后完全不动，1 是设计默认。填色的块本来就不动。",
+          "group": "歌词处理",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "heroFillAxis",
+          "type": "select",
+          "label": "填色方向",
+          "description": "大字报填色推进的方向。自动按块抽横或竖，相邻两块不重复；钉死之后整首只走一个方向。",
+          "group": "歌词处理",
+          "options": [
+            {
+              "value": "both",
+              "label": "自动"
+            },
+            {
+              "value": "x",
+              "label": "水平"
+            },
+            {
+              "value": "y",
+              "label": "竖直"
+            }
+          ],
+          "defaultValue": "both"
+        },
+        {
+          "key": "fillChance",
+          "type": "number",
+          "label": "填色概率",
+          "description": "填色的出现概率倍率，1 是设计默认，本来就只在长块上偶尔出现。拖到 0 整首不填色，那些块改做运动。",
+          "group": "歌词处理",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "fontScale",
+          "type": "number",
+          "label": "字号",
+          "description": "在不把词挤出屏的安全字号上再乘一次。调大就可能出屏，大字报被裁掉、小字报顶上屏沿，这是刻意的：安全字号是保底不是上限。",
+          "group": "文字样式",
+          "min": 0.8,
+          "max": 1.3,
+          "step": 0.02,
+          "defaultValue": 1
+        },
+        {
+          "key": "letterSpacing",
+          "type": "number",
+          "label": "字距",
+          "description": "字与字之间多松。整块会跟着变宽，拖大之后字号可能要收一点。",
+          "group": "文字样式",
+          "min": 0.6,
+          "max": 1.6,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "lineHeight",
+          "type": "number",
+          "label": "行距",
+          "description": "折行时两行之间多紧。调小两行贴得更近，长句折出的几行收成一块密字。",
+          "group": "文字样式",
+          "min": 0.85,
+          "max": 1.25,
+          "step": 0.01,
+          "defaultValue": 1
+        },
+        {
+          "key": "italicChance",
+          "type": "number",
+          "label": "斜体比例",
+          "description": "大字报里有多少块用斜体，按块抽，0 是一块都不斜。中文字体没有真斜体，浏览器只能合成倾斜，开高会读成渲染出错。",
+          "group": "文字样式",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.35
+        },
+        {
+          "key": "marquee",
+          "type": "select",
+          "label": "带型",
+          "description": "自动按句抽双带或四边，同一首歌每次一致。怀疑某一档没出现时，直接选它即可验证。",
+          "group": "跑马灯带",
+          "options": [
+            {
+              "value": "off",
+              "label": "关"
+            },
+            {
+              "value": "auto",
+              "label": "自动"
+            },
+            {
+              "value": "bands",
+              "label": "双带"
+            },
+            {
+              "value": "frame",
+              "label": "四边"
+            }
+          ],
+          "defaultValue": "auto"
+        },
+        {
+          "key": "marqueeSpeed",
+          "type": "number",
+          "label": "带速",
+          "description": "带上文字横向滚动的速度。与歌词长短无关，短句长句一样快。",
+          "group": "跑马灯带",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "marqueeBandPct",
+          "type": "number",
+          "label": "带高（屏高%）",
+          "description": "固定值，不随歌词变化。双带各占这么多，四边四条边都占。",
+          "group": "跑马灯带",
+          "min": 6,
+          "max": 20,
+          "step": 0.5,
+          "defaultValue": 12
+        },
+        {
+          "key": "marqueeFontRatio",
+          "type": "number",
+          "label": "带内字高（占带高）",
+          "description": "固定值，按带高的比例取字号，长短句不会忽大忽小。",
+          "group": "跑马灯带",
+          "min": 0.3,
+          "max": 0.8,
+          "step": 0.05,
+          "defaultValue": 0.55
+        },
+        {
+          "key": "marqueeTitleChance",
+          "type": "number",
+          "label": "歌名出现概率",
+          "description": "带上跑当前行、译文还是歌曲标题，这一项是歌名被抽中的系数。歌名是装饰，默认压得比较低。",
+          "group": "跑马灯带",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.25
+        },
+        {
+          "key": "marqueeFill",
+          "type": "select",
+          "label": "带身填色",
+          "description": "带子那块区域着不着色。默认不填：带子本身就是屏体，靠边线那道灯与带上的字读出来，铺色底反而会压成一块色条。",
+          "group": "跑马灯带",
+          "options": [
+            {
+              "value": "none",
+              "label": "不填色"
+            },
+            {
+              "value": "tint",
+              "label": "淡色底"
+            }
+          ],
+          "defaultValue": "none"
+        },
+        {
+          "key": "marqueeFillColor",
+          "type": "select",
+          "label": "填色色彩",
+          "description": "淡色底取哪个色轴。强调色是底与带上的字同一个光源，辅助色是两层。只影响填色，不动边线。",
+          "group": "跑马灯带",
+          "options": [
+            {
+              "value": "accent",
+              "label": "强调色"
+            },
+            {
+              "value": "secondary",
+              "label": "辅助色"
+            }
+          ],
+          "defaultValue": "accent"
+        },
+        {
+          "key": "marqueeEdge",
+          "type": "select",
+          "label": "边线",
+          "description": "带子那两条长边怎么画。实线是 1px 硬边，勾出范围；辉光只有光晕没有硬边。",
+          "group": "跑马灯带",
+          "options": [
+            {
+              "value": "none",
+              "label": "不画边"
+            },
+            {
+              "value": "solid",
+              "label": "实线"
+            },
+            {
+              "value": "glow",
+              "label": "辉光"
+            }
+          ],
+          "defaultValue": "glow"
+        },
+        {
+          "key": "marqueeGlow",
+          "type": "number",
+          "label": "边线辉光",
+          "description": "边子那道灯的强度：缩放亮芯与光晕的扩散，缺省 0.3 就够浓。0 整档淡出，1 各层满扩散。不管带上的字。",
+          "group": "跑马灯带",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 0.3
+        },
+        {
+          "key": "marqueeTextGlow",
+          "type": "number",
+          "label": "文字辉光",
+          "description": "带上的字那圈同色光的大小与浓度。缺省 0.2 只留一点弱影：带子的亮主要来自边线那道灯。拖到 2 字自己在发光。",
+          "group": "跑马灯带",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 0.2
+        },
+        {
+          "key": "marqueeEdgeColor",
+          "type": "select",
+          "label": "边线色彩",
+          "description": "边线取哪个色轴。跟随是实线取辅助色、辉光取强调色，即旧观感。亮色主题下辉光是一道压进屏面的暗槽，槽色由这一轴压暗而成。",
+          "group": "跑马灯带",
+          "options": [
+            {
+              "value": "auto",
+              "label": "跟随"
+            },
+            {
+              "value": "accent",
+              "label": "强调色"
+            },
+            {
+              "value": "secondary",
+              "label": "辅助色"
+            }
+          ],
+          "defaultValue": "auto"
+        },
+        {
+          "key": "marqueeEdgeSides",
+          "type": "select",
+          "label": "边线范围",
+          "description": "画在哪几条边上。内侧只画朝屏幕中心的那条或那几条，双侧连贴着屏沿的也画；左右两端一律不画。",
+          "group": "跑马灯带",
+          "options": [
+            {
+              "value": "inner",
+              "label": "内侧"
+            },
+            {
+              "value": "both",
+              "label": "双侧"
+            }
+          ],
+          "defaultValue": "inner"
+        },
+        {
+          "key": "marqueeEdgeDrift",
+          "type": "number",
+          "label": "边线流动",
+          "description": "边线那道灯沿带子流动的快慢。缺省 0：带上的字本来就贴着边线，灯一流动就会穿过字身、读成第二条线。",
+          "group": "跑马灯带",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "defaultValue": 0
+        },
+        {
+          "key": "ribbonCount",
+          "type": "number",
+          "label": "条数",
+          "description": "一叠几条。角度与位置都不重复，所以条数越多越密。",
+          "group": "斜切丝带",
+          "min": 3,
+          "max": 9,
+          "step": 1,
+          "defaultValue": 6
+        },
+        {
+          "key": "ribbonAngle",
+          "type": "number",
+          "label": "倾角",
+          "description": "整体斜切幅度，超过 1.2 接近竖排，字仍保持正交，只是落点歪了。",
+          "group": "斜切丝带",
+          "min": 0.4,
+          "max": 1.4,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "ribbonDrift",
+          "type": "number",
+          "label": "上下漂移",
+          "description": "整叠丝带上下漂移的快慢，0 是不动。文字在带上的滚动速度不受这项影响。",
+          "group": "斜切丝带",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "defaultValue": 1
+        }
+      ],
+      "modName": "巨幕歌词动画",
+      "version": "1.0.0",
+      "author": "tumuyan",
+      "folia": "",
+      "license": "No license file in distribution",
+      "licenseFile": null,
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/cinerama-1.0.0.zip"
+    },
+    {
+      "modeId": "mod:wave-light:wave-light",
+      "modId": "wave-light",
+      "entryId": "wave-light",
+      "client": "client.mjs",
+      "label": "动感波光",
+      "order": 431,
+      "hostLayers": {
+        "background": false,
+        "subtitles": false
+      },
+      "settings": [
+        {
+          "key": "waveSource",
+          "type": "select",
+          "label": "波光配色",
+          "description": "背景与波纹、歌词的颜色来源；跟随封面会提取当前封面的主色",
+          "options": [
+            {
+              "value": "cover",
+              "label": "跟随封面"
+            },
+            {
+              "value": "theme",
+              "label": "主题色"
+            }
+          ],
+          "defaultValue": "cover"
+        },
+        {
+          "key": "brightness",
+          "type": "number",
+          "label": "波光亮度",
+          "description": "波纹与光晕的整体强度",
+          "min": 0.3,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "speed",
+          "type": "number",
+          "label": "流动速度",
+          "description": "波纹移动的整体快慢",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.1,
+          "defaultValue": 1
+        },
+        {
+          "key": "keyword",
+          "type": "boolean",
+          "label": "关键字水印",
+          "description": "歌词背后的超大水印：取当前句里最有分量的那个词（词越长、唱得越久权重越高，与内置 sonnet 排版同一套打分）",
+          "defaultValue": true
+        },
+        {
+          "key": "textScale",
+          "type": "number",
+          "label": "歌词字号",
+          "min": 0.6,
+          "max": 1.8,
+          "step": 0.05,
+          "defaultValue": 1
+        }
+      ],
+      "modName": "动感波光",
+      "version": "1.6.0",
+      "author": "pomepii",
+      "folia": ">=0.8.0",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/wave-light-1.6.0.zip"
+    },
+    {
+      "modeId": "mod:wenflash:wenflash",
+      "modId": "wenflash",
+      "entryId": "wenflash",
+      "client": "client.mjs",
+      "label": "文闪",
+      "order": 450,
+      "hostLayers": {
+        "background": true,
+        "subtitles": false
+      },
+      "settings": [
+        {
+          "key": "layout",
+          "type": "select",
+          "label": "歌词显示",
+          "group": "文字入场",
+          "options": [
+            {
+              "value": "whole",
+              "label": "整句"
+            },
+            {
+              "value": "split",
+              "label": "拆分短句"
+            },
+            {
+              "value": "mixed",
+              "label": "混合"
+            }
+          ],
+          "defaultValue": "mixed"
+        },
+        {
+          "key": "entryStyle",
+          "type": "select",
+          "label": "入场动作",
+          "group": "文字入场",
+          "options": [
+            {
+              "value": "wenflash",
+              "label": "只用缩放"
+            },
+            {
+              "value": "overlap",
+              "label": "重合逐字"
+            },
+            {
+              "value": "both",
+              "label": "叠加两者"
+            }
+          ],
+          "defaultValue": "both"
+        },
+        {
+          "key": "order",
+          "type": "select",
+          "label": "出现顺序",
+          "group": "文字入场",
+          "options": [
+            {
+              "value": "time",
+              "label": "按歌词时间"
+            },
+            {
+              "value": "random",
+              "label": "短句随机"
+            },
+            {
+              "value": "all-random",
+              "label": "随机出现"
+            }
+          ],
+          "defaultValue": "all-random"
+        },
+        {
+          "key": "arrangement",
+          "type": "select",
+          "label": "文字排列",
+          "group": "文字入场",
+          "options": [
+            {
+              "value": "horizontal",
+              "label": "横向"
+            },
+            {
+              "value": "vertical",
+              "label": "竖排"
+            },
+            {
+              "value": "mixed",
+              "label": "横竖混合"
+            },
+            {
+              "value": "graphic",
+              "label": "图形"
+            }
+          ],
+          "defaultValue": "mixed"
+        },
+        {
+          "key": "linePlacement",
+          "type": "select",
+          "label": "下一句位置",
+          "group": "文字入场",
+          "options": [
+            {
+              "value": "follow",
+              "label": "链式向下"
+            },
+            {
+              "value": "direction",
+              "label": "方向链"
+            },
+            {
+              "value": "random",
+              "label": "画面随机"
+            }
+          ],
+          "defaultValue": "follow"
+        },
+        {
+          "key": "lineDirection",
+          "type": "select",
+          "label": "接续方向",
+          "group": "文字入场",
+          "options": [
+            {
+              "value": "south",
+              "label": "向下 ↓"
+            },
+            {
+              "value": "southeast",
+              "label": "右下 ↘"
+            },
+            {
+              "value": "east",
+              "label": "向右 →"
+            },
+            {
+              "value": "northeast",
+              "label": "右上 ↗"
+            },
+            {
+              "value": "north",
+              "label": "向上 ↑"
+            },
+            {
+              "value": "northwest",
+              "label": "左上 ↖"
+            },
+            {
+              "value": "west",
+              "label": "向左 ←"
+            },
+            {
+              "value": "southwest",
+              "label": "左下 ↙"
+            }
+          ],
+          "defaultValue": "northeast"
+        },
+        {
+          "key": "lineDirectionMode",
+          "type": "select",
+          "label": "方向变化",
+          "group": "文字入场",
+          "options": [
+            {
+              "value": "fixed",
+              "label": "固定"
+            },
+            {
+              "value": "rotate",
+              "label": "每句轮转"
+            },
+            {
+              "value": "random",
+              "label": "每句随机"
+            }
+          ],
+          "defaultValue": "random"
+        },
+        {
+          "key": "graphicShape",
+          "type": "select",
+          "label": "图形轨迹",
+          "group": "文字入场",
+          "options": [
+            {
+              "value": "ring",
+              "label": "环形"
+            },
+            {
+              "value": "wave",
+              "label": "波浪"
+            },
+            {
+              "value": "burst",
+              "label": "放射"
+            }
+          ],
+          "defaultValue": "ring"
+        },
+        {
+          "key": "sizeMin",
+          "type": "number",
+          "label": "起始倍率下限",
+          "group": "文字入场",
+          "min": 1,
+          "max": 3,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "sizeMax",
+          "type": "number",
+          "label": "起始倍率上限",
+          "group": "文字入场",
+          "min": 1,
+          "max": 3,
+          "step": 0.05,
+          "defaultValue": 3
+        },
+        {
+          "key": "phraseSize",
+          "type": "number",
+          "label": "拆分粒度",
+          "description": "中日泰等无空格文字按字计；英文、韩文、阿拉伯文等按词计；1 最碎，8 接近长句。",
+          "group": "文字入场",
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "defaultValue": 3
+        },
+        {
+          "key": "entryDelay",
+          "type": "number",
+          "label": "入场延后",
+          "description": "字形出现后先等这么久，再开始放大收束；默认 0.30s，正好接在入场闪烁之后。",
+          "group": "文字入场",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 0.1
+        },
+        {
+          "key": "entryZoom",
+          "type": "number",
+          "label": "收束时长",
+          "description": "从起始倍率收到 1 倍所用的时间；越长越容易看清这段动画。",
+          "group": "文字入场",
+          "min": 0.2,
+          "max": 3,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "entryRotation",
+          "type": "number",
+          "label": "入场随机角度",
+          "description": "每个字在原有入场角上再随机偏转这么多（左右各一半），落位时转正；0° 关闭。",
+          "group": "文字入场",
+          "min": 0,
+          "max": 360,
+          "step": 1,
+          "defaultValue": 223
+        },
+        {
+          "key": "lineRotation",
+          "type": "number",
+          "label": "整句随机角度",
+          "description": "每一整句额外随机倾斜一个角度，同一句所有字共用；落位时转正，镜头会反向抵消这句的倾斜；0° 关闭。",
+          "group": "文字入场",
+          "min": 0,
+          "max": 360,
+          "step": 1,
+          "defaultValue": 78
+        },
+        {
+          "key": "entryBlurChance",
+          "type": "number",
+          "label": "入场模糊概率",
+          "description": "每个字独立掷骰；0% 关闭，所有字都清晰入场。",
+          "group": "文字入场",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 50
+        },
+        {
+          "key": "entryBlurAmount",
+          "type": "number",
+          "label": "入场模糊强度",
+          "description": "100% 为原有湿墨底模糊上再加一档；越高越虚，模糊从字出现开始收敛到清晰。",
+          "group": "文字入场",
+          "min": 0,
+          "max": 200,
+          "step": 1,
+          "defaultValue": 146
+        },
+        {
+          "key": "entryBlurDuration",
+          "type": "number",
+          "label": "入场模糊时长",
+          "description": "每个字在这个基准附近随机取时长；越长，模糊停留越久。",
+          "group": "文字入场",
+          "min": 0.1,
+          "max": 1.2,
+          "step": 0.05,
+          "defaultValue": 0.6
+        },
+        {
+          "key": "textColorMode",
+          "type": "select",
+          "label": "颜色来源",
+          "group": "歌词颜色",
+          "options": [
+            {
+              "value": "cover",
+              "label": "跟随封面"
+            },
+            {
+              "value": "custom",
+              "label": "自定义"
+            },
+            {
+              "value": "complement",
+              "label": "互补色"
+            },
+            {
+              "value": "invert",
+              "label": "背景反色"
+            }
+          ],
+          "defaultValue": "cover"
+        },
+        {
+          "key": "textColor",
+          "type": "color",
+          "label": "自定义文字颜色",
+          "group": "歌词颜色",
+          "defaultValue": "#000000"
+        },
+        {
+          "key": "invertFlash",
+          "type": "boolean",
+          "label": "反色闪烁",
+          "group": "歌词颜色",
+          "defaultValue": true
+        },
+        {
+          "key": "invertKeyword",
+          "type": "boolean",
+          "label": "重点词触发",
+          "group": "歌词颜色",
+          "defaultValue": true
+        },
+        {
+          "key": "invertDark",
+          "type": "color",
+          "label": "反色深色",
+          "group": "歌词颜色",
+          "defaultValue": "#000000"
+        },
+        {
+          "key": "invertLight",
+          "type": "color",
+          "label": "反色浅色",
+          "group": "歌词颜色",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "key": "textColorChance",
+          "type": "number",
+          "label": "异色概率",
+          "description": "按整句普通字数量抽取；抽中的字从下面的异色色盘取色，重点词颜色不变。",
+          "group": "歌词颜色",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 52
+        },
+        {
+          "key": "textColorCount",
+          "type": "number",
+          "label": "异色数量",
+          "description": "色盘沿色环铺开，抽中的字尽量分散取色；数量越多，同一句里的颜色越丰富。",
+          "group": "歌词颜色",
+          "min": 2,
+          "max": 32,
+          "step": 1,
+          "defaultValue": 10
+        },
+        {
+          "key": "invertEveryMin",
+          "type": "number",
+          "label": "最短间隔",
+          "description": "每隔这么多句至少触发一次反色闪烁；和最长间隔一起随机。",
+          "group": "歌词颜色",
+          "min": 1,
+          "max": 12,
+          "step": 1,
+          "defaultValue": 3
+        },
+        {
+          "key": "invertEveryMax",
+          "type": "number",
+          "label": "最长间隔",
+          "description": "实际间隔在这个范围内按句种子随机取；不会小于最短间隔。",
+          "group": "歌词颜色",
+          "min": 1,
+          "max": 12,
+          "step": 1,
+          "defaultValue": 6
+        },
+        {
+          "key": "invertFlashCount",
+          "type": "number",
+          "label": "闪烁次数",
+          "description": "每次反色翻转时闪几下；独立于文字入退场闪烁。",
+          "group": "歌词颜色",
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "defaultValue": 2
+        },
+        {
+          "key": "invertFlashWindow",
+          "type": "number",
+          "label": "闪烁时长",
+          "description": "整段反色翻转闪烁持续多久；越长越慢。",
+          "group": "歌词颜色",
+          "min": 0.05,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 0.2
+        },
+        {
+          "key": "invertFlashDark",
+          "type": "number",
+          "label": "暗拍占比",
+          "description": "每次闪烁里停在旧状态的比例；越高越偏暗，越低越偏亮。",
+          "group": "歌词颜色",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 45
+        },
+        {
+          "key": "ghostLayers",
+          "type": "number",
+          "label": "色版层数",
+          "description": "每个字后方预置几张错位色版；0 层只保留原来的单层阴影。",
+          "group": "层叠色版",
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "defaultValue": 4
+        },
+        {
+          "key": "ghostOffset",
+          "type": "number",
+          "label": "色版错位",
+          "description": "每往后一层，色版沿右下方向多错开这么多像素。",
+          "group": "层叠色版",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "defaultValue": 9
+        },
+        {
+          "key": "ghostAlpha",
+          "type": "number",
+          "label": "色版浓度",
+          "description": "每层色版的透明度；越往后越淡，随文字一起入场、闪烁和退场。",
+          "group": "层叠色版",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 26
+        },
+        {
+          "key": "glyphDecor",
+          "type": "boolean",
+          "label": "装饰开关",
+          "group": "字形装饰",
+          "defaultValue": true
+        },
+        {
+          "key": "glyphDecorStyle",
+          "type": "select",
+          "label": "装饰样式",
+          "group": "字形装饰",
+          "options": [
+            {
+              "value": "random",
+              "label": "随机"
+            },
+            {
+              "value": "sparkle",
+              "label": "星芒"
+            },
+            {
+              "value": "bracket",
+              "label": "角标"
+            },
+            {
+              "value": "orbit",
+              "label": "环绕"
+            },
+            {
+              "value": "dash",
+              "label": "划线"
+            }
+          ],
+          "defaultValue": "random"
+        },
+        {
+          "key": "glyphDecorChance",
+          "type": "number",
+          "label": "出现概率",
+          "description": "每个字独立抽取；只会有一部分字带装饰，不会整句每个字都加。",
+          "group": "字形装饰",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 35
+        },
+        {
+          "key": "glyphDecorSize",
+          "type": "number",
+          "label": "装饰大小",
+          "description": "相对字号的大小。",
+          "group": "字形装饰",
+          "min": 30,
+          "max": 220,
+          "step": 1,
+          "defaultValue": 130
+        },
+        {
+          "key": "glyphDecorSpeed",
+          "type": "number",
+          "label": "动画速度",
+          "description": "星芒旋转、环绕墨点和划线呼吸的速度。",
+          "group": "字形装饰",
+          "min": 20,
+          "max": 200,
+          "step": 1,
+          "defaultValue": 124
+        },
+        {
+          "key": "kineticDecor",
+          "type": "boolean",
+          "label": "跟随图形",
+          "group": "动态图示",
+          "defaultValue": true
+        },
+        {
+          "key": "kineticChance",
+          "type": "number",
+          "label": "出现概率",
+          "description": "每一句独立抽取，抽中才出现动态图示；0% 等于关掉。",
+          "group": "动态图示",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 36
+        },
+        {
+          "key": "kineticDensity",
+          "type": "number",
+          "label": "图形密度",
+          "description": "进度格数量与逐字刻度的疏密；越低越留白。",
+          "group": "动态图示",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 56
+        },
+        {
+          "key": "kineticSpeed",
+          "type": "number",
+          "label": "流动速度",
+          "description": "游标呼吸与刻度摆动的速度；100% 为基准。",
+          "group": "动态图示",
+          "min": 20,
+          "max": 200,
+          "step": 1,
+          "defaultValue": 145
+        },
+        {
+          "key": "backdropMode",
+          "type": "select",
+          "label": "背景",
+          "group": "歌词背景",
+          "options": [
+            {
+              "value": "semi",
+              "label": "半透明（默认，露出宿主背景，保留黑边与镜头）"
+            },
+            {
+              "value": "clear",
+              "label": "完全透明（只有文字）"
+            }
+          ],
+          "defaultValue": "semi"
+        },
+        {
+          "key": "decorIntensity",
+          "type": "number",
+          "label": "画面装饰强度",
+          "description": "调节 32 组句边动效及文字装饰的浓度，0% 关闭。",
+          "group": "歌词背景",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 80
+        },
+        {
+          "key": "phraseArtRun",
+          "type": "number",
+          "label": "句边动效运动时长",
+          "description": "32 组句边动效共用。设为 0 时持续运动到退场。",
+          "group": "歌词背景",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "defaultValue": 1.3
+        },
+        {
+          "key": "phraseArtBrake",
+          "type": "number",
+          "label": "句边动效刹停时长",
+          "description": "从当前速度减到静止所需的时间。停住后仍按歌词时间闪退。",
+          "group": "歌词背景",
+          "min": 0.1,
+          "max": 8,
+          "step": 0.1,
+          "defaultValue": 0.8
+        },
+        {
+          "key": "fullscreen",
+          "type": "boolean",
+          "label": "全屏（去掉黑边）",
+          "description": "半透明背景时，打开去掉上下黑边、画面铺满；关掉按「黑边占比上限」保留黑边与镜头收窄。完全透明背景不受它影响。",
+          "group": "镜头移动",
+          "defaultValue": false
+        },
+        {
+          "key": "cameraOverlapLinked",
+          "type": "boolean",
+          "label": "共用错帧",
+          "group": "镜头移动",
+          "defaultValue": false
+        },
+        {
+          "key": "cameraSteps",
+          "type": "number",
+          "label": "镜头抽帧",
+          "description": "0/1 为连续跟随；2–24 为每秒更新镜头位置的次数，越低越像定格。",
+          "group": "镜头移动",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "defaultValue": 0
+        },
+        {
+          "key": "cameraRotation",
+          "type": "number",
+          "label": "镜头跟随旋转",
+          "description": "镜头反向抵消整句的随机倾斜（按文字实际的逐字动态缩放），让文字看着保持水平；100% 完全抵消，0% 保留原始倾斜。",
+          "group": "镜头移动",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 47
+        },
+        {
+          "key": "letterboxPercent",
+          "type": "number",
+          "label": "黑边占比上限",
+          "description": "每条黑边最多占画面高度的比例。小幅推拉只带动少量变化，大幅拉远时逐渐接近上限。",
+          "group": "镜头移动",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "defaultValue": 25
+        },
+        {
+          "key": "renderFps",
+          "type": "number",
+          "label": "画面帧率",
+          "description": "真正限制整幅画面的重绘帧率：2–30 时文字、色块和镜头一起降帧，模拟动漫低帧；0/1 为原生。",
+          "group": "镜头移动",
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "defaultValue": 0
+        },
+        {
+          "key": "cameraOverlap",
+          "type": "number",
+          "label": "位置错帧",
+          "description": "下一句的镜头位置和黑边旋转提前这么久开始叠加。",
+          "group": "镜头移动",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 0.7
+        },
+        {
+          "key": "cameraZoomOverlap",
+          "type": "number",
+          "label": "缩放错帧",
+          "description": "只控制缩放：下一句的镜头推拉提前这么久开始叠加。",
+          "group": "镜头移动",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 0.35
+        },
+        {
+          "key": "shakeChance",
+          "type": "number",
+          "label": "撞击概率",
+          "description": "每一条歌词行独立抽取；拆分短句同行只撞一次。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 67
+        },
+        {
+          "key": "shakeElastic",
+          "type": "number",
+          "label": "撞击弹性",
+          "description": "越大越软、余振越长。",
+          "group": "镜头撞击",
+          "min": 0.3,
+          "max": 5,
+          "step": 0.05,
+          "defaultValue": 2.95
+        },
+        {
+          "key": "shakeX",
+          "type": "number",
+          "label": "横向位移",
+          "description": "横向撞开的距离，单位 px。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 320,
+          "step": 1,
+          "defaultValue": 51
+        },
+        {
+          "key": "shakeY",
+          "type": "number",
+          "label": "纵向位移",
+          "description": "纵向撞开的距离，单位 px。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 320,
+          "step": 1,
+          "defaultValue": 73
+        },
+        {
+          "key": "shakeZ",
+          "type": "number",
+          "label": "Z 推拉",
+          "description": "沿视线方向的推拉，换算成缩放。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 400,
+          "step": 2,
+          "defaultValue": 18
+        },
+        {
+          "key": "shakeDepth",
+          "type": "number",
+          "label": "Z 压缩",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 24,
+          "step": 0.2,
+          "defaultValue": 0
+        },
+        {
+          "key": "shakeRollDeg",
+          "type": "number",
+          "label": "撞击滚转",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 8,
+          "step": 0.05,
+          "defaultValue": 6.5
+        },
+        {
+          "key": "shakeAttack",
+          "type": "number",
+          "label": "撞击入场",
+          "description": "从 0 到满力度的秒数，越小越像被砸一下。",
+          "group": "镜头撞击",
+          "min": 0.01,
+          "max": 0.6,
+          "step": 0.01,
+          "defaultValue": 0.32
+        },
+        {
+          "key": "shakeSwing",
+          "type": "number",
+          "label": "撞击回摆",
+          "description": "0 表示不回摆，只推一下再淡出。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 4,
+          "step": 0.05,
+          "defaultValue": 0.35
+        },
+        {
+          "key": "shakeAt",
+          "type": "number",
+          "label": "撞击时机",
+          "description": "当前这句唱到百分之多少时撞一下。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 0
+        },
+        {
+          "key": "shakeDamping",
+          "type": "number",
+          "label": "撞击削减",
+          "description": "越大余振收得越快。",
+          "group": "镜头撞击",
+          "min": 0.2,
+          "max": 6,
+          "step": 0.05,
+          "defaultValue": 2.9
+        },
+        {
+          "key": "shakeSpeedDamp",
+          "type": "number",
+          "label": "高速弹性削弱",
+          "description": "运镜越快，撞击的弹跳压得越小；可超过 100%，0 = 不随速度削弱。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 200,
+          "step": 1,
+          "defaultValue": 161
+        },
+        {
+          "key": "shakeSpeedFrom",
+          "type": "number",
+          "label": "削弱起始速度",
+          "description": "低于这个镜头位移速度时保持原样；0 = 从静止开始计算。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 3000,
+          "step": 10,
+          "defaultValue": 20
+        },
+        {
+          "key": "textureResolution",
+          "type": "number",
+          "label": "渲染清晰度",
+          "description": "越高越清晰也越吃显卡；实际渲染清晰度还会乘上 Folia 的全局歌词画布画质。",
+          "group": "印刷与画质",
+          "min": 0.75,
+          "max": 2,
+          "step": 0.25,
+          "defaultValue": 1.5
+        },
+        {
+          "key": "lensDistortion",
+          "type": "number",
+          "label": "镜头畸变",
+          "description": "中心不动，边缘像透过广角玻璃。",
+          "group": "印刷与画质",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 0.75
+        },
+        {
+          "key": "rgbShift",
+          "type": "number",
+          "label": "色版偏移",
+          "description": "红蓝分开一点点，像套印没对准。",
+          "group": "印刷与画质",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0
+        },
+        {
+          "key": "grain",
+          "type": "number",
+          "label": "纸面颗粒",
+          "description": "纸纤维的细颗粒，0 关闭。",
+          "group": "印刷与画质",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.05
+        },
+        {
+          "key": "contrast",
+          "type": "number",
+          "label": "对比度",
+          "group": "印刷与画质",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0
+        },
+        {
+          "key": "vignette",
+          "type": "number",
+          "label": "暗角",
+          "description": "四角压暗，让字更聚光。",
+          "group": "印刷与画质",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 0
+        },
+        {
+          "key": "stretch",
+          "type": "boolean",
+          "label": "独立拉伸",
+          "group": "入场拉伸",
+          "defaultValue": true
+        },
+        {
+          "key": "stretchAmount",
+          "type": "number",
+          "label": "拉伸倍率",
+          "description": "字出现后沿排版方向拉长到设定倍率，再收回到 1 倍；横排拉左右，竖排拉上下。",
+          "group": "入场拉伸",
+          "min": 2,
+          "max": 40,
+          "step": 1,
+          "defaultValue": 8
+        },
+        {
+          "key": "stretchDuration",
+          "type": "number",
+          "label": "收回时长",
+          "description": "拉伸从设定倍率收回 1 倍所需的时间；越长越柔和，越短越像一帧残影。",
+          "group": "入场拉伸",
+          "min": 0.02,
+          "max": 0.4,
+          "step": 0.01,
+          "defaultValue": 0.13
+        },
+        {
+          "key": "stretchSteps",
+          "type": "number",
+          "label": "抽帧级数",
+          "description": "0 或 1 为连续收回；数值越小，拉伸收回越像跳帧。",
+          "group": "入场拉伸",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "defaultValue": 3
+        },
+        {
+          "key": "postZoomChance",
+          "type": "number",
+          "label": "触发概率",
+          "description": "每个字在自己的落定时间后独立触发；0% 关闭。",
+          "group": "入场后抽帧放大",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 28
+        },
+        {
+          "key": "postZoomWaveChance",
+          "type": "number",
+          "label": "波浪概率",
+          "description": "按镜头种子决定这一句是否改走从左到右的波浪；其余情况仍按字随机。",
+          "group": "入场后抽帧放大",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 24
+        },
+        {
+          "key": "postZoomScale",
+          "type": "number",
+          "label": "上限倍率",
+          "description": "每个字在 1× 到这个上限之间独立取峰值，不会所有字都顶到上限。",
+          "group": "入场后抽帧放大",
+          "min": 1.05,
+          "max": 3,
+          "step": 0.05,
+          "defaultValue": 2.25
+        },
+        {
+          "key": "postZoomDuration",
+          "type": "number",
+          "label": "持续时间",
+          "group": "入场后抽帧放大",
+          "min": 0.08,
+          "max": 1.5,
+          "step": 0.02,
+          "defaultValue": 0.18
+        },
+        {
+          "key": "postZoomSteps",
+          "type": "number",
+          "label": "抽帧级数",
+          "description": "数值越小，跳变越硬；越大越接近连续缩放。",
+          "group": "入场后抽帧放大",
+          "min": 2,
+          "max": 24,
+          "step": 1,
+          "defaultValue": 3
+        },
+        {
+          "key": "enabled",
+          "type": "boolean",
+          "label": "叠加入场闪烁",
+          "group": "闪烁节奏（入场/退场）",
+          "defaultValue": true
+        },
+        {
+          "key": "chance",
+          "type": "number",
+          "label": "入场触发概率",
+          "description": "按镜头种子决定这一整句是否闪烁入场；退场固定使用下面的节奏。",
+          "group": "闪烁节奏（入场/退场）",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 59
+        },
+        {
+          "key": "flashCount",
+          "type": "number",
+          "label": "闪烁次数",
+          "group": "闪烁节奏（入场/退场）",
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "defaultValue": 6
+        },
+        {
+          "key": "flashWindow",
+          "type": "number",
+          "label": "闪烁时长",
+          "description": "入场从每个字起唱算起；退场从下一句出现后 0.5 秒开始算起。",
+          "group": "闪烁节奏（入场/退场）",
+          "min": 0.1,
+          "max": 1.2,
+          "step": 0.05,
+          "defaultValue": 0.3
+        },
+        {
+          "key": "flashDark",
+          "type": "number",
+          "label": "暗拍占比",
+          "description": "每个亮暗周期里暗拍所占的时间。",
+          "group": "闪烁节奏（入场/退场）",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 35
+        },
+        {
+          "key": "flashDim",
+          "type": "number",
+          "label": "暗拍亮度",
+          "description": "暗拍保留的字形透明度；100% 等于不压暗。",
+          "group": "闪烁节奏（入场/退场）",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 60
+        },
+        {
+          "key": "solidChance",
+          "type": "number",
+          "label": "纯色块概率",
+          "group": "亮拍外观（单字）",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 34
+        },
+        {
+          "key": "outlineChance",
+          "type": "number",
+          "label": "镂空概率",
+          "description": "两个概率各自独立；相加超过 100% 时纯色块优先，镂空只占剩下的部分。",
+          "group": "亮拍外观（单字）",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 50
+        },
+        {
+          "key": "blockPadding",
+          "type": "number",
+          "label": "单字色块外扩",
+          "description": "按字号百分比；0 表示紧贴字形墨迹。",
+          "group": "亮拍外观（单字）",
+          "min": 0,
+          "max": 20,
+          "step": 0.5,
+          "defaultValue": 0
+        },
+        {
+          "key": "blockAlpha",
+          "type": "number",
+          "label": "单字色块不透明度",
+          "group": "亮拍外观（单字）",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 100
+        },
+        {
+          "key": "outlineWidth",
+          "type": "number",
+          "label": "镂空描边",
+          "description": "按字号百分比。",
+          "group": "亮拍外观（单字）",
+          "min": 0.5,
+          "max": 10,
+          "step": 0.5,
+          "defaultValue": 3.5
+        },
+        {
+          "key": "hollowLinger",
+          "type": "boolean",
+          "label": "保持镂空",
+          "group": "镂空停留",
+          "defaultValue": true
+        },
+        {
+          "key": "hollowLingerChance",
+          "type": "number",
+          "label": "停留概率",
+          "description": "每个字被镂空亮拍选中后，按这个概率决定要不要一直保持描边；没选中镂空的字不受影响。",
+          "group": "镂空停留",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 35
+        },
+        {
+          "key": "hollowLingerDuration",
+          "type": "number",
+          "label": "停留时长",
+          "description": "0 表示从最后一次镂空亮拍一直保持到本句退场；大于 0 时按秒收回。",
+          "group": "镂空停留",
+          "min": 0,
+          "max": 8,
+          "step": 0.1,
+          "defaultValue": 0
+        },
+        {
+          "key": "marquee",
+          "type": "boolean",
+          "label": "整句跑马框",
+          "group": "跑马框",
+          "defaultValue": true
+        },
+        {
+          "key": "marqueeChance",
+          "type": "number",
+          "label": "触发概率",
+          "description": "按镜头种子决定这一整句是否套框；0% 关闭。",
+          "group": "跑马框",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 25
+        },
+        {
+          "key": "marqueeDuration",
+          "type": "number",
+          "label": "环绕时长",
+          "description": "图样沿外框运行一整圈所需的时间；越短跑得越快，不同样式的具体轨迹由样式决定。",
+          "group": "跑马框",
+          "min": 0.8,
+          "max": 12,
+          "step": 0.1,
+          "defaultValue": 1.6
+        },
+        {
+          "key": "marqueeLength",
+          "type": "number",
+          "label": "光线长度",
+          "description": "图样主线占整圈周长的比例；彗尾/拖尾类会变成尾长，虚线类会改变划线长度，整宽类不受影响。",
+          "group": "跑马框",
+          "min": 5,
+          "max": 45,
+          "step": 1,
+          "defaultValue": 10
+        },
+        {
+          "key": "marqueePadding",
+          "type": "number",
+          "label": "外框外扩",
+          "description": "外框在整句包围盒外再放大的距离；按字号计。",
+          "group": "跑马框",
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "defaultValue": 0.1
+        },
+        {
+          "key": "marqueeWidth",
+          "type": "number",
+          "label": "光线宽度",
+          "description": "光线粗细，按字号百分比；辉光会跟着变粗。",
+          "group": "跑马框",
+          "min": 1,
+          "max": 20,
+          "step": 0.5,
+          "defaultValue": 6.5
+        },
+        {
+          "key": "marqueeGlow",
+          "type": "number",
+          "label": "辉光强度",
+          "description": "光线背后的柔光；0% 只剩硬边线。",
+          "group": "跑马框",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 90
+        },
+        {
+          "key": "marqueeEntryDelay",
+          "type": "number",
+          "label": "入场延后",
+          "description": "从本句第一个字起唱，到外框开始出现之间的等待。",
+          "group": "跑马框",
+          "min": 0,
+          "max": 2,
+          "step": 0.02,
+          "defaultValue": 0.08
+        },
+        {
+          "key": "marqueeEntryFade",
+          "type": "number",
+          "label": "入场时长",
+          "description": "外框从透明到完全显示所用时间；越短越硬，越长越柔。",
+          "group": "跑马框",
+          "min": 0.05,
+          "max": 2,
+          "step": 0.01,
+          "defaultValue": 0.32
+        },
+        {
+          "key": "marqueeEntryScale",
+          "type": "number",
+          "label": "起始缩放",
+          "description": "外框出现时的初始尺寸；1.00 为原尺寸，小于 1 时从框心略微展开，大于 1 时收回。",
+          "group": "跑马框",
+          "min": 0.6,
+          "max": 1.4,
+          "step": 0.01,
+          "defaultValue": 1.4
+        },
+        {
+          "key": "marqueeRun",
+          "type": "number",
+          "label": "运动时长",
+          "description": "从外框出现开始匀速环绕多久，之后进入刹停；0 表示本句内一直环绕。",
+          "group": "跑马框",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "defaultValue": 0.8
+        },
+        {
+          "key": "marqueeBrake",
+          "type": "number",
+          "label": "刹停时长",
+          "description": "刹停阶段速度从当前值缓降到 0 所用时间；停住后图样原地不动，直到本句退场。",
+          "group": "跑马框",
+          "min": 0.1,
+          "max": 8,
+          "step": 0.1,
+          "defaultValue": 1
+        },
+        {
+          "key": "bottomLine",
+          "type": "boolean",
+          "label": "单条底部光线",
+          "group": "底部光线",
+          "defaultValue": true
+        },
+        {
+          "key": "bottomLineChance",
+          "type": "number",
+          "label": "触发概率",
+          "description": "按镜头种子决定这一整句是否出现底部光线；与跑马框各自独立。",
+          "group": "底部光线",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 100
+        },
+        {
+          "key": "bottomLineLength",
+          "type": "number",
+          "label": "线长",
+          "description": "光线长度占整句宽度的比例；100% 与整句同宽。",
+          "group": "底部光线",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 52
+        },
+        {
+          "key": "bottomLineWidth",
+          "type": "number",
+          "label": "线宽",
+          "description": "光线粗细，按字号百分比；辉光会跟着变粗。",
+          "group": "底部光线",
+          "min": 1,
+          "max": 20,
+          "step": 0.5,
+          "defaultValue": 5
+        },
+        {
+          "key": "bottomLineGlow",
+          "type": "number",
+          "label": "辉光强度",
+          "description": "光线背后的柔光；0% 只剩硬边线。",
+          "group": "底部光线",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 82
+        },
+        {
+          "key": "bottomLineOffset",
+          "type": "number",
+          "label": "离文字距离",
+          "description": "光线在整句包围盒下方多远；按字号计。",
+          "group": "底部光线",
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "defaultValue": 0.4
+        },
+        {
+          "key": "bottomLineSpeed",
+          "type": "number",
+          "label": "往返时长",
+          "description": "光线在整句宽度内左右往返一次的时间；两端缓入缓出。",
+          "group": "底部光线",
+          "min": 0.5,
+          "max": 20,
+          "step": 0.1,
+          "defaultValue": 1.4
+        },
+        {
+          "key": "bottomLineRun",
+          "type": "number",
+          "label": "运动时长",
+          "description": "从光线出现开始往返多久，之后进入刹停；0 表示本句内一直往返。",
+          "group": "底部光线",
+          "min": 0,
+          "max": 30,
+          "step": 0.1,
+          "defaultValue": 1
+        },
+        {
+          "key": "bottomLineBrake",
+          "type": "number",
+          "label": "刹停时长",
+          "description": "刹停阶段速度从当前值缓降到 0 所用时间；停住后光线原地不动，直到本句退场。",
+          "group": "底部光线",
+          "min": 0.1,
+          "max": 8,
+          "step": 0.1,
+          "defaultValue": 0.9
+        },
+        {
+          "key": "bottomLineFade",
+          "type": "number",
+          "label": "入场时长",
+          "description": "光线从透明到完全显示所用时间。",
+          "group": "底部光线",
+          "min": 0.05,
+          "max": 2,
+          "step": 0.01,
+          "defaultValue": 0.42
+        },
+        {
+          "key": "lineBlockChance",
+          "type": "number",
+          "label": "触发概率",
+          "description": "按镜头种子决定这一整句是否出现覆盖整行的色块；0% 关闭。",
+          "group": "整句覆盖",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 29
+        },
+        {
+          "key": "lineBlockPadding",
+          "type": "number",
+          "label": "整句色块外扩",
+          "description": "与单字色块分开设置；按字号百分比。",
+          "group": "整句覆盖",
+          "min": 0,
+          "max": 20,
+          "step": 0.5,
+          "defaultValue": 0
+        },
+        {
+          "key": "lineBlockAlpha",
+          "type": "number",
+          "label": "整句色块不透明度",
+          "group": "整句覆盖",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 100
+        },
+        {
+          "key": "lineBlockSweep",
+          "type": "number",
+          "label": "扫过时长",
+          "description": "入场后色块用这段时间扫过整句并消失；横排从左到右，竖排从上到下。",
+          "group": "整句覆盖",
+          "min": 0.1,
+          "max": 3,
+          "step": 0.05,
+          "defaultValue": 0.45
+        },
+        {
+          "key": "glowColorMode",
+          "type": "select",
+          "label": "色带跟随",
+          "group": "辉光",
+          "options": [
+            {
+              "value": "keyword",
+              "label": "跟随重点词"
+            },
+            {
+              "value": "custom",
+              "label": "自定义"
+            }
+          ],
+          "defaultValue": "keyword"
+        },
+        {
+          "key": "glowStrength",
+          "type": "number",
+          "label": "辉光强度",
+          "description": "乘在重合的重点词辉光上；0% 关闭所有辉光。",
+          "group": "辉光",
+          "min": 0,
+          "max": 200,
+          "step": 1,
+          "defaultValue": 91
+        },
+        {
+          "key": "glowRadius",
+          "type": "number",
+          "label": "辉光半径",
+          "description": "柔光扩散范围；越大越柔，也越吃性能。",
+          "group": "辉光",
+          "min": 20,
+          "max": 300,
+          "step": 1,
+          "defaultValue": 300
+        },
+        {
+          "key": "glowPlain",
+          "type": "number",
+          "label": "普通字比例",
+          "description": "普通字相对重点词的亮度；100% 与重点词一样亮。",
+          "group": "辉光",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 51
+        },
+        {
+          "key": "glowChance",
+          "type": "number",
+          "label": "普通字辉光概率",
+          "description": "重点词始终有辉光；普通字按这个概率随机抽取，100% 每个普通字都有，0% 只有重点词。",
+          "group": "辉光",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 21
+        },
+        {
+          "key": "glowColorA",
+          "type": "color",
+          "label": "色带 A",
+          "group": "辉光",
+          "defaultValue": "#ff5c8a"
+        },
+        {
+          "key": "glowColorB",
+          "type": "color",
+          "label": "色带 B",
+          "group": "辉光",
+          "defaultValue": "#ffd166"
+        },
+        {
+          "key": "glowColorC",
+          "type": "color",
+          "label": "色带 C",
+          "group": "辉光",
+          "defaultValue": "#7bdff2"
+        },
+        {
+          "key": "glowFlowSpeed",
+          "type": "number",
+          "label": "流动速度",
+          "description": "色带滚动速度；0% 冻结。",
+          "group": "辉光",
+          "min": 0,
+          "max": 300,
+          "step": 5,
+          "defaultValue": 100
+        },
+        {
+          "key": "glowFlowScale",
+          "type": "number",
+          "label": "色带密度",
+          "description": "数值越大，色带越窄、重复越密。",
+          "group": "辉光",
+          "min": 30,
+          "max": 300,
+          "step": 5,
+          "defaultValue": 100
+        },
+        {
+          "key": "exitSeconds",
+          "type": "number",
+          "label": "退场时长",
+          "description": "上一句开始散开到完全消失的时间；0s 表示停留结束后直接消失。只影响文闪，和重合的旧句退场分开。",
+          "group": "上一句退场",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "defaultValue": 0.8
+        },
+        {
+          "key": "blurDelay",
+          "type": "number",
+          "label": "出现完成后延迟",
+          "description": "从这组文字最后一个字落位完成开始计时；0s 表示落位后立刻开始。",
+          "group": "出现后模糊",
+          "min": 0,
+          "max": 8,
+          "step": 0.1,
+          "defaultValue": 0.8
+        },
+        {
+          "key": "blurAmount",
+          "type": "number",
+          "label": "模糊程度",
+          "description": "0% 关闭唱后模糊；参与模糊的仍是原字，不改变歌词。",
+          "group": "出现后模糊",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 73
+        },
+        {
+          "key": "curveX1",
+          "type": "number",
+          "label": "入场曲线 · 控制点 1 X",
+          "group": "曲线",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "defaultValue": 0
+        },
+        {
+          "key": "curveY1",
+          "type": "number",
+          "label": "入场曲线 · 控制点 1 Y",
+          "group": "曲线",
+          "min": -1,
+          "max": 2,
+          "step": 0.01,
+          "defaultValue": 0.9303026153635492
+        },
+        {
+          "key": "curveX2",
+          "type": "number",
+          "label": "入场曲线 · 控制点 2 X",
+          "group": "曲线",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "defaultValue": 0.7945436986962819
+        },
+        {
+          "key": "curveY2",
+          "type": "number",
+          "label": "入场曲线 · 控制点 2 Y",
+          "group": "曲线",
+          "min": -1,
+          "max": 2,
+          "step": 0.01,
+          "defaultValue": 1.0179378337669451
+        },
+        {
+          "key": "cameraCurveX1",
+          "type": "number",
+          "label": "镜头移动曲线 · 控制点 1 X",
+          "group": "曲线",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "defaultValue": 0.2601802671817158
+        },
+        {
+          "key": "cameraCurveY1",
+          "type": "number",
+          "label": "镜头移动曲线 · 控制点 1 Y",
+          "group": "曲线",
+          "min": -1,
+          "max": 2,
+          "step": 0.01,
+          "defaultValue": -0.0001369300287552555
+        },
+        {
+          "key": "cameraCurveX2",
+          "type": "number",
+          "label": "镜头移动曲线 · 控制点 2 X",
+          "group": "曲线",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "defaultValue": 0.5048285852245291
+        },
+        {
+          "key": "cameraCurveY2",
+          "type": "number",
+          "label": "镜头移动曲线 · 控制点 2 Y",
+          "group": "曲线",
+          "min": -1,
+          "max": 2,
+          "step": 0.01,
+          "defaultValue": 1.002190880460085
+        },
+        {
+          "key": "cameraZoomCurveX1",
+          "type": "number",
+          "label": "镜头缩放曲线 · 控制点 1 X",
+          "group": "曲线",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "defaultValue": 0.49839047159182354
+        },
+        {
+          "key": "cameraZoomCurveY1",
+          "type": "number",
+          "label": "镜头缩放曲线 · 控制点 1 Y",
+          "group": "曲线",
+          "min": -1,
+          "max": 2,
+          "step": 0.01,
+          "defaultValue": 0.033410927016294556
+        },
+        {
+          "key": "cameraZoomCurveX2",
+          "type": "number",
+          "label": "镜头缩放曲线 · 控制点 2 X",
+          "group": "曲线",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "defaultValue": 0.45010461934653145
+        },
+        {
+          "key": "cameraZoomCurveY2",
+          "type": "number",
+          "label": "镜头缩放曲线 · 控制点 2 Y",
+          "group": "曲线",
+          "min": -1,
+          "max": 2,
+          "step": 0.01,
+          "defaultValue": 1.0193071340544981
+        }
+      ],
+      "modName": "文闪",
+      "version": "2.0.3",
+      "author": "furry-maimai-fork",
+      "folia": ">=0.8.0",
+      "license": "AGPL-3.0",
+      "licenseFile": "LICENSE",
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/wenflash-2.0.3.zip"
+    },
+    {
+      "modeId": "mod:room:room",
+      "modId": "room",
+      "entryId": "room",
+      "client": "client.mjs",
+      "label": "房间",
+      "order": 460,
+      "hostLayers": {
+        "background": false,
+        "subtitles": true
+      },
+      "settings": [
+        {
+          "key": "textColor",
+          "type": "color",
+          "label": "歌词颜色",
+          "group": "歌词",
+          "defaultValue": "#fff9f2"
+        },
+        {
+          "key": "keywordColoring",
+          "type": "boolean",
+          "label": "关键词着色",
+          "description": "跟着「关键词配色」给重点词上色，并放大一点。",
+          "group": "歌词",
+          "defaultValue": true
+        },
+        {
+          "key": "keywordScale",
+          "type": "number",
+          "label": "关键词字号",
+          "group": "歌词",
+          "min": 1,
+          "max": 1.4,
+          "step": 0.01,
+          "defaultValue": 1.12
+        },
+        {
+          "key": "autoKeywords",
+          "type": "boolean",
+          "label": "自动挑关键词",
+          "description": "没有配置关键词配色时，从整首歌词里挑反复出现的词上色。",
+          "group": "歌词",
+          "defaultValue": true
+        },
+        {
+          "key": "glow",
+          "type": "number",
+          "label": "正在唱的辉光",
+          "group": "歌词",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "spreadX",
+          "type": "number",
+          "label": "横向离散",
+          "group": "歌词",
+          "min": 0.12,
+          "max": 0.45,
+          "step": 0.005,
+          "defaultValue": 0.335
+        },
+        {
+          "key": "rotation",
+          "type": "number",
+          "label": "词的随机角度",
+          "group": "歌词",
+          "min": 0,
+          "max": 15,
+          "step": 0.1,
+          "defaultValue": 4.2
+        },
+        {
+          "key": "neighborLines",
+          "type": "select",
+          "label": "残影句数",
+          "group": "歌词",
+          "options": [
+            {
+              "value": "0",
+              "label": "只看当前句"
+            },
+            {
+              "value": "1",
+              "label": "前后各一句"
+            },
+            {
+              "value": "2",
+              "label": "前后各两句"
+            }
+          ],
+          "defaultValue": "1"
+        },
+        {
+          "key": "entrance",
+          "type": "boolean",
+          "label": "逐词浮现",
+          "group": "歌词",
+          "defaultValue": true
+        },
+        {
+          "key": "entranceMs",
+          "type": "number",
+          "label": "浮现时长",
+          "group": "歌词",
+          "min": 0,
+          "max": 800,
+          "step": 10,
+          "defaultValue": 320
+        },
+        {
+          "key": "bgTop",
+          "type": "color",
+          "label": "背景上端",
+          "group": "背景",
+          "defaultValue": "#a9e0cd"
+        },
+        {
+          "key": "bgBottom",
+          "type": "color",
+          "label": "背景下端",
+          "group": "背景",
+          "defaultValue": "#57bf9f"
+        },
+        {
+          "key": "bgAngle",
+          "type": "number",
+          "label": "渐变角度",
+          "group": "背景",
+          "min": 0,
+          "max": 180,
+          "step": 1,
+          "defaultValue": 53
+        },
+        {
+          "key": "vignette",
+          "type": "number",
+          "label": "暗角",
+          "group": "背景",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "defaultValue": 0.42
+        },
+        {
+          "key": "grain",
+          "type": "number",
+          "label": "颗粒",
+          "group": "背景",
+          "min": 0,
+          "max": 0.2,
+          "step": 0.005,
+          "defaultValue": 0.055
+        },
+        {
+          "key": "meteorCount",
+          "type": "number",
+          "label": "流星数量",
+          "group": "背景",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "defaultValue": 7
+        },
+        {
+          "key": "meteorStrength",
+          "type": "number",
+          "label": "流星亮度",
+          "group": "背景",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "particleCount",
+          "type": "number",
+          "label": "光点数量",
+          "group": "背景",
+          "min": 0,
+          "max": 80,
+          "step": 1,
+          "defaultValue": 36
+        },
+        {
+          "key": "particleSize",
+          "type": "number",
+          "label": "光点大小",
+          "group": "背景",
+          "min": 0.3,
+          "max": 3,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "rugVisible",
+          "type": "boolean",
+          "label": "地面地毯",
+          "group": "地面",
+          "defaultValue": true
+        },
+        {
+          "key": "rugColor",
+          "type": "color",
+          "label": "地毯颜色",
+          "group": "地面",
+          "defaultValue": "#faf6f0"
+        },
+        {
+          "key": "rugWidth",
+          "type": "number",
+          "label": "地毯宽度",
+          "group": "地面",
+          "min": 0.4,
+          "max": 1.6,
+          "step": 0.01,
+          "defaultValue": 0.95
+        },
+        {
+          "key": "rugOpacity",
+          "type": "number",
+          "label": "地毯不透明度",
+          "group": "地面",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "defaultValue": 1
+        },
+        {
+          "key": "shake",
+          "type": "number",
+          "label": "手持晃动",
+          "group": "镜头",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "roll",
+          "type": "boolean",
+          "label": "换句滚转",
+          "group": "镜头",
+          "defaultValue": true
+        }
+      ],
+      "modName": "房间",
+      "version": "1.0.1",
+      "author": "furry-maimai-fork",
+      "folia": ">=0.8.0",
+      "license": "AGPL-3.0",
+      "licenseFile": "LICENSE",
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/room-1.0.1.zip"
+    },
+    {
+      "modeId": "mod:stardrift:stardrift",
+      "modId": "stardrift",
+      "entryId": "stardrift",
+      "client": "client.mjs",
+      "label": "星潮·银河",
+      "order": 460,
+      "hostLayers": {
+        "background": true,
+        "subtitles": true
+      },
+      "settings": [
+        {
+          "key": "sweep",
+          "type": "number",
+          "label": "变化速度",
+          "description": "星星放大成字、念完缩回的整体节奏快慢",
+          "min": 0.5,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "glow",
+          "type": "number",
+          "label": "辉光强度",
+          "description": "文字与星星辉光的亮度大小",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "density",
+          "type": "number",
+          "label": "星星数量",
+          "description": "背景银河的星星密度（30–300）",
+          "min": 30,
+          "max": 300,
+          "step": 10,
+          "defaultValue": 150
+        },
+        {
+          "key": "fontScale",
+          "type": "number",
+          "label": "字号",
+          "description": "相对默认字号的倍率（叠加你的歌词字号设置）",
+          "min": 0.6,
+          "max": 1.6,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "pulse",
+          "type": "boolean",
+          "label": "音乐呼吸",
+          "description": "辉光与星星亮度随音乐响度呼吸；无音频时随时间缓慢起伏",
+          "defaultValue": true
+        },
+        {
+          "key": "ring",
+          "type": "boolean",
+          "label": "读字光罩",
+          "description": "正在读的字亮出一个模模糊糊的透明光圈罩住它：字出现圈慢慢变大罩住，字读完圈快速变淡消失，下一个字出现再从它那里长大。关闭后不显示",
+          "defaultValue": true
+        },
+        {
+          "key": "ringLatin",
+          "type": "boolean",
+          "label": "英文不亮圈",
+          "description": "开启后，英文字母与数字不显示光圈（中文照常）——英文歌字母多，去掉光罩更清爽",
+          "defaultValue": true
+        },
+        {
+          "key": "punctHide",
+          "type": "boolean",
+          "label": "屏蔽标点",
+          "description": "开启后，标点符号不显示、也不亮光圈（如 ，。！？、“”…）",
+          "defaultValue": true
+        },
+        {
+          "key": "starSize",
+          "type": "number",
+          "label": "星星大小",
+          "description": "背景星星的大小倍率（0.5 更小、2 更大）",
+          "min": 0.5,
+          "max": 2,
+          "step": 0.1,
+          "defaultValue": 1
+        },
+        {
+          "key": "ringLevel",
+          "type": "number",
+          "label": "光罩深浅",
+          "description": "光罩的浓淡：0=不显示，1=默认，最高 2（更亮）",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "ringSize",
+          "type": "number",
+          "label": "光圈大小",
+          "description": "光圈罩住字的范围：1=当前默认，0.5=小一半，2=大一倍",
+          "min": 0.5,
+          "max": 2,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "hold",
+          "type": "number",
+          "label": "字停留",
+          "description": "每个字念完后继续停留显示的时间（秒，最长 5 秒），句子读得快也不会看不清；0 为念完立即缩小",
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "defaultValue": 0.5
+        },
+        {
+          "key": "zoom",
+          "type": "number",
+          "label": "字缩放时间",
+          "description": "字从光点放大成字的跳入时长（秒，最长 5 秒）。提示：不会超过字停留时间——缩放调得比停留大时，实际按停留时长计算",
+          "min": 0.2,
+          "max": 5,
+          "step": 0.1,
+          "defaultValue": 0.5
+        },
+        {
+          "key": "meteor",
+          "type": "number",
+          "label": "流星数量",
+          "description": "同时出现的流星个数：0=关闭，1/2/3=屏幕上最多几颗",
+          "min": 0,
+          "max": 3,
+          "step": 1,
+          "defaultValue": 1
+        },
+        {
+          "key": "meteorSize",
+          "type": "number",
+          "label": "流星大小",
+          "description": "流星头部与拖尾的大小倍率（0.5 更小、2 更大）",
+          "min": 0.5,
+          "max": 2,
+          "step": 0.1,
+          "defaultValue": 1
+        }
+      ],
+      "modName": "星潮·银河 Stardrift",
+      "version": "1.39.0",
+      "author": "w0w1w2",
+      "folia": ">=0.7.21",
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/stardrift-1.39.0.zip"
+    },
+    {
+      "modeId": "mod:huanjing:huanjing",
+      "modId": "huanjing",
+      "entryId": "huanjing",
+      "client": "client.mjs",
+      "label": "换景",
+      "order": 470,
+      "hostLayers": {
+        "background": true,
+        "subtitles": true
+      },
+      "settings": [
+        {
+          "key": "transparentBackground",
+          "type": "boolean",
+          "label": "透明背景",
+          "description": "打开后去掉不透明的纸面与底纹，只保留歌词、拼贴和点缀，露出 Folia 自己的背景。",
+          "group": "透明背景",
+          "defaultValue": false
+        },
+        {
+          "key": "sceneSet",
+          "type": "select",
+          "label": "布景选择",
+          "description": "按段落角色自动选布景，或固定一种，或让三种轮番出现。",
+          "group": "布景与转场",
+          "options": [
+            {
+              "value": "auto",
+              "label": "随段换景"
+            },
+            {
+              "value": "note",
+              "label": "横线纸"
+            },
+            {
+              "value": "strands",
+              "label": "线场"
+            },
+            {
+              "value": "clip",
+              "label": "剪报拼贴"
+            },
+            {
+              "value": "cycle",
+              "label": "轮番换景"
+            }
+          ],
+          "defaultValue": "auto"
+        },
+        {
+          "key": "transitions",
+          "type": "select",
+          "label": "转场",
+          "description": "布景更换时的过场；只有布景真的换了才出现。",
+          "group": "布景与转场",
+          "options": [
+            {
+              "value": "auto",
+              "label": "随段转场"
+            },
+            {
+              "value": "wipe",
+              "label": "斜切"
+            },
+            {
+              "value": "pull",
+              "label": "抽离"
+            },
+            {
+              "value": "blinds",
+              "label": "百叶"
+            },
+            {
+              "value": "glitch",
+              "label": "故障"
+            },
+            {
+              "value": "off",
+              "label": "直接切换"
+            }
+          ],
+          "defaultValue": "auto"
+        },
+        {
+          "key": "intensity",
+          "type": "select",
+          "label": "动画强度",
+          "description": "布景和字句摆动的幅度：平静更克制，混乱更放飞。",
+          "group": "动势",
+          "options": [
+            {
+              "value": "calm",
+              "label": "平静"
+            },
+            {
+              "value": "normal",
+              "label": "标准"
+            },
+            {
+              "value": "chaotic",
+              "label": "混乱"
+            }
+          ],
+          "defaultValue": "normal"
+        },
+        {
+          "key": "scrollSpeed",
+          "type": "number",
+          "label": "纸张流速",
+          "description": "横线纸滚动、报页下移与线场穿行的速度。",
+          "group": "动势",
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "defaultValue": 100
+        },
+        {
+          "key": "countdown",
+          "type": "boolean",
+          "label": "倒数拍",
+          "description": "在强拍段落到来前倒数 3、2、1。",
+          "group": "动势",
+          "defaultValue": true
+        },
+        {
+          "key": "lyricScale",
+          "type": "number",
+          "label": "歌词大小",
+          "description": "在 Folia 的歌词字号之上，再放大或缩小换景的字。",
+          "group": "歌词排版",
+          "min": 75,
+          "max": 130,
+          "step": 5,
+          "defaultValue": 100
+        },
+        {
+          "key": "showImpression",
+          "type": "boolean",
+          "label": "纸背压痕",
+          "description": "在歌词身后压出一个放大的浅色主字，像纸背透出的墨痕。",
+          "group": "歌词排版",
+          "defaultValue": true
+        },
+        {
+          "key": "showMarks",
+          "type": "boolean",
+          "label": "手写批注",
+          "description": "朱砂圈画、图钉红线和「已刊」印章这些唱到才落下的笔记。",
+          "group": "手写与页码",
+          "defaultValue": true
+        },
+        {
+          "key": "showFolio",
+          "type": "boolean",
+          "label": "段落页码",
+          "description": "在页角标出当前段落和总段数。",
+          "group": "手写与页码",
+          "defaultValue": true
+        },
+        {
+          "key": "showDecor",
+          "type": "boolean",
+          "label": "纸面小物",
+          "description": "咖啡渍、回形针、修正带、拍立得、便签、剪报小纸片和邮票。",
+          "group": "纸面点缀",
+          "defaultValue": true
+        },
+        {
+          "key": "showGrain",
+          "type": "boolean",
+          "label": "纸面肌理",
+          "description": "纸纤维、复印机尘点、颗粒与暗角。",
+          "group": "纸面点缀",
+          "defaultValue": true
+        },
+        {
+          "key": "showLight",
+          "type": "boolean",
+          "label": "斜照侧光",
+          "description": "横过纸面的暖光和阴影，让纸像被窗边照着。",
+          "group": "纸面点缀",
+          "defaultValue": true
+        },
+        {
+          "key": "accentColor",
+          "type": "color",
+          "label": "朱砂强调色",
+          "description": "主词、重点批注、胶带与拼贴的强调色。默认是复古纸感里的朱砂红。",
+          "group": "颜色",
+          "defaultValue": "#c7362f"
+        }
+      ],
+      "modName": "换景 Scene Shift",
+      "version": "1.0.0",
+      "author": "furry-maimai-fork",
+      "folia": ">=0.8.0",
+      "license": "AGPL-3.0",
+      "licenseFile": "LICENSE",
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/huanjing-1.0.0.zip"
+    },
+    {
+      "modeId": "mod:candy-flight:candy-flight",
+      "modId": "candy-flight",
+      "entryId": "candy-flight",
+      "client": "client.mjs",
+      "label": "糖果飞行",
+      "order": 470,
+      "hostLayers": {
+        "background": true,
+        "subtitles": false
+      },
+      "settings": [
+        {
+          "key": "transparentBackground",
+          "type": "boolean",
+          "label": "透明背景",
+          "description": "打开后去掉全部背景与装饰，只保留文字和译文框，露出 Folia 自己的背景。",
+          "group": "透明背景",
+          "defaultValue": false
+        },
+        {
+          "key": "paletteIds",
+          "type": "text",
+          "label": "配色",
+          "group": "配色",
+          "defaultValue": ""
+        },
+        {
+          "key": "keywordColors",
+          "type": "boolean",
+          "label": "关键词着色",
+          "description": "使用 Folia 主题里的关键词颜色（wordColors）给主歌词中命中的词上色；没有关键词时保持原配色。",
+          "group": "配色",
+          "defaultValue": true
+        },
+        {
+          "key": "beat",
+          "type": "number",
+          "label": "音乐律动",
+          "group": "画面互动",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "response",
+          "type": "number",
+          "label": "背景响应",
+          "group": "画面互动",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "follow",
+          "type": "number",
+          "label": "唱词跟随",
+          "group": "画面互动",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "expression",
+          "type": "number",
+          "label": "唱词演绎",
+          "group": "画面互动",
+          "min": 0,
+          "max": 1.3,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "deepEnabled",
+          "type": "boolean",
+          "label": "纵深穿越",
+          "description": "关闭后，自动运镜和自选轮换都会跳过全部纵深穿越镜头。",
+          "group": "纵深穿越开关",
+          "defaultValue": true
+        },
+        {
+          "key": "dropEnabled",
+          "type": "boolean",
+          "label": "高空下坠",
+          "description": "自动运镜会在长句间加入下坠。只选「下坠混剪」可连续轮换六种下坠镜头。",
+          "group": "高空下坠开关",
+          "defaultValue": true
+        },
+        {
+          "key": "layoutIds",
+          "type": "text",
+          "label": "画面排版",
+          "group": "画面排版",
+          "defaultValue": ""
+        },
+        {
+          "key": "routeIds",
+          "type": "text",
+          "label": "镜头路线",
+          "group": "镜头路线",
+          "defaultValue": ""
+        },
+        {
+          "key": "guideIds",
+          "type": "text",
+          "label": "句内运镜",
+          "group": "句内运镜",
+          "defaultValue": ""
+        },
+        {
+          "key": "guidance",
+          "type": "number",
+          "label": "逐词引导幅度",
+          "group": "唱词引导",
+          "min": 0,
+          "max": 1.4,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "guideStar",
+          "type": "number",
+          "label": "引导星亮度",
+          "group": "唱词引导",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.8
+        },
+        {
+          "key": "travel",
+          "type": "number",
+          "label": "换镜时长",
+          "group": "镜头节奏",
+          "min": 450,
+          "max": 1550,
+          "step": 50,
+          "defaultValue": 1050
+        },
+        {
+          "key": "cameraSpring",
+          "type": "number",
+          "label": "镜头回弹",
+          "group": "镜头节奏",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "levity",
+          "type": "number",
+          "label": "漂浮幅度",
+          "group": "镜头节奏",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "flightSpeed",
+          "type": "number",
+          "label": "穿梭速度",
+          "group": "镜头节奏",
+          "min": 0.55,
+          "max": 1.2,
+          "step": 0.05,
+          "defaultValue": 0.8
+        },
+        {
+          "key": "depth",
+          "type": "number",
+          "label": "纵深距离",
+          "group": "空间与幅度",
+          "min": 0.55,
+          "max": 1.65,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "dropHeight",
+          "type": "number",
+          "label": "下坠高度",
+          "group": "空间与幅度",
+          "min": 0.55,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "spacing",
+          "type": "number",
+          "label": "画面间距",
+          "group": "空间与幅度",
+          "min": 1,
+          "max": 1.9,
+          "step": 0.01,
+          "defaultValue": 1.42
+        },
+        {
+          "key": "bank",
+          "type": "number",
+          "label": "旋转幅度",
+          "group": "空间与幅度",
+          "min": 0,
+          "max": 1.3,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "pull",
+          "type": "number",
+          "label": "推拉幅度",
+          "group": "空间与幅度",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "reveal",
+          "type": "select",
+          "label": "显示方式",
+          "group": "显示方式",
+          "options": [
+            {
+              "value": "0",
+              "label": "自动混合"
+            },
+            {
+              "value": "1",
+              "label": "逐词"
+            },
+            {
+              "value": "2",
+              "label": "逐字母"
+            }
+          ],
+          "defaultValue": "0"
+        },
+        {
+          "key": "styleIds",
+          "type": "text",
+          "label": "文字动效",
+          "group": "文字动效",
+          "defaultValue": ""
+        },
+        {
+          "key": "spring",
+          "type": "number",
+          "label": "文字弹性",
+          "group": "入场与拆句",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "jelly",
+          "type": "number",
+          "label": "长音果冻摇晃",
+          "group": "入场与拆句",
+          "min": 0,
+          "max": 1.5,
+          "step": 0.05,
+          "defaultValue": 1
+        },
+        {
+          "key": "splitChance",
+          "type": "number",
+          "label": "自动拆句概率",
+          "group": "入场与拆句",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "defaultValue": 0.55
+        },
+        {
+          "key": "maxParts",
+          "type": "number",
+          "label": "每句最多",
+          "group": "入场与拆句",
+          "min": 2,
+          "max": 5,
+          "step": 1,
+          "defaultValue": 3
+        },
+        {
+          "key": "keywords",
+          "type": "text",
+          "label": "重点词",
+          "group": "重点词",
+          "placeholder": "自动判断，或输入词语，用逗号隔开",
+          "defaultValue": ""
+        }
+      ],
+      "modName": "糖果飞行",
+      "version": "1.3.1",
+      "author": "furry-maimai-fork",
+      "folia": ">=0.8.0",
+      "license": "AGPL-3.0",
+      "licenseFile": "LICENSE",
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/candy-flight-1.3.1.zip"
+    },
+    {
+      "modeId": "mod:zhaixing:zhaixing",
+      "modId": "zhaixing",
+      "entryId": "zhaixing",
+      "client": "client.mjs",
+      "label": "摘星",
+      "order": 480,
+      "hostLayers": {
+        "background": true,
+        "subtitles": true
+      },
+      "settings": [
+        {
+          "key": "transparentBackground",
+          "type": "boolean",
+          "label": "透明背景",
+          "description": "打开后隐藏银河、星云、银盘与星流等全部背景，只保留星尘歌词，露出 Folia 自己的背景。",
+          "group": "透明背景",
+          "defaultValue": false
+        },
+        {
+          "key": "followCover",
+          "type": "boolean",
+          "label": "配色方式",
+          "group": "配色方式",
+          "defaultValue": true
+        },
+        {
+          "key": "spectrum",
+          "type": "select",
+          "label": "银河配色",
+          "group": "银河配色",
+          "options": [
+            {
+              "value": "orion",
+              "label": "星河"
+            },
+            {
+              "value": "ice",
+              "label": "极光"
+            },
+            {
+              "value": "rose",
+              "label": "蔷薇"
+            },
+            {
+              "value": "amber",
+              "label": "鎏金"
+            }
+          ],
+          "defaultValue": "orion"
+        },
+        {
+          "key": "inclination",
+          "type": "number",
+          "label": "银盘倾角",
+          "group": "银盘与星云",
+          "min": -40,
+          "max": 40,
+          "step": 1,
+          "defaultValue": 17
+        },
+        {
+          "key": "orbit",
+          "type": "number",
+          "label": "旋转速度",
+          "group": "银盘与星云",
+          "min": 0,
+          "max": 220,
+          "step": 5,
+          "defaultValue": 100
+        },
+        {
+          "key": "luminance",
+          "type": "number",
+          "label": "星云亮度",
+          "group": "银盘与星云",
+          "min": 30,
+          "max": 160,
+          "step": 5,
+          "defaultValue": 100
+        },
+        {
+          "key": "gather",
+          "type": "number",
+          "label": "飞行时长",
+          "group": "星尘聚字",
+          "min": 550,
+          "max": 2000,
+          "step": 50,
+          "defaultValue": 1250
+        },
+        {
+          "key": "reveal",
+          "type": "number",
+          "label": "成字时长",
+          "group": "星尘聚字",
+          "min": 300,
+          "max": 1100,
+          "step": 20,
+          "defaultValue": 760
+        },
+        {
+          "key": "scale",
+          "type": "number",
+          "label": "歌词大小",
+          "group": "星尘聚字",
+          "min": 65,
+          "max": 150,
+          "step": 5,
+          "defaultValue": 100
+        },
+        {
+          "key": "emphasis",
+          "type": "boolean",
+          "label": "重点词",
+          "group": "重点词",
+          "defaultValue": true
+        },
+        {
+          "key": "next",
+          "type": "boolean",
+          "label": "下一句",
+          "group": "下一句",
+          "defaultValue": false
+        }
+      ],
+      "modName": "摘星 Stargazing",
+      "version": "1.0.0",
+      "author": "furry-maimai-fork",
+      "folia": ">=0.8.0",
+      "license": "AGPL-3.0",
+      "licenseFile": "LICENSE",
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/zhaixing-1.0.0.zip"
+    },
+    {
+      "modeId": "mod:lizi-561-popart:stage",
+      "modId": "lizi-561-popart",
+      "entryId": "stage",
+      "client": "client.mjs",
+      "label": "波普网点",
+      "order": 482,
+      "hostLayers": {
+        "background": true,
+        "subtitles": true
+      },
+      "settings": [
+        {
+          "key": "opacity",
+          "type": "number",
+          "label": "不透明度",
+          "group": "外观",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.01,
+          "defaultValue": 1
+        },
+        {
+          "key": "accentColor",
+          "type": "color",
+          "label": "强调色",
+          "description": "形态用自己的强调色画歌词和光效；改这个会重新注入一次 init。",
+          "group": "外观",
+          "defaultValue": "#96a5ff"
+        }
+      ],
+      "modName": "LIZI 561 波普网点",
+      "version": "1.0.1",
+      "author": "furry-maimai-fork",
+      "folia": ">=0.8.0",
+      "license": "AGPL-3.0",
+      "licenseFile": "LICENSE",
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/lizi-561-popart-1.0.1.zip"
+    },
+    {
+      "modeId": "mod:lizi-614-portal:stage",
+      "modId": "lizi-614-portal",
+      "entryId": "stage",
+      "client": "client.mjs",
+      "label": "非欧传送门",
+      "order": 485,
+      "hostLayers": {
+        "background": true,
+        "subtitles": true
+      },
+      "settings": [
+        {
+          "key": "opacity",
+          "type": "number",
+          "label": "不透明度",
+          "group": "外观",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.01,
+          "defaultValue": 1
+        },
+        {
+          "key": "accentColor",
+          "type": "color",
+          "label": "强调色",
+          "description": "形态用自己的强调色画歌词和光效；改这个会重新注入一次 init。",
+          "group": "外观",
+          "defaultValue": "#96a5ff"
+        }
+      ],
+      "modName": "LIZI 614 非欧传送门",
+      "version": "1.0.1",
+      "author": "furry-maimai-fork",
+      "folia": ">=0.8.0",
+      "license": "AGPL-3.0",
+      "licenseFile": "LICENSE",
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/lizi-614-portal-1.0.1.zip"
+    },
+    {
+      "modeId": "mod:lizi-629-motionpath:stage",
+      "modId": "lizi-629-motionpath",
+      "entryId": "stage",
+      "client": "client.mjs",
+      "label": "运动路径",
+      "order": 489,
+      "hostLayers": {
+        "background": true,
+        "subtitles": true
+      },
+      "settings": [
+        {
+          "key": "opacity",
+          "type": "number",
+          "label": "不透明度",
+          "group": "外观",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.01,
+          "defaultValue": 1
+        },
+        {
+          "key": "accentColor",
+          "type": "color",
+          "label": "强调色",
+          "description": "形态用自己的强调色画歌词和光效；改这个会重新注入一次 init。",
+          "group": "外观",
+          "defaultValue": "#96a5ff"
+        }
+      ],
+      "modName": "LIZI 629 运动路径",
+      "version": "1.0.2",
+      "author": "furry-maimai-fork",
+      "folia": ">=0.8.0",
+      "license": "AGPL-3.0",
+      "licenseFile": "LICENSE",
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/lizi-629-motionpath-1.0.2.zip"
+    },
+    {
+      "modeId": "mod:signal-channel:signal-channel",
+      "modId": "signal-channel",
+      "entryId": "signal-channel",
+      "client": "client.mjs",
+      "label": "失真频道",
+      "order": 490,
+      "hostLayers": {
+        "background": true,
+        "subtitles": true
+      },
+      "settings": [
+        {
+          "key": "transparentBackground",
+          "type": "boolean",
+          "label": "透明背景",
+          "description": "打开后隐藏整个舞台、体积光束与吊顶灯具，只保留四块歌词分屏与「01 ON AIR」牌（环绕到塔后时换成整句歌词大屏与亮边）；画布其余部分透明，露出 Folia 自己的背景。关闭即恢复完整舞台，可随时切换。",
+          "group": "背景",
+          "defaultValue": false
+        },
+        {
+          "key": "backdrop",
+          "type": "number",
+          "label": "歌词背景",
+          "description": "自动随机：每块歌词屏按当前歌句的意境挑选主题；也可固定其中一种。背景配色会跟随舞台配色一起过渡。",
+          "group": "电视画面",
+          "min": -1,
+          "max": 12,
+          "step": 1,
+          "defaultValue": -1
+        },
+        {
+          "key": "glitch",
+          "type": "number",
+          "label": "电视故障",
+          "description": "每个电视屏的故障强度；0% 关闭。",
+          "group": "电视画面",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 80
+        },
+        {
+          "key": "flicker",
+          "type": "number",
+          "label": "电视频闪概率",
+          "description": "任意一块电视随机出现短暂 CRT 频闪的概率；0% 关闭。",
+          "group": "电视画面",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 30
+        },
+        {
+          "key": "transition",
+          "type": "number",
+          "label": "文字出入场",
+          "description": "换句时文字与屏幕内容的进出场强度；快速换句时自动减弱，0% 关闭。",
+          "group": "电视画面",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 80
+        },
+        {
+          "key": "switchMode",
+          "type": "select",
+          "label": "换句方式",
+          "description": "每句歌词的电视屏可同时换故障样式，也可按「顺序间隔」逐屏轮流换；「随机同时 / 顺序」会每句随机抽一种。逐词换样式概率控制每个唱词开始时各屏单独换一次样式的概率，调到 0% 只在换句时切换。",
+          "group": "故障切换",
+          "options": [
+            {
+              "value": "mix",
+              "label": "随机同时 / 顺序"
+            },
+            {
+              "value": "sync",
+              "label": "同时切换"
+            },
+            {
+              "value": "sweep",
+              "label": "顺序切换"
+            }
+          ],
+          "defaultValue": "mix"
+        },
+        {
+          "key": "wordSwitch",
+          "type": "number",
+          "label": "逐词换样式概率",
+          "description": "每个唱词开始时，各屏单独换一次故障样式的概率；0% 只在换句时切换。",
+          "group": "故障切换",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 45
+        },
+        {
+          "key": "sweepGap",
+          "type": "number",
+          "label": "顺序间隔",
+          "description": "顺序切换时，相邻两块屏之间的等待时间。",
+          "group": "故障切换",
+          "min": 0,
+          "max": 250,
+          "step": 5,
+          "defaultValue": 65
+        },
+        {
+          "key": "randomPalette",
+          "type": "boolean",
+          "label": "随机配色",
+          "description": "每换一句歌词随机抽四种颜色重组舞台；打开时优先于跟随封面与反色开场。",
+          "group": "舞台配色",
+          "defaultValue": true
+        },
+        {
+          "key": "followCover",
+          "type": "boolean",
+          "label": "跟随封面",
+          "description": "按封面主色给灯光、歌词和电视画面取色；随机配色打开时失效。",
+          "group": "舞台配色",
+          "defaultValue": false
+        },
+        {
+          "key": "invert",
+          "type": "boolean",
+          "label": "反色开场",
+          "description": "冷光与暖光开场互换；随机配色或跟随封面打开时失效。",
+          "group": "舞台配色",
+          "defaultValue": false
+        },
+        {
+          "key": "spotlights",
+          "type": "number",
+          "label": "舞台聚光灯",
+          "description": "四盏聚光灯在几套阵型间平滑切换并照到电视塔上；0% 关闭。",
+          "group": "舞台灯光",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 100
+        },
+        {
+          "key": "glow",
+          "type": "number",
+          "label": "辉光强度",
+          "description": "辉光会同时照亮电视主体与周围音箱，并产生泛光；调到 0% 可关闭。",
+          "group": "舞台灯光",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 75
+        },
+        {
+          "key": "beamSource",
+          "type": "select",
+          "label": "聚光灯律动",
+          "description": "聚光灯可单独选择跟随声音（随低频响度）或跟随节拍（踩鼓点脉冲）。",
+          "group": "舞台灯光",
+          "options": [
+            {
+              "value": "sound",
+              "label": "跟随声音"
+            },
+            {
+              "value": "beat",
+              "label": "跟随节拍"
+            }
+          ],
+          "defaultValue": "sound"
+        },
+        {
+          "key": "lightStyles",
+          "type": "number",
+          "label": "灯光样式",
+          "description": "可多选，至少保留一种；全部取消时会回退为六种全开（与 Zilux2 一致）。",
+          "group": "灯光样式",
+          "min": 0,
+          "max": 63,
+          "step": 1,
+          "defaultValue": 63
+        },
+        {
+          "key": "lightRandom",
+          "type": "boolean",
+          "label": "随机漫游",
+          "description": "打开：在已启用样式里随机漫游，每次换到不同的一种；关闭：按启用顺序轮换。",
+          "group": "灯光样式",
+          "defaultValue": true
+        },
+        {
+          "key": "styleSource",
+          "type": "select",
+          "label": "换型触发",
+          "description": "跟随节拍：检测鼓点，每 N 拍滑向下一套样式；跟随声音：按低频能量起伏累计，越响换型越快。",
+          "group": "灯光样式",
+          "options": [
+            {
+              "value": "sound",
+              "label": "跟随声音"
+            },
+            {
+              "value": "beat",
+              "label": "跟随节拍"
+            }
+          ],
+          "defaultValue": "sound"
+        },
+        {
+          "key": "lightEvery",
+          "type": "number",
+          "label": "换型节拍",
+          "description": "每 N 拍切换一次灯光样式（1–16 拍）。",
+          "group": "灯光样式",
+          "min": 1,
+          "max": 16,
+          "step": 1,
+          "defaultValue": 8
+        },
+        {
+          "key": "lightGlide",
+          "type": "number",
+          "label": "换型过渡",
+          "description": "样式切换时过渡的缓动长度；数值越大切换越缓。",
+          "group": "灯光样式",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 40
+        },
+        {
+          "key": "lampFlow",
+          "type": "number",
+          "label": "变色幅度",
+          "description": "六个风扇灯和中央灯盘按左到右的顺序依次渐变颜色，相邻灯错开半个色阶；可单独选择随低频响度呼吸，或随鼓点脉冲。",
+          "group": "吊顶灯具",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 100
+        },
+        {
+          "key": "lampFlowSpeed",
+          "type": "number",
+          "label": "变色速度",
+          "description": "吊顶灯具颜色流动的速度（0–200%）。",
+          "group": "吊顶灯具",
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "defaultValue": 200
+        },
+        {
+          "key": "audioPulse",
+          "type": "number",
+          "label": "音频律动",
+          "description": "音频律动关闭时，灯具和舞台灯光会保持满律动的峰值亮度常亮，不再随声音压暗；调高会放大律动幅度。",
+          "group": "吊顶灯具",
+          "min": 0,
+          "max": 150,
+          "step": 5,
+          "defaultValue": 150
+        },
+        {
+          "key": "lampSource",
+          "type": "select",
+          "label": "灯具律动",
+          "description": "吊顶灯具可单独选择跟随声音（随低频响度呼吸）或跟随节拍（随鼓点脉冲）。",
+          "group": "吊顶灯具",
+          "options": [
+            {
+              "value": "sound",
+              "label": "跟随声音"
+            },
+            {
+              "value": "beat",
+              "label": "跟随节拍"
+            }
+          ],
+          "defaultValue": "sound"
+        },
+        {
+          "key": "chance",
+          "type": "number",
+          "label": "随机环绕概率",
+          "description": "每句歌词触发一次自动环绕的概率；短句也能触发，镜头按原速转完。0% 就不会自动环绕。",
+          "group": "镜头节奏",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 35
+        },
+        {
+          "key": "restMs",
+          "type": "number",
+          "label": "环绕后停留",
+          "description": "两次自动环绕之间额外停留的时间；0 为不额外停留。",
+          "group": "镜头节奏",
+          "min": 0,
+          "max": 8000,
+          "step": 100,
+          "defaultValue": 0
+        },
+        {
+          "key": "cameraGlitch",
+          "type": "number",
+          "label": "镜头故障",
+          "description": "自动环绕与快速镜头运动时，全屏错位、扫描线等镜头故障的强度；0% 关闭。",
+          "group": "镜头特效",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 55
+        },
+        {
+          "key": "turnFx",
+          "type": "number",
+          "label": "旋转失真",
+          "description": "自动环绕开始时全屏镜头失真的强度；0% 关闭。",
+          "group": "镜头特效",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 75
+        },
+        {
+          "key": "turnMs",
+          "type": "number",
+          "label": "失真时长",
+          "description": "自动环绕开始后全屏失真保留的时长；超时后平滑淡出。",
+          "group": "镜头特效",
+          "min": 100,
+          "max": 4000,
+          "step": 50,
+          "defaultValue": 900
+        },
+        {
+          "key": "turnStyles",
+          "type": "number",
+          "label": "旋转失真样式",
+          "description": "全屏失真只在自动环绕旋转开始时触发（手动拖动不会触发）：每次环绕从已启用样式里随机选一种并保持，超过「失真时长」后平滑淡出；强度由「旋转失真」控制。",
+          "group": "镜头特效",
+          "min": 0,
+          "max": 255,
+          "step": 1,
+          "defaultValue": 12
+        },
+        {
+          "key": "shakeChance",
+          "type": "number",
+          "label": "撞击概率",
+          "description": "换句时按概率触发一次弹性镜头撞击；调到 0% 完全关闭。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "defaultValue": 40
+        },
+        {
+          "key": "shakeElastic",
+          "type": "number",
+          "label": "撞击弹性",
+          "description": "弹簧包络的弹性系数；越大回弹越久。",
+          "group": "镜头撞击",
+          "min": 0.3,
+          "max": 5,
+          "step": 0.05,
+          "defaultValue": 3.4
+        },
+        {
+          "key": "shakeX",
+          "type": "number",
+          "label": "横向位移",
+          "description": "撞击时镜头横向摆动的最大幅度（1080 参考像素）。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 320,
+          "step": 1,
+          "defaultValue": 51
+        },
+        {
+          "key": "shakeY",
+          "type": "number",
+          "label": "纵向位移",
+          "description": "撞击时镜头纵向摆动的最大幅度（1080 参考像素）。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 320,
+          "step": 1,
+          "defaultValue": 73
+        },
+        {
+          "key": "shakeZ",
+          "type": "number",
+          "label": "Z 推拉",
+          "description": "撞击时镜头沿 Z 轴的推拉幅度。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 400,
+          "step": 1,
+          "defaultValue": 18
+        },
+        {
+          "key": "shakeDepth",
+          "type": "number",
+          "label": "Z 压缩",
+          "description": "撞击瞬间镜头沿 Z 轴压缩的百分比。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 24,
+          "step": 0.5,
+          "defaultValue": 0
+        },
+        {
+          "key": "shakeRollDeg",
+          "type": "number",
+          "label": "撞击滚转",
+          "description": "撞击时镜头滚转的最大角度。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 8,
+          "step": 0.1,
+          "defaultValue": 6.5
+        },
+        {
+          "key": "shakeAttack",
+          "type": "number",
+          "label": "撞击入场",
+          "description": "撞击达到峰值所需的时间（秒）。",
+          "group": "镜头撞击",
+          "min": 0.01,
+          "max": 0.6,
+          "step": 0.01,
+          "defaultValue": 0.32
+        },
+        {
+          "key": "shakeSwing",
+          "type": "number",
+          "label": "撞击回摆",
+          "description": "撞击后的回摆强度；0 表示不回摆。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 4,
+          "step": 0.05,
+          "defaultValue": 0.4
+        },
+        {
+          "key": "shakeAt",
+          "type": "number",
+          "label": "撞击时机",
+          "description": "句内百分比：0% 即换句瞬间，100% 即句末。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "defaultValue": 0
+        },
+        {
+          "key": "shakeDamping",
+          "type": "number",
+          "label": "撞击削减",
+          "description": "撞击包络的阻尼；越大衰减越快。",
+          "group": "镜头撞击",
+          "min": 0.2,
+          "max": 6,
+          "step": 0.05,
+          "defaultValue": 1.85
+        },
+        {
+          "key": "shakeSpeedDamp",
+          "type": "number",
+          "label": "高速弹性削弱",
+          "description": "镜头移动越快，撞击幅度削弱越多；0% 不削弱，100% 时按完全削减计算。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 200,
+          "step": 1,
+          "defaultValue": 161
+        },
+        {
+          "key": "shakeSpeedFrom",
+          "type": "number",
+          "label": "削弱起始速度",
+          "description": "镜头速度低于该值时不削弱；超过后逐渐增强削弱，约 1900 px/s 后达到最大。",
+          "group": "镜头撞击",
+          "min": 0,
+          "max": 3000,
+          "step": 10,
+          "defaultValue": 20
+        }
+      ],
+      "modName": "失真频道 Signal",
+      "version": "1.0.0",
+      "author": "furry-maimai-fork",
+      "folia": ">=0.8.0",
+      "license": "AGPL-3.0",
+      "licenseFile": "LICENSE",
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/signal-channel-1.0.0.zip"
+    },
+    {
+      "modeId": "mod:lizi-631-startrack:stage",
+      "modId": "lizi-631-startrack",
+      "entryId": "stage",
+      "client": "client.mjs",
+      "label": "星轨跟拍",
+      "order": 490,
+      "hostLayers": {
+        "background": true,
+        "subtitles": true
+      },
+      "settings": [
+        {
+          "key": "opacity",
+          "type": "number",
+          "label": "不透明度",
+          "group": "外观",
+          "min": 0.2,
+          "max": 1,
+          "step": 0.01,
+          "defaultValue": 1
+        },
+        {
+          "key": "accentColor",
+          "type": "color",
+          "label": "强调色",
+          "description": "形态用自己的强调色画歌词和光效；改这个会重新注入一次 init。",
+          "group": "外观",
+          "defaultValue": "#96a5ff"
+        }
+      ],
+      "modName": "LIZI 631 星轨跟拍",
+      "version": "1.0.2",
+      "author": "furry-maimai-fork",
+      "folia": ">=0.8.0",
+      "license": "AGPL-3.0",
+      "licenseFile": "LICENSE",
+      "experimental": [],
+      "source": "https://folium-compound.cielaniska.top/downloads/lizi-631-startrack-1.0.2.zip"
+    }
+  ]
+}

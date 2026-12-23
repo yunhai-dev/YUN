@@ -64,6 +64,26 @@
         "jsx-a11y/no-noninteractive-tabindex": "warn",
         "jsx-a11y/anchor-has-content": "warn"
       }
+    },
+    {
+      "files": ["app/media/**/*.{ts,tsx}"],
+      "rules": {
+        "react/refs": "warn",
+        "react/immutability": "warn",
+        "react/purity": "warn",
+        "react/use-memo": "warn",
+        "react/preserve-manual-memoization": "warn",
+        "react/static-components": "warn",
+        "unicorn/no-new-array": "warn",
+        "unicorn/no-useless-spread": "warn",
+        "unicorn/no-useless-length-check": "warn",
+        "eslint/no-useless-escape": "warn",
+        "eslint/no-unused-vars": "warn",
+        "oxc/erasing-op": "warn",
+        "jsx-a11y/no-noninteractive-element-interactions": "warn",
+        "jsx-a11y/no-noninteractive-tabindex": "warn",
+        "jsx-a11y/no-autofocus": "warn"
+      }
     }
   ]
 }

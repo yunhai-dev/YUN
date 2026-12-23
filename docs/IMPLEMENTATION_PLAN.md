@@ -42,3 +42,13 @@
   2. [x] Wrap `/tools` under the reading shell with shared light palette tokens
   3. [x] Adapt PWA manifest/service worker, imports, types, and legacy lint overrides
   4. [x] Verification (format, lint, typecheck, build)
+
+## Media migration
+
+- Status: completed
+- Detailed plan: [docs/plan/media-migration.md](./plan/media-migration.md)
+- Phases:
+  1. [x] Copy media wall/player app tree, catalog data, themes, and assets
+  2. [x] Install visualizer dependencies and adapt Next.js 16 imports/routes
+  3. [x] Add Suspense-wrapped media detail route and layout providers
+  4. [x] Verification (format, lint, typecheck, build; 296 media pages)
