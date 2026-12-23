@@ -309,20 +309,20 @@ export const updateSonnetShot = (
         glyph.halo.rotation = rotation;
       }
 
-      // Animate Chromatic Aberration separation and merging
+      // Keep chromatic aberration on entry, not on settled lyrics.
       if (glyph.caWrapper && glyph.caCyan && glyph.caRed && glyph.caOffset) {
         const ca = glyph.caWrapper;
-        ca.visible = glyphVisible && !tuning.showOnlyText;
-        ca.alpha = coreAlpha;
-        ca.scale.copyFrom(glyph.display.scale);
-        ca.position.copyFrom(glyph.display.position);
-        ca.rotation = rotation;
-        // Starts separated (impact), and gently merges to a very subtle base offset
-        const mergeEased = easeSonnetInOut(glyphProgress);
-        const currentOffset = glyph.caOffset * (1 - mergeEased * 0.8) * mod("caScale"); // 1.0 -> 0.2
-
-        glyph.caCyan.position.set(-currentOffset, currentOffset * 0.5);
-        glyph.caRed.position.set(currentOffset, -currentOffset * 0.5);
+        ca.visible = glyphVisible && !tuning.showOnlyText && !waiting && glyphProgress < 1;
+        if (ca.visible) {
+          const fringe = 1 - easeSonnetInOut(glyphProgress);
+          const currentOffset = glyph.caOffset * fringe * mod("caScale");
+          ca.alpha = coreAlpha * fringe;
+          ca.scale.copyFrom(glyph.display.scale);
+          ca.position.copyFrom(glyph.display.position);
+          ca.rotation = rotation;
+          glyph.caCyan.position.set(-currentOffset, currentOffset * 0.5);
+          glyph.caRed.position.set(currentOffset, -currentOffset * 0.5);
+        }
       }
 
       // Semi-hero echo ghosts: split along the layout normal on glyph entry,

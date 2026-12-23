@@ -28,6 +28,7 @@
 
 - Sonnet/WebGL lyric styles render at `textureResolution (1.5×) × prefs.renderScale`, then snap down to the Pixi power-of-two texture pool. The original player default (`renderScale: 0.5` → 0.75× before snapping, often ~0.57×) made glyph edges soft/grey on high-DPR screens; the migrated default is now `1×` (`高清 1×`), with `0.5×` / `0.75×` still available for low-power devices.
 - Folia theme primary text color is now pure `#ffffff` (instead of `#f2f5fb`) for stronger lyric brightness against dark themed backdrops.
+- Sonnet keeps the cyan/red fringe during glyph entry and fades it out entirely as each glyph settles.
 
 ## Verification
 
