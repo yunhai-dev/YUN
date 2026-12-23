@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Noto_Serif_SC } from "next/font/google";
 import StyledComponentsRegistry from "@/lib/registry";
+import { ReadingRouteTransition } from "@/components/ReadingRouteTransition";
 import { avatarImage, baseUrl, siteName } from "@/lib/site";
 import "./globals.css";
 
@@ -98,7 +99,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className={`${inter.className} min-h-full`}>
-        <StyledComponentsRegistry>{children}</StyledComponentsRegistry>
+        <StyledComponentsRegistry>
+          <ReadingRouteTransition>{children}</ReadingRouteTransition>
+        </StyledComponentsRegistry>
       </body>
     </html>
   );

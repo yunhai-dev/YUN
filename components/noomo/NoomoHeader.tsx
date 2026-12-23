@@ -152,8 +152,12 @@ export const NoomoHeader: React.FC<{
         onClose={closeAndFocus}
         activeIndex={activePrimaryIndex}
         menuId="noomo-site-menu"
-        onNavigate={(event, href) => {
-          if (href === "/" || href === "/contacts" || href === "/about") handleLink(event, href);
+        onNavigate={(href) => {
+          if (!onNavigate || (href !== "/" && href !== "/contacts" && href !== "/about")) {
+            return false;
+          }
+          onNavigate(href);
+          return true;
         }}
       />
     </>

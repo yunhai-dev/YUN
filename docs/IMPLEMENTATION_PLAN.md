@@ -61,3 +61,11 @@
   1. [x] Migrate profile content and metadata
   2. [x] Reuse the contact scene and connect storytelling navigation
   3. [x] Verify the targeted build and prerendered output
+
+## Storytelling ↔ reading transitions
+
+- Status: completed; browser smoke not run
+- Detailed plan: [docs/plan/storytelling-reading-transition.md](./plan/storytelling-reading-transition.md)
+- Phases:
+  1. [x] Bridge the two route groups without moving WebGL
+  2. [x] Connect shared navigation and verify both directions

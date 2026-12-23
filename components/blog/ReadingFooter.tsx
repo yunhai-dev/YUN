@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useReadingRouteTransition } from "@/components/ReadingRouteTransition";
 
 const quickLinks = [
   { href: "/blog/", label: "博客" },
@@ -12,6 +13,8 @@ const quickLinks = [
 ];
 
 export function ReadingFooter() {
+  const transitionTo = useReadingRouteTransition();
+
   return (
     <footer className="reading-footer">
       <div className="page-container">
@@ -25,7 +28,13 @@ export function ReadingFooter() {
 
           <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             {quickLinks.map((link) => (
-              <Link key={link.href} href={link.href}>
+              <Link
+                key={link.href}
+                href={link.href}
+                onNavigate={(event) => {
+                  if (transitionTo(link.href)) event.preventDefault();
+                }}
+              >
                 {link.label}
               </Link>
             ))}

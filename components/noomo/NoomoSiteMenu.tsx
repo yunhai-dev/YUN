@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import NextLink from "next/link";
 import { SiGitee, SiGithub, SiRss } from "react-icons/si";
+import { useReadingRouteTransition } from "@/components/ReadingRouteTransition";
 
 export interface SiteMenuLink {
   href: string;
@@ -36,9 +37,7 @@ interface NoomoSiteMenuProps {
   /** Index into `siteMenuPrimaryItems` for the current page; -1 when none. */
   activeIndex?: number;
   menuId?: string;
-  /** Lets hosts keep their own router link (e.g. next-view-transitions). */
-  linkComponent?: React.ElementType;
-  onNavigate?: (event: React.MouseEvent, href: string) => void;
+  onNavigate?: (href: string) => boolean;
 }
 
 export const NoomoSiteMenu: React.FC<NoomoSiteMenuProps> = ({
@@ -46,10 +45,9 @@ export const NoomoSiteMenu: React.FC<NoomoSiteMenuProps> = ({
   onClose,
   activeIndex = -1,
   menuId = "noomo-site-menu",
-  linkComponent,
   onNavigate,
 }) => {
-  const LinkComponent = linkComponent ?? NextLink;
+  const transitionTo = useReadingRouteTransition();
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const onCloseRef = useRef(onClose);
 
@@ -69,10 +67,6 @@ export const NoomoSiteMenu: React.FC<NoomoSiteMenuProps> = ({
 
   // Anchor the active page at level 0; rows outside it step back one step per row.
   const stairLevel = (index: number) => (activeIndex >= 0 ? Math.abs(index - activeIndex) : index);
-  const handleItemClick = (event: React.MouseEvent, href: string) => {
-    onClose();
-    onNavigate?.(event, href);
-  };
 
   return (
     /* Full-screen navigation on a frosted-glass layer; w-screen includes the scrollbar
@@ -150,10 +144,15 @@ export const NoomoSiteMenu: React.FC<NoomoSiteMenuProps> = ({
                 {siteMenuPrimaryItems.map((item, index) => {
                   const active = index === activeIndex;
                   return (
-                    <LinkComponent
+                    <NextLink
                       key={item.href}
                       href={item.href}
-                      onClick={(event: React.MouseEvent) => handleItemClick(event, item.href)}
+                      onClick={onClose}
+                      onNavigate={(event) => {
+                        if (transitionTo(item.href) || onNavigate?.(item.href)) {
+                          event.preventDefault();
+                        }
+                      }}
                       className="group border-b border-[#29345a]/10 py-9 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#6248a4]/40"
                       style={{
                         // The active row anchors level 0; rows above it step back to the right.
@@ -191,7 +190,7 @@ export const NoomoSiteMenu: React.FC<NoomoSiteMenuProps> = ({
                           {active ? "●" : "↗"}
                         </span>
                       </span>
-                    </LinkComponent>
+                    </NextLink>
                   );
                 })}
               </nav>

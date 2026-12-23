@@ -57,6 +57,11 @@ const Panel = styled.div<{ $side?: "left" | "right"; $splitting?: boolean }>`
 `;
 
 export const NoomoPreloader: React.FC = () => {
+  const [returning] = useState(() => noomoStore.getSnapshot().sceneLoaded);
+  return returning ? null : <NoomoOpening />;
+};
+
+const NoomoOpening: React.FC = () => {
   const [visible, setVisible] = useState(true);
   const [revealing, setRevealing] = useState(false);
   const [hold, setHold] = useState(false);

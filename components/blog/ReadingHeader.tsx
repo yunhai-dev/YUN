@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NoomoSiteMenu, siteMenuPrimaryItems } from "@/components/noomo/NoomoSiteMenu";
+import { useReadingRouteTransition } from "@/components/ReadingRouteTransition";
 import { avatarImage } from "@/lib/site";
 
 export function ReadingHeader() {
   const pathname = usePathname();
+  const transitionTo = useReadingRouteTransition();
   const [isOpen, setIsOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
@@ -32,6 +34,9 @@ export function ReadingHeader() {
         <div className="page-container relative z-2 flex items-center justify-between lg:items-start">
           <Link
             href="/"
+            onNavigate={(event) => {
+              if (transitionTo("/")) event.preventDefault();
+            }}
             className="relative inline-flex items-center gap-[10px] transition-opacity duration-300 hover:opacity-80"
           >
             <img
