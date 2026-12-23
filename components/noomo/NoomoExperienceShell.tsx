@@ -27,7 +27,10 @@ export const NoomoExperienceShell: React.FC<{ children: React.ReactNode }> = ({ 
   const router = useRouter();
   const smootherRef = useRef<ScrollSmoother | null>(null);
   const speedResetTimerRef = useRef<number | null>(null);
-  const caseReturnTweenRef = useRef<gsap.core.Tween | null>(null);
+  const routeTransitionRef = useRef<{
+    pathname: string | null;
+    cancel: () => void;
+  } | null>(null);
 
   // Sync html/body .noomo-active and --app-vh before child effects run
   useLayoutEffect(() => {
@@ -137,11 +140,12 @@ export const NoomoExperienceShell: React.FC<{ children: React.ReactNode }> = ({ 
   }, []);
 
   useLayoutEffect(() => {
+    const transitionRef = routeTransitionRef;
     return () => {
-      if (!caseReturnTweenRef.current) return;
-      caseReturnTweenRef.current.kill();
-      caseReturnTweenRef.current = null;
-      noomoStore.setTransitionActive(false);
+      const transition = transitionRef.current;
+      if (transition?.pathname !== pathname) return;
+      transition?.cancel();
+      transitionRef.current = null;
     };
   }, [pathname]);
 
@@ -177,117 +181,101 @@ export const NoomoExperienceShell: React.FC<{ children: React.ReactNode }> = ({ 
       const toCase = next.startsWith("/cases/");
       const contactPage = next === "/about" ? "about" : next === "/contacts" ? "contacts" : null;
 
-      const finish = () => {
-        router.push(targetPath);
-        noomoStore.setTransitionActive(false);
-      };
-
       const tweenObj = {
         ice: snap.iceTransition,
         contact: snap.contactTransition,
-        cursor: snap.cursorTransition,
       };
+      const content = document.getElementById("smooth-content")!;
+      const homeOverlay = fromHome ? document.getElementById("noomo-home-overlay") : null;
+      const layers = homeOverlay ? [content, homeOverlay] : [content];
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let resumeScroll: (() => void) | undefined;
+      const keepHomeScroll = fromCase && toHome;
 
-      if (fromHome && contactPage) {
-        noomoStore.setCursorTransition(1);
-        noomoStore.setCurrentPage(contactPage);
-        noomoStore.setSectionColor("dark");
-        gsap.to(tweenObj, {
-          contact: 1,
-          duration: 1.5,
-          onUpdate: () => noomoStore.setContactTransition(tweenObj.contact),
-          onComplete: finish,
-        });
-        return;
-      }
-
-      if (fromHome && toCase) {
-        noomoStore.setSavedScrollTop(snap.scroll?.scrollTop() ?? 0);
-        noomoStore.setCursorTransition(1);
-        noomoStore.setCurrentPage("cases");
-        noomoStore.setSectionColor("dark");
-        gsap.to(tweenObj, {
-          ice: 1,
-          duration: 1.5,
-          ease: "power1.inOut",
-          onUpdate: () => noomoStore.setIceTransition(tweenObj.ice),
-          onComplete: finish,
-        });
-        return;
-      }
-
-      if (fromCase && toHome) {
-        snap.scroll?.paused(true);
-        caseReturnTweenRef.current = gsap.to(tweenObj, {
-          ice: 1,
-          duration: 1,
-          onUpdate: () => {
-            noomoStore.setIceTransition(tweenObj.ice);
-            noomoStore.setCursorTransition(1 - tweenObj.ice);
-          },
-          onComplete: () => {
+      const timeline = gsap.timeline({
+        paused: true,
+        onComplete: () => {
+          if (keepHomeScroll) {
             noomoStore.setVideoTransition(0);
             noomoStore.setScrollCrutch(true);
             noomoStore.setVideoElement(null);
-            // Keep the case's scroll effects suspended until the new route commits.
             router.push(targetPath, { scroll: false });
-          },
-        });
-        return;
-      }
+          } else {
+            router.push(targetPath);
+          }
+        },
+      });
 
-      if (fromCase && contactPage) {
-        snap.scroll?.paused(true);
-        gsap.to(tweenObj, {
-          ice: 1,
+      routeTransitionRef.current = {
+        pathname,
+        cancel: () => {
+          timeline.kill();
+          gsap.set(layers, { clearProps: "opacity" });
+          for (const layer of layers) layer.inert = false;
+          resumeScroll?.();
+          noomoStore.setTransitionActive(false);
+        },
+      };
+
+      for (const layer of layers) layer.inert = true;
+      router.prefetch(targetPath);
+      timeline.to(layers, { opacity: 0, duration: reducedMotion ? 0 : 0.22, ease: "power1.out" });
+
+      const pauseCaseScroll = () => {
+        const scroll = snap.scroll;
+        if (!scroll || scroll.paused()) return;
+        scroll.paused(true);
+        resumeScroll = () => scroll.paused(false);
+      };
+
+      if (fromHome && contactPage) {
+        timeline.to(tweenObj, {
           contact: 1,
-          duration: 1,
+          duration: reducedMotion ? 0 : 1.5,
+          onStart: () => {
+            noomoStore.setCursorTransition(1);
+            noomoStore.setSectionColor("dark");
+          },
+          onUpdate: () => noomoStore.setContactTransition(tweenObj.contact),
+        });
+      } else if (fromHome && toCase) {
+        noomoStore.setSavedScrollTop(snap.scroll?.scrollTop() ?? 0);
+        timeline.to(tweenObj, {
+          ice: 1,
+          duration: reducedMotion ? 0 : 1.5,
+          ease: "power1.inOut",
+          onStart: () => {
+            noomoStore.setCursorTransition(1);
+            noomoStore.setSectionColor("dark");
+          },
+          onUpdate: () => noomoStore.setIceTransition(tweenObj.ice),
+        });
+      } else if (fromCase) {
+        timeline.call(pauseCaseScroll);
+        timeline.to(tweenObj, {
+          ice: 1,
+          ...(contactPage ? { contact: 1 } : {}),
+          duration: reducedMotion ? 0 : toCase ? 0.7 : 1,
+          ease: toCase ? "power2.out" : undefined,
           onUpdate: () => {
             noomoStore.setIceTransition(tweenObj.ice);
-            noomoStore.setContactTransition(tweenObj.contact);
-          },
-          onComplete: () => {
-            noomoStore.setCurrentPage(contactPage);
-            snap.scroll?.paused(false);
-            snap.scroll?.scrollTop(0, false);
-            finish();
+            if (contactPage) noomoStore.setContactTransition(tweenObj.contact);
+            if (toHome) noomoStore.setCursorTransition(1 - tweenObj.ice);
           },
         });
-        return;
-      }
-
-      if (fromContactScene && toHome) {
-        noomoStore.setSectionColor("light");
-        noomoStore.setVideoTransition(0);
-        noomoStore.setIceTransition(0);
-        gsap.to(tweenObj, {
+      } else if (fromContactScene && (toHome || toCase)) {
+        timeline.to(tweenObj, {
           contact: 0,
-          duration: 1,
+          duration: reducedMotion ? 0 : 1,
           onUpdate: () => {
             noomoStore.setContactTransition(tweenObj.contact);
-            noomoStore.setCursorTransition(tweenObj.contact);
+            if (toHome) noomoStore.setCursorTransition(tweenObj.contact);
+            if (toCase) noomoStore.setIceTransition(1 - tweenObj.contact);
           },
-          onComplete: finish,
         });
-        return;
       }
 
-      if (fromContactScene && toCase) {
-        noomoStore.setCurrentPage("cases");
-        noomoStore.setSectionColor("dark");
-        gsap.to(tweenObj, {
-          contact: 0,
-          duration: 1,
-          onUpdate: () => {
-            noomoStore.setContactTransition(tweenObj.contact);
-            noomoStore.setIceTransition(1 - tweenObj.contact);
-          },
-          onComplete: finish,
-        });
-        return;
-      }
-
-      finish();
+      timeline.play();
     },
     [pathname, router],
   );

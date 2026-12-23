@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import styled from "styled-components";
-import gsap from "gsap";
 import { noomoStore } from "@/lib/noomo/store";
 import { useNoomoStore } from "@/hooks/use-noomo-store";
 import { useNoomoNavigation } from "@/hooks/use-noomo-navigation";
@@ -61,28 +60,6 @@ export const NoomoCaseView: React.FC<{ data: CaseStudyData }> = ({ data }) => {
     noomoStore.setCursorHoverCase(false, "");
     noomoStore.getSnapshot().scroll?.scrollTo(0, false);
   }, [data]);
-
-  const handleNextOrBack = (e: React.MouseEvent, targetPath: string) => {
-    e.preventDefault();
-    if (noomoStore.getSnapshot().transitionActive) return;
-
-    if (targetPath.startsWith("/cases/")) {
-      noomoStore.getSnapshot().scroll?.paused(true);
-      const obj = { iceValue: noomoStore.getSnapshot().iceTransition };
-      gsap.to(obj, {
-        iceValue: 1,
-        duration: 0.7,
-        ease: "power2.inOut",
-        onUpdate: () => noomoStore.setIceTransition(obj.iceValue),
-        onComplete: () => {
-          navigateWithTransition(targetPath);
-          noomoStore.getSnapshot().scroll?.paused(false);
-        },
-      });
-    } else {
-      navigateWithTransition(targetPath);
-    }
-  };
 
   return (
     <CaseRoot $visible={ready && !state.mobileMenuOpen}>
@@ -154,7 +131,14 @@ export const NoomoCaseView: React.FC<{ data: CaseStudyData }> = ({ data }) => {
             onMouseEnter={() => noomoStore.setCursorHover(true)}
             onMouseLeave={() => noomoStore.setCursorHover(false)}
           >
-            <Link href="/" onClick={(e) => handleNextOrBack(e, "/")} className="flex nav-button">
+            <Link
+              href="/"
+              onNavigate={(event) => {
+                event.preventDefault();
+                navigateWithTransition("/");
+              }}
+              className="flex nav-button"
+            >
               <div className="mobile-prev overflow-hidden xs:w-48 xs:h-48 lg:h-59 lg:w-59 relative flex items-center bg-white/11 rounded-full backdrop-blur-xs justify-center cursor-pointer">
                 <div className="gradient gradient-1 absolute w-full h-full top-0 left-0 z-1" />
                 <div className="gradient gradient-2 absolute w-full h-full top-0 left-0 z-2" />
@@ -177,7 +161,10 @@ export const NoomoCaseView: React.FC<{ data: CaseStudyData }> = ({ data }) => {
           <div className="flex">
             <Link
               href={data.next.link}
-              onClick={(e) => handleNextOrBack(e, data.next.link)}
+              onNavigate={(event) => {
+                event.preventDefault();
+                navigateWithTransition(data.next.link);
+              }}
               onMouseEnter={() => noomoStore.setCursorHover(true)}
               onMouseLeave={() => noomoStore.setCursorHover(false)}
               className="flex nav-button"

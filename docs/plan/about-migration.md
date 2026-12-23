@@ -5,6 +5,7 @@
 - `/about` presents the profile, technical practices, Yunnan roots, and principles from `../YUN/src/app/about`, with the original portrait and Xuanwei illustration.
 - The first viewport uses the existing `/contacts` WebGL scene, typography, and entry effect. The content below scrolls in normal flow and has sufficient contrast against the scene.
 - About is marked active in the storytelling menu. Navigating between About and Contact retains the scene; returning to Home or a case uses the existing scene transition. The fixed Contact layout remains unchanged.
+- On animated navigation, outgoing copy fades before the scene starts changing and stays hidden until the route commits.
 
 ## Phases & Data Flow
 

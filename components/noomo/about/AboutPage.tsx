@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styled from "styled-components";
 import { avatarImage, storageHost } from "@/lib/site";
+import { useNoomoNavigation } from "@/hooks/use-noomo-navigation";
 import { ContactScene } from "../ContactScene";
 
 const practices = [
@@ -175,6 +176,8 @@ const PracticeGrid = styled.div`
 `;
 
 export function AboutPage() {
+  const { navigateWithTransition } = useNoomoNavigation();
+
   return (
     <ContactScene page="about">
       <Hero aria-labelledby="about-heading">
@@ -236,7 +239,15 @@ export function AboutPage() {
 
         <footer>
           <p>有想一起做的事？</p>
-          <Link href="/contacts">联系我</Link>
+          <Link
+            href="/contacts"
+            onNavigate={(event) => {
+              event.preventDefault();
+              navigateWithTransition("/contacts");
+            }}
+          >
+            联系我
+          </Link>
         </footer>
       </Details>
     </ContactScene>

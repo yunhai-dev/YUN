@@ -161,12 +161,12 @@ export const NoomoHomePage: React.FC = () => {
   }, [hintVisible]);
 
   const overlayContent = (
-    <>
+    <div id="noomo-home-overlay">
       <NoomoHomeHero onStartByClick={() => setHintVisible(true)} />
       <NoomoAnimatedTexts />
       <NoomoScrollToExploreHint visible={hintVisible} />
       <NoomoFooter />
-    </>
+    </div>
   );
 
   return (
