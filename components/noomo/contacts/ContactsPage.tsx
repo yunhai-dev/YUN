@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { ArrowDown } from "lucide-react";
-import { storageHost } from "@/lib/site";
 import { noomoStore } from "@/lib/noomo/store";
 import { ContactScene } from "../ContactScene";
 import {
@@ -129,10 +128,10 @@ export default function ContactsPage() {
               <dd className="contact-wechat">
                 <p>欢迎扫码添加微信，请备注来意（技术咨询、项目合作或日常交流）。</p>
                 <Image
-                  src={`${storageHost}/contact-wechat.png`}
+                  src="/noomo/images/contact-wechat.svg"
                   alt="联系 YunHai 的微信二维码"
-                  width={400}
-                  height={400}
+                  width={1035}
+                  height={1035}
                   unoptimized
                 />
               </dd>
