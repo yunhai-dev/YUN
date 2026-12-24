@@ -59,7 +59,11 @@ export const NoomoFooter: React.FC = () => {
       <div />
       <div className="stagger-item opacity-0 flex flex-col items-center">
         <p className="xs:text-sans-16 xs:max-w-261 lg:max-w-520 lg:text-sans-26 mt-10 text-white text-center">
-          用技术让生活更简单，欢迎随时聊聊你的想法
+          有些代码后来成了工具。
+          <br />
+          有些问题，过几个月还会遇到，
+          <br />
+          我就把解法留在这里。
         </p>
         <div className="mb-30 mt-30 relative xs:h-100 lg:h-130 w-full flex items-center justify-center">
           <span className="absolute blur-lg xs:text-serif-66 lg:text-serif-145 text-white/70 select-none tracking-widest">

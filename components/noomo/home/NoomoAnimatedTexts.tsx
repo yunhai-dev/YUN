@@ -568,17 +568,11 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollStart2: e(2) + 70 / n,
       scrollEnd2: e(2) + 200 / n,
       text: `<p class='lg:text-sans-50 xs:text-sans-30 text-right'>
-        <span class="xs:hidden lg:inline-block xs:mr-0 lg:mr-178">只是不想重复</span><br>
-        <span class="text-line from-scale xs:!hidden lg:!block half ic !w-230 xs:translate-x-[160%] lg:translate-x-1/1"></span>
-        <span class="inline-block xs:mr-63 lg:mr-110 relative z-2"><span class="xs:inline lg:hidden">只是不想重复</span>&nbsp;繁琐的手动操作</span><br>
+        <span class="inline-block xs:mr-20 lg:mr-110 relative z-2">有一步总要手动做。</span><br>
         <span class="text-line from-scale xs:!hidden lg:!block ic half !w-300 xs:translate-x-[110%] lg:translate-x-4/5"></span>
-        <span class="inline-block xs:mr-25 lg:mr-0 relative z-2">想让一个</span><br>
+        <span class="inline-block xs:mr-25 lg:mr-115 relative z-2">有一天嫌麻烦，</span><br>
         <span class="text-line from-scale xs:!hidden lg:!block ic half !w-400 translate-x-4/6"></span>
-        <span class="inline-block xs:mr-0 lg:mr-115 relative z-2"><i class="lg:text-serif-50 xs:text-serif-30 xs:-translate-x-3 lg:translate-x-0">卡住的</i></span><br>
-        <span class="text-line from-scale xs:!hidden lg:!block ic half !w-300 translate-x-3/4 xs:translate-x-[85%] lg:-translate-y-[200%]"></span>
-        <span class="inline-block xs:mr-20 lg:mr-166">流程顺畅起来，</span><br>
-        <span class="text-line from-scale xs:!hidden lg:!block ic half !w-450 xs:translate-x-[50%] lg:translate-x-1/10"></span>
-        <span class="inline-block xs:mr-20 lg:mr-223">顺手写下 <i class="lg:text-serif-50 xs:text-serif-30 xs:-translate-x-3 lg:translate-x-0">第一行</i></span><br>
+        <span class="inline-block xs:mr-20 lg:mr-166">就顺手写了<i class="lg:text-serif-50 xs:text-serif-30">几行</i>。</span><br>
         <span class="text-line from-scale ic half xs:-translate-y-[0%] lg:-translate-y-[200%] xs:!w-300 lg:!w-600 xs:translate-x-[5%] lg:-translate-x-1/3"></span>
       </p>`,
     },
@@ -590,7 +584,9 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollEnd2: e(5) + 100 / n,
       text: `<p class='lg:text-sans-50 xs:text-sans-30 text-center'>
         <span class="text-line from-scale half ic xs:!w-250 lg:!w-320 xs:translate-x-[-10%] lg:translate-x-[15%]"></span>
-        看着零散的 <i class="lg:text-serif-50 xs:text-serif-30 xs:-translate-x-2 xs:-translate-y-1 lg:translate-x-0 lg:translate-y-0">脚本</i> 慢慢长成系统<br>
+        后来，<br>
+        看着零散的<i class="lg:text-serif-50 xs:text-serif-30">脚本</i><br>
+        慢慢长成系统。<br>
         <span class="text-line from-scale ic half xs:translate-x-[10%] lg:translate-x-[10%] translate-y-4 xs:!w-200 lg:!w-400"></span>
       </p>`,
     },
@@ -642,17 +638,12 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollStart2: e(10) + 50,
       scrollEnd2: e(10) + 170,
       text: `<p class='xs:text-sans-38 lg:text-sans-50 text-center'>
-        好用的 <i class="xs:text-serif-38 lg:text-serif-50">工具</i><br>
+        工具用顺手了，<br>
         <span class="text-line xs:!hidden lg:!block from-scale -translate-y-4 dark ic !w-280"></span>
-        <span class="relative z-2">从不炫耀复杂度</span><br>
-        <span class="text-line xs:!hidden lg:!block from-scale dark ic !w-260"></span>
-        <span class="relative z-2">它只是</span>&nbsp;<i class="text-serif-38 xs:inline lg:hidden">安静地</i><br>
-        <span class="text-line xs:!hidden lg:!block from-scale dark ic !w-300 -translate-x-[7%]"></span>
-        <span class="xs:text-serif-38 xs:hidden lg:block lg:text-serif-50 relative z-2">安静地</span>
-        <span class="text-line xs:!hidden lg:!block from-scale dark ic -translate-y-4 !w-300 -translate-x-[7%]"></span>
-        <span class="relative z-2 mt-5 inline-block">接住 <i class="xs:text-serif-38 lg:text-serif-50">每一次</i></span><br>
+        <span class="relative z-2">有时会忘记它在那里。</span><br>
+        <span class="relative z-2 mt-5 inline-block">只记得以前这一步，</span><br>
         <span class="text-line xs:!hidden lg:!block from-scale dark -translate-y-4 ic !w-300 translate-x-[1%]"></span>
-        <span class="relative z-2">真实的 <i class="xs:text-serif-38 lg:text-serif-50">点击与输入</i></span><br>
+        <span class="relative z-2">总要<i class="xs:text-serif-38 lg:text-serif-50">停一下</i>。</span><br>
         <span class="text-line from-scale dark ic !w-300 lg:-translate-y-2 xs:translate-x-[2%] lg:translate-x-[7%]"></span>
       </p>`,
     },
@@ -730,12 +721,11 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollEnd2: e(11) + 420 + 10,
       toTop: 120,
       text: `<p class='xs:text-sans-18 lg:text-sans-26 text-right'>
-        <span class="xs:text-sans-26 lg:text-sans-38">界面与交互 · <i class="xs:text-serif-26 lg:text-serif-38">克制顺手</i></span><br>
+        <span class="xs:text-sans-26 lg:text-sans-38">图像标注</span><br>
         <span class="text-line from-scale dark xs:my-10 lg:my-20 ic !w-500 -translate-x-[5%]"></span>
-        <span class="lg:lines-text-gradient-left">少一点多余的装饰。</span><br>
-        <span class="lg:lines-text-gradient-left">从 Qt 原生桌面组件到 Web 动效，</span><br>
-        <span class="lg:lines-text-gradient-left">每一次流畅的反馈与排版，</span><br>
-        <span class="lg:lines-text-gradient-left">都为了让你更专注手头的事。</span><br>
+        <span class="lg:lines-text-gradient-left">一张图标完，</span><br>
+        <span class="lg:lines-text-gradient-left">还有下一张。</span><br>
+        <span class="lg:lines-text-gradient-left">做得多了，就知道哪一步最想省掉。</span><br>
       </p>`,
     },
     {
