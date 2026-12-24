@@ -640,8 +640,14 @@ ${selection}
 
               {/* 文本样式组 */}
               <div className="flex items-center gap-0.5 border-r border-input pr-2 mr-1">
-                <ToolbarBtn icon={Bold} title="粗体" action={() => handleToolbarAction("bold")} />
-                <ToolbarBtn
+                <ToolbarButton
+                  compact
+                  icon={Bold}
+                  title="粗体"
+                  action={() => handleToolbarAction("bold")}
+                />
+                <ToolbarButton
+                  compact
                   icon={Italic}
                   title="斜体"
                   action={() => handleToolbarAction("italic")}
@@ -668,8 +674,14 @@ ${selection}
 
               {/* 列表和引用组 */}
               <div className="flex items-center gap-0.5 border-r border-input pr-2 mr-1">
-                <ToolbarBtn icon={Quote} title="引用" action={() => handleToolbarAction("quote")} />
-                <ToolbarBtn
+                <ToolbarButton
+                  compact
+                  icon={Quote}
+                  title="引用"
+                  action={() => handleToolbarAction("quote")}
+                />
+                <ToolbarButton
+                  compact
                   icon={List}
                   title="无序列表"
                   action={() => handleToolbarAction("list")}
@@ -702,13 +714,24 @@ ${selection}
                   title="图片"
                   action={() => handleToolbarAction("image")}
                 />
-                <ToolbarBtn icon={Table} title="表格" action={() => handleToolbarAction("table")} />
-                <ToolbarBtn
+                <ToolbarButton
+                  compact
+                  icon={Table}
+                  title="表格"
+                  action={() => handleToolbarAction("table")}
+                />
+                <ToolbarButton
+                  compact
                   icon={FileCode}
                   title="代码块"
                   action={() => handleToolbarAction("codeblock")}
                 />
-                <ToolbarBtn icon={Minus} title="水平线" action={() => handleToolbarAction("hr")} />
+                <ToolbarButton
+                  compact
+                  icon={Minus}
+                  title="水平线"
+                  action={() => handleToolbarAction("hr")}
+                />
               </div>
 
               {/* AI 生成 */}

@@ -8,7 +8,7 @@ import type {
   PlayerFpsCap,
   PlayerPrefs,
   PlayerRenderScale,
-} from "../hooks/usePlayerPrefs";
+} from "../hooks/use-player-prefs";
 import { BACKGROUND_TYPE_OPTIONS } from "../folia/backgrounds/definition";
 import { CROSSFADE_MAX_SEC, CROSSFADE_MIN_SEC } from "../playback/crossfade";
 import {

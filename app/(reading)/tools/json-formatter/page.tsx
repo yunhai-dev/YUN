@@ -375,9 +375,14 @@ const JsonFormatterPage = () => {
             {/* 顶部工具栏 */}
             <div className="flex flex-wrap items-center p-2 border-b border-input bg-card gap-1">
               <div className="flex items-center gap-0.5 border-r border-input pr-2 mr-1">
-                <ToolbarBtn icon={AlignLeft} title="格式化" label="格式化" action={handleFormat} />
-                <ToolbarBtn icon={Shrink} title="压缩" label="压缩" action={handleCompress} />
-                <ToolbarBtn icon={Play} title="加载示例" label="Demo" action={handleDemo} />
+                <ToolbarButton
+                  icon={AlignLeft}
+                  title="格式化"
+                  label="格式化"
+                  action={handleFormat}
+                />
+                <ToolbarButton icon={Shrink} title="压缩" label="压缩" action={handleCompress} />
+                <ToolbarButton icon={Play} title="加载示例" label="Demo" action={handleDemo} />
 
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>

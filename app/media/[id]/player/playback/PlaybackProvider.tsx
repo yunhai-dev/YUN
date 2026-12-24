@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
-import { usePlayerPrefs } from "../hooks/usePlayerPrefs";
+import { usePlayerPrefs } from "../hooks/use-player-prefs";
 import { playbackEngine } from "./playbackEngine";
 
 interface Props {

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { LyricLine } from "../lyrics";
-import { usePlaybackSelector } from "../hooks/usePlaybackSelector";
+import { usePlaybackSelector } from "../hooks/use-playback-selector";
 import { formatTime } from "./formatTime";
 
 interface LyricTimelineProps {

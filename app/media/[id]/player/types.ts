@@ -1,6 +1,6 @@
 import { MediaItem } from "@/types/media";
 import { RefObject } from "react";
-import { LyricLine } from "./hooks/useLyrics";
+import { LyricLine } from "./hooks/use-lyrics";
 
 export interface AudioState {
   isPlaying: boolean;
