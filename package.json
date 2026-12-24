@@ -69,6 +69,10 @@
     "sharp",
     "unrs-resolver"
   ],
+  "patchedDependencies": {
+    "gray-matter@4.0.3": "patches/gray-matter@4.0.3.patch",
+    "html2canvas@1.4.1": "patches/html2canvas@1.4.1.patch"
+  },
   "trustedDependencies": [
     "sharp",
     "unrs-resolver"

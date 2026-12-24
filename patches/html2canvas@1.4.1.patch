@@ -1,0 +1,44 @@
+diff --git a/dist/html2canvas.esm.js b/dist/html2canvas.esm.js
+index dab56ad9b2319b51aea92c3f6cd8929ec8536e4a..fbfc4a1f0cfa4ba8633a4de66b4d1abc94396a58 100644
+--- a/dist/html2canvas.esm.js
++++ b/dist/html2canvas.esm.js
+@@ -2905,7 +2905,7 @@ var listStyleType = {
+             case 'gurmukhi':
+                 return 22 /* GURMUKHI */;
+             case 'hebrew':
+-                return 22 /* HEBREW */;
++                return 80 /* HEBREW */;
+             case 'hiragana':
+                 return 23 /* HIRAGANA */;
+             case 'hiragana-iroha':
+@@ -5156,7 +5156,7 @@ var createCounterText = function (value, type, appendSuffix) {
+             return createCounterStyleFromRange(value, 0xae6, 0xaef, true, defaultSuffix);
+         case 22 /* GURMUKHI */:
+             return createCounterStyleFromRange(value, 0xa66, 0xa6f, true, defaultSuffix);
+-        case 22 /* HEBREW */:
++        case 80 /* HEBREW */:
+             return createAdditiveCounter(value, 1, 10999, HEBREW, 3 /* DECIMAL */, defaultSuffix);
+         case 23 /* HIRAGANA */:
+             return createCounterStyleFromSymbols(value, 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわゐゑをん');
+diff --git a/dist/html2canvas.js b/dist/html2canvas.js
+index 84cb30d701da7baf13f14107fb28b3ea42db49f6..63cc0bdab3b0e67a4969e30a64b18596c3c157f2 100644
+--- a/dist/html2canvas.js
++++ b/dist/html2canvas.js
+@@ -2911,7 +2911,7 @@
+                 case 'gurmukhi':
+                     return 22 /* GURMUKHI */;
+                 case 'hebrew':
+-                    return 22 /* HEBREW */;
++                    return 80 /* HEBREW */;
+                 case 'hiragana':
+                     return 23 /* HIRAGANA */;
+                 case 'hiragana-iroha':
+@@ -5162,7 +5162,7 @@
+                 return createCounterStyleFromRange(value, 0xae6, 0xaef, true, defaultSuffix);
+             case 22 /* GURMUKHI */:
+                 return createCounterStyleFromRange(value, 0xa66, 0xa6f, true, defaultSuffix);
+-            case 22 /* HEBREW */:
++            case 80 /* HEBREW */:
+                 return createAdditiveCounter(value, 1, 10999, HEBREW, 3 /* DECIMAL */, defaultSuffix);
+             case 23 /* HIRAGANA */:
+                 return createCounterStyleFromSymbols(value, 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわゐゑをん');
