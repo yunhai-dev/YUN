@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllBlogPosts, parsePublishedDate } from "@/lib/blog-posts";
+import { getAllBlogPosts, getAllDigests, parsePublishedDate } from "@/lib/blog-posts";
 import { getBlogArchivePageCount } from "@/lib/blog-pagination";
 import { getAllMediaItems } from "@/data/media";
 import { getAllTools } from "@/data/tools";
@@ -52,6 +52,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   add("/about");
   add("/contacts");
   add("/blog", latestBlogDate?.toISOString());
+  const digests = getAllDigests();
+  add("/daily", parsePublishedDate(digests[0]?.lastEdited)?.toISOString());
   const blogPageCount = getBlogArchivePageCount(posts.length);
   for (let page = 2; page <= blogPageCount; page += 1) add(`/blog/page/${page}`);
   add("/tools");
@@ -59,6 +61,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const post of posts) {
     add(`/blog/${post.slug}`, parsePublishedDate(post.lastEdited)?.toISOString());
+  }
+  for (const digest of digests) {
+    add(`/daily/${digest.slug}`, parsePublishedDate(digest.lastEdited)?.toISOString());
   }
 
   for (const slug of NOOMO_CASE_SLUGS) add(`/cases/${slug}`);

@@ -5,7 +5,14 @@ writeContentCatalog();
 
 const nextConfig: NextConfig = {
   redirects() {
-    return [{ source: "/contact", destination: "/contacts", permanent: true }];
+    return [
+      { source: "/contact", destination: "/contacts", permanent: true },
+      {
+        source: "/blog/:date(\\d{4}-\\d{2}-\\d{2})-tech-digest",
+        destination: "/daily/:date",
+        permanent: true,
+      },
+    ];
   },
   compiler: {
     styledComponents: true,

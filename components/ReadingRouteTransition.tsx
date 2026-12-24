@@ -26,7 +26,7 @@ const Veil = styled.div`
 `;
 
 function getSurface(path: string) {
-  if (/^\/(blog|docs|tools)(\/|$)/.test(path)) return "reading";
+  if (/^\/(blog|daily|docs|tools)(\/|$)/.test(path)) return "reading";
   if (path === "/" || /^\/(about|contacts)\/?$|^\/cases\/.+/.test(path)) return "storytelling";
   return null;
 }

@@ -10,6 +10,7 @@ Visit `/about` from the site menu to meet YunHai and read about his work and Yun
 
 - `/contacts` serves the 3D contact page, including collaboration details and the FAQ. `/contact` permanently redirects there.
 - `/blog` starts the archive. `/blog/page/2` and subsequent pages have their own URLs.
+- `/daily` features the latest tech digest and a calendar of past issues. Each issue has a `/daily/YYYY-MM-DD` URL and the column has its own feed at `/daily/rss.xml`.
 - `/robots.txt` points to `/sitemap.xml`, which lists the site's canonical pages. Subscribe to recent blog posts at `/rss.xml`.
 - The installable tools app opens at `/tools` and includes the individual tool pages.
 
@@ -17,7 +18,7 @@ Visit `/about` from the site menu to meet YunHai and read about his work and Yun
 
 The site uses standard Next.js prerendering on Workers. Keep Cache Components disabled with OpenNext because the Workers timer implementation can cause requests to hang. RSS and the sitemap are regenerated on each build from the repository content.
 
-Next.js generates the Markdown content catalog when loading its configuration. Restart the development server after editing Markdown to refresh the catalog. The Worker reads the bundled catalog.
+Next.js generates the Markdown content catalog when loading its configuration. Put new tech digests in `content/digests/YYYY-MM-DD-tech-digest.md`. Restart the development server after editing Markdown to refresh the catalog. The Worker reads the bundled catalog.
 
 ## Getting Started
 

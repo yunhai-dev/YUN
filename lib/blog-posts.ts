@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { blogFiles } from "@/data/content-catalog";
+import { blogFiles, digestFiles } from "@/data/content-catalog";
 import matter from "gray-matter";
 import type { BlogPost } from "@/types/blog";
 
@@ -81,3 +81,15 @@ export const getBlogPostBySlug = cache(async (slug: string): Promise<BlogPost | 
   const file = Object.hasOwn(blogFiles, slug) ? blogFiles[slug] : undefined;
   return file ? readBlogPost(slug, file) : null;
 });
+
+let digestsCache: BlogPost[] | undefined;
+
+export function getAllDigests(): BlogPost[] {
+  return (digestsCache ??= Object.keys(digestFiles)
+    .toSorted((a, b) => b.localeCompare(a))
+    .map((date) => readBlogPost(date, digestFiles[date])));
+}
+
+export function getDigestByDate(date: string): BlogPost | null {
+  return Object.hasOwn(digestFiles, date) ? readBlogPost(date, digestFiles[date]) : null;
+}

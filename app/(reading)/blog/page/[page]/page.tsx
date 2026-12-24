@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getAllBlogPosts } from "@/lib/blog-posts";
 import { getBlogArchivePageCount } from "@/lib/blog-pagination";
 import { createPageMetadata } from "@/lib/seo";
 import { siteName } from "@/lib/site";
 import BlogArchivePage from "@/components/blog/BlogArchivePage";
 import { BlogScrollRestoration } from "@/app/(reading)/blog/BlogScrollRestoration";
+
+// Last page of the combined archive before the daily digests moved.
+const LAST_LEGACY_ARCHIVE_PAGE = 20;
 
 export async function generateStaticParams() {
   const posts = await getAllBlogPosts();
@@ -44,8 +47,11 @@ export default async function BlogArchiveRoute({ params }: { params: Promise<{ p
   const page = Number(rawPage);
   const allPosts = await getAllBlogPosts();
   const totalPages = getBlogArchivePageCount(allPosts.length);
-  if (String(page) !== rawPage || !Number.isInteger(page) || page < 2 || page > totalPages)
+  if (String(page) !== rawPage || !Number.isInteger(page) || page < 2) notFound();
+  if (page > totalPages) {
+    if (page <= LAST_LEGACY_ARCHIVE_PAGE) redirect("/daily");
     notFound();
+  }
 
   return (
     <>

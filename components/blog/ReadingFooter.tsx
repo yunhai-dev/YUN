@@ -5,6 +5,7 @@ import { useReadingRouteTransition } from "@/components/ReadingRouteTransition";
 
 const quickLinks = [
   { href: "/blog/", label: "博客" },
+  { href: "/daily", label: "科技早报" },
   { href: "/docs/", label: "文档" },
   { href: "/tools/", label: "工具" },
   { href: "/media/", label: "音乐" },

@@ -88,3 +88,12 @@
   2. [x] Restore robots, sitemap, RSS, and legacy contact content
   3. [x] Fix heading semantics, crawlable links, and PWA manifest scope
   4. [x] Verify generated routes and SEO output
+
+## Daily digest archive
+
+- Status: completed. Browser interaction remains unverified.
+- Detailed plan: [docs/plan/daily-digest-archive.md](./plan/daily-digest-archive.md)
+- Phases:
+  1. [x] Separate digest content, detail URLs, RSS, and sitemap
+  2. [x] Add the featured issue and historical calendar
+  3. [x] Verify generated routes and archive behavior
