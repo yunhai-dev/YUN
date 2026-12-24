@@ -58,7 +58,7 @@ export const NoomoFooter: React.FC = () => {
     >
       <div />
       <div className="stagger-item opacity-0 flex flex-col items-center">
-        <div className="mb-30 relative flex w-full items-center justify-center whitespace-nowrap font-serif text-[clamp(4rem,12vw,10rem)] leading-none tracking-widest">
+        <div className="mb-30 relative flex w-full items-center justify-center whitespace-nowrap font-serif text-[2.4rem] leading-none tracking-widest lg:text-[5rem]">
           <span aria-hidden="true" className="absolute select-none text-white/70 blur-lg">
             云云亦海
           </span>
