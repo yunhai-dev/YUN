@@ -187,9 +187,6 @@ export const ContactDetails = styled.section`
   .contact-wechat img {
     width: 12.8rem;
     height: auto;
-    padding: 0.6rem;
-    border-radius: 0.8rem;
-    background: white;
   }
 
   @media (min-width: 768px) {
