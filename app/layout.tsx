@@ -65,7 +65,6 @@ export const metadata: Metadata = {
     images: [avatarImage],
   },
   icons: {
-    icon: avatarImage,
     apple: avatarImage,
   },
   robots: {
