@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { avatarImage, baseUrl, siteName } from "@/lib/site";
 
 const title = "3D 联系页 - YunHai";
-const description = "通过邮件、GitHub 或 Gitee 联系 YunHai，欢迎技术交流、开源协作与项目合作。";
+const description = "通过邮件、微信、GitHub 或 Gitee 联系 YunHai，了解协作范围与常见问题。";
 
 export const metadata: Metadata = {
   title,

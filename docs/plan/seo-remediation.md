@@ -8,13 +8,13 @@ Acceptance checks:
 
 - Static HTML has one self-referencing canonical for each indexable route and no route inherits the homepage or `/tools` canonical by accident.
 - `/robots.txt`, `/sitemap.xml`, and `/rss.xml` return useful content, with sitemap URLs limited to canonical routes that exist.
-- `/contact/` resolves to a real contact/FAQ page. Recent public RSS articles missing from local content are migrated as Markdown articles.
+- `/contact/` redirects permanently to `/contacts`, which includes the legacy contact information and FAQ. Recent public RSS articles missing from local content are migrated as Markdown articles.
 - Blog, docs, tools, cases, contact, media index, and media details have descriptive page titles and a usable heading hierarchy.
 - The tools manifest start URL and scope include the same canonical route and the service worker registration matches that scope.
 
 ## Scope and data flow
 
-App Router metadata drives document titles, canonical URLs, social previews, and robots directives. Blog and docs Markdown flow through `lib/markdown.ts` into article HTML. Sitemap and RSS route handlers consume the existing blog, docs, cases, tools, and media catalogs. The `/contact` route preserves the old `/contact/` content, while `/contacts` remains the separate 3D contact scene.
+App Router metadata drives document titles, canonical URLs, social previews, and robots directives. Blog and docs Markdown flow through `lib/markdown.ts` into article HTML. Sitemap and RSS route handlers consume the existing blog, docs, cases, tools, and media catalogs. The canonical `/contacts` route serves the contact information and FAQ inside the 3D scene.
 
 ## Phases
 
@@ -28,9 +28,9 @@ Verify canonical route mapping against generated static HTML for all seven cases
 
 ### 2. Discovery endpoints and legacy URLs
 
-Files: `app/robots.ts`, `app/sitemap.ts`, `app/rss.xml/route.ts`, `app/(reading)/contact/page.tsx`, `app/(reading)/docs/page.tsx`, `components/noomo/contacts/ContactsPage.tsx`, and `public/tools/manifest.json` plus `components/tools-pwa-register.tsx`.
+Files include `app/robots.ts`, `app/sitemap.ts`, `app/rss.xml/route.ts`, `next.config.ts`, `app/(reading)/docs/page.tsx`, `components/noomo/contacts/ContactsPage.tsx`, `public/tools/manifest.json`, and `components/tools-pwa-register.tsx`.
 
-Generate sitemap URLs from the current content catalogs, including every blog, document, case, local tool, and media detail. Restore an RSS 2.0 feed at the existing `/rss.xml` URL. Restore `/contact/` content at `/contact` and let Next's standard trailing-slash canonical redirect resolve the legacy slash form. Use a stable permanent redirect from `/docs` to the first current doc. Align the PWA manifest and registration scope with the slashless `/tools` route.
+Generate sitemap URLs from the current content catalogs, including every blog, document, case, local tool, and media detail. Restore an RSS 2.0 feed at the existing `/rss.xml` URL. Permanently redirect `/contact` to `/contacts` and list `/contacts` in the sitemap. Use a stable permanent redirect from `/docs` to the first current doc. Align the PWA manifest and registration scope with the slashless `/tools` route.
 
 Verify sitemap destinations resolve to routes, feed XML escapes content and emits valid dates, and legacy paths redirect or render content.
 
@@ -52,6 +52,6 @@ Focused checks covered invalid archive page numbers, Markdown heading levels, an
 
 ## Risks and rollback
 
-The legacy contact route has substantive FAQ and collaboration content, so retain it as a real page instead of removing it. New RSS article content must be taken from the published source pages and preserve titles, dates, summaries, article text, and attribution. Sitemap inclusion follows the route's self-canonical URL to avoid index aliases. PWA scope changes must remain limited to `/tools` and must not take control of the rest of the site.
+Keep the legacy FAQ and collaboration content accessible on `/contacts`. New RSS article content must be taken from the published source pages and preserve titles, dates, summaries, article text, and attribution. Sitemap inclusion follows the route's self-canonical URL to avoid index aliases. PWA scope changes must remain limited to `/tools` and must not take control of the rest of the site.
 
 Rollback is limited to the SEO remediation commit. Content source files and app route changes are reversible without data migrations.

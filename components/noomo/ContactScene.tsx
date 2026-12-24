@@ -5,7 +5,7 @@ import styled from "styled-components";
 import { useNoomoStore } from "@/hooks/use-noomo-store";
 import { noomoStore } from "@/lib/noomo/store";
 
-const PageRoot = styled.div<{ $visible: boolean }>`
+const PageRoot = styled.main<{ $visible: boolean }>`
   min-height: 100vh;
   position: relative;
   z-index: 1000;
@@ -43,11 +43,7 @@ export function ContactScene({
   }, [page]);
 
   return (
-    <PageRoot
-      as={page === "about" ? "main" : "div"}
-      $visible={visible && !mobileMenuOpen}
-      inert={mobileMenuOpen}
-    >
+    <PageRoot $visible={visible && !mobileMenuOpen} inert={mobileMenuOpen}>
       {children}
     </PageRoot>
   );

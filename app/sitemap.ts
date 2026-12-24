@@ -64,7 +64,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   add("/");
   add("/about");
   add("/contacts");
-  add("/contact");
   add("/blog", latestBlogDate?.toISOString());
   const blogPageCount = getBlogArchivePageCount(posts.length);
   for (let page = 2; page <= blogPageCount; page += 1) add(`/blog/page/${page}`);

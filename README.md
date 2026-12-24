@@ -6,7 +6,7 @@ Visit `/about` from the site menu to meet YunHai and read about his work and Yun
 
 ## Public URLs
 
-- `/contact` contains the original contact information and FAQ. `/contacts` opens the 3D contact page.
+- `/contacts` serves the 3D contact page, including collaboration details and the FAQ. `/contact` permanently redirects there.
 - `/blog` starts the archive. `/blog/page/2` and subsequent pages have their own URLs.
 - `/robots.txt` points to `/sitemap.xml`, which lists the site's canonical pages. Subscribe to recent blog posts at `/rss.xml`.
 - The installable tools app opens at `/tools` and includes the individual tool pages.
