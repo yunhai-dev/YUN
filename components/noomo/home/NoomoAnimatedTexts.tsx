@@ -584,9 +584,9 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollEnd2: e(5) + 100 / n,
       text: `<p class='lg:text-sans-50 xs:text-sans-30 text-center'>
         <span class="text-line from-scale half ic xs:!w-250 lg:!w-320 xs:translate-x-[-10%] lg:translate-x-[15%]"></span>
-        后来，<br>
+        后来<br>
         看着零散的<i class="lg:text-serif-50 xs:text-serif-30">脚本</i><br>
-        慢慢长成系统。<br>
+        慢慢长成系统<br>
         <span class="text-line from-scale ic half xs:translate-x-[10%] lg:translate-x-[10%] translate-y-4 xs:!w-200 lg:!w-400"></span>
       </p>`,
     },
