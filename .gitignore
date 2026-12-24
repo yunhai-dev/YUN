@@ -16,6 +16,7 @@
 # next.js
 /.next/
 /out/
+/data/content-catalog.json
 
 # production
 /build

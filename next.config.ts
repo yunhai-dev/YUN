@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import { writeContentCatalog } from "./data/content-catalog.build";
+
+writeContentCatalog();
 
 const nextConfig: NextConfig = {
   redirects() {

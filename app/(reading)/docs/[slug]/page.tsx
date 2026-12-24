@@ -1,7 +1,6 @@
 import { cache, Suspense } from "react";
 import type { Metadata } from "next";
-import fs from "fs";
-import path from "path";
+import { docFiles } from "@/data/content-catalog";
 import { notFound } from "next/navigation";
 import matter from "gray-matter";
 import { markdownToHtml } from "@/lib/markdown";
@@ -10,29 +9,20 @@ import { docsNavigation, docsSlugs } from "@/data/docs-structure";
 import { DocsClient } from "@/components/docs-client";
 import { ReadingProgress } from "@/components/blog/reading-progress";
 
-const docsDirectory = path.join(process.cwd(), "content/docs");
-
 const getDocBySlug = cache(async (slug: string) => {
-  try {
-    const relativePath = `${slug.replace(/-yun-/g, "/")}.md`;
-    const fullPath = path.resolve(docsDirectory, relativePath);
-    if (!fullPath.startsWith(`${docsDirectory}${path.sep}`)) return null;
-    const fileContents = fs.readFileSync(fullPath, "utf8");
-    const { data, content } = matter(fileContents);
-    const modifiedAt = fs.statSync(fullPath).mtime.toISOString();
-    const parsedDate = data.date ? new Date(data.date) : null;
-    return {
-      slug,
-      title: data.title || "无标题",
-      description: data.description || "",
-      keywords: data.keywords || [],
-      date:
-        parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate.toISOString() : modifiedAt,
-      content,
-    };
-  } catch {
-    return null;
-  }
+  const file = Object.hasOwn(docFiles, slug) ? docFiles[slug] : undefined;
+  if (!file) return null;
+  const { data, content } = matter(file.source);
+  const modifiedAt = new Date(file.mtimeMs).toISOString();
+  const parsedDate = data.date ? new Date(data.date) : null;
+  return {
+    slug,
+    title: data.title || "无标题",
+    description: data.description || "",
+    keywords: data.keywords || [],
+    date: parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate.toISOString() : modifiedAt,
+    content,
+  };
 });
 
 export async function generateStaticParams() {

@@ -15,6 +15,8 @@ Visit `/about` from the site menu to meet YunHai and read about his work and Yun
 
 The site uses standard Next.js prerendering on Workers. Keep Cache Components disabled with OpenNext because the Workers timer implementation can cause requests to hang. RSS and the sitemap are regenerated on each build from the repository content.
 
+Next.js generates the Markdown content catalog when loading its configuration. Restart the development server after editing Markdown to refresh the catalog. The Worker reads the bundled catalog.
+
 ## Getting Started
 
 First, run the development server:

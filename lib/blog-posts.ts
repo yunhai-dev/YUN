@@ -1,11 +1,7 @@
 import { cache } from "react";
-import fs from "fs";
-import path from "path";
+import { blogFiles } from "@/data/content-catalog";
 import matter from "gray-matter";
 import type { BlogPost } from "@/types/blog";
-
-// 获取博客文件目录
-const blogsDirectory = path.join(process.cwd(), "content/blogs");
 
 // 计算文章的阅读时间
 function calculateReadingTime(content: string): string {
@@ -28,14 +24,13 @@ function convertChineseDateToNumber(dateStr: string) {
   return parseInt(`${year}${month}${day}`, 10);
 }
 
-function readBlogPost(slug: string): BlogPost {
-  const fullPath = path.join(blogsDirectory, `${slug}.md`);
-  const { data, content } = matter(fs.readFileSync(fullPath, "utf8"));
+function readBlogPost(slug: string, file: (typeof blogFiles)[string]): BlogPost {
+  const { data, content } = matter(file.source);
   return {
     slug,
     title: data.title || "无标题",
     category: data.category || "未分类",
-    lastEdited: data.lastEdited || fs.statSync(fullPath).mtime.toISOString(),
+    lastEdited: data.lastEdited || new Date(file.mtimeMs).toISOString(),
     author: data.author || "YunHai",
     authorRole: data.authorRole || "",
     tags: data.tags || [],
@@ -46,47 +41,23 @@ function readBlogPost(slug: string): BlogPost {
   };
 }
 
-// 获取所有博客文章
-async function readAllBlogPosts(): Promise<BlogPost[]> {
-  try {
-    // 确保目录存在
-    if (!fs.existsSync(blogsDirectory)) {
-      console.warn("博客目录不存在:", blogsDirectory);
-      return [];
-    }
-
-    // 读取所有 .md 文件
-    const fileNames = fs.readdirSync(blogsDirectory);
-
-    const allPosts = fileNames
-      .filter((fileName) => fileName.endsWith(".md"))
-      .map((fileName) => readBlogPost(fileName.slice(0, -3)));
-
-    // 按修改时间排序（新的在前）
-    return allPosts.sort((a, b) => {
-      return convertChineseDateToNumber(b.lastEdited) - convertChineseDateToNumber(a.lastEdited);
-    });
-  } catch (error) {
-    console.error("获取博客文章列表出错:", error);
-    return [];
-  }
+function readAllBlogPosts(): Promise<BlogPost[]> {
+  const posts = Object.entries(blogFiles).map(([slug, file]) => readBlogPost(slug, file));
+  posts.sort(
+    (a, b) => convertChineseDateToNumber(b.lastEdited) - convertChineseDateToNumber(a.lastEdited),
+  );
+  return Promise.resolve(posts);
 }
 
-// Blog pages share the parsed catalog in production. Development reads the current files.
 let allPostsCache: Promise<BlogPost[]> | null = null;
 
 export function getAllBlogPosts(): Promise<BlogPost[]> {
-  if (process.env.NODE_ENV === "development") return readAllBlogPosts();
   allPostsCache ??= readAllBlogPosts();
   return allPostsCache;
 }
 
 // 获取特定博客文章
 export const getBlogPostBySlug = cache(async (slug: string): Promise<BlogPost | null> => {
-  try {
-    return readBlogPost(slug);
-  } catch (error) {
-    console.error(`获取博客文章 ${slug} 出错:`, error);
-    return null;
-  }
+  const file = Object.hasOwn(blogFiles, slug) ? blogFiles[slug] : undefined;
+  return file ? readBlogPost(slug, file) : null;
 });
