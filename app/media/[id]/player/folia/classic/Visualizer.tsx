@@ -22,7 +22,7 @@ import {
   measureGlowWordWidth as measureWordWidth,
   type GlowWordPlacement,
 } from "../glowWordOverlap";
-import { OVERLAP_FIT_LINE_ATTRIBUTE, useOverlapFit } from "../useOverlapFit";
+import { OVERLAP_FIT_LINE_ATTRIBUTE, useOverlapFit } from "../use-overlap-fit";
 
 // This mode is the most straightforward lyric pipeline in the folder.
 // First we ask runtime which line is active right now, then read renderHints from that line,

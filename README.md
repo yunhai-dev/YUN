@@ -1,4 +1,6 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# yhnotes
+
+Personal notes and portfolio site for YunHai ("云云亦海"), built with Next.js 16 App Router, React 19, Tailwind CSS v4 and Bun.
 
 ## About
 
@@ -19,35 +21,34 @@ Next.js generates the Markdown content catalog when loading its configuration. R
 
 ## Getting Started
 
-First, run the development server:
+All commands use **Bun** (the manifest pins `bun@1.4.2`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install          # install dependencies from bun.lock
+bun run dev          # start the dev server at http://localhost:3000
+bun run build        # production build
+bun run start        # serve the production build
+bun run lint         # Oxlint
+bun run format       # Oxfmt, write in place
+bun run format:check # Oxfmt check
+bunx tsc --noEmit    # type check (no dedicated script)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result. Edit routes under `app/`; the home page lives at `app/(storytelling)/page.tsx`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `app/(storytelling)/` — home, contacts, about and case pages wrapped in the Noomo WebGL shell.
+- `app/(reading)/` — blog, docs and tools routes rendered on the light reading surface.
+- `app/media/` — media wall, player and Folia visualizers (dark full-screen route).
+- `components/` — shared UI split by area (`noomo/`, `blog/`, `docs/`, `seo/`, `tools/`, `ui/`).
+- `hooks/` — shared hooks; `lib/` — shared logic and loaders; `data/` — catalogs; `types/` — shared types.
+- `content/` — Markdown sources for blog posts and docs.
+- `docs/` — implementation plans (`docs/IMPLEMENTATION_PLAN.md`, `docs/plan/*.md`).
+
+See `AGENTS.md` for project conventions and architecture details.
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js Documentation](https://nextjs.org/docs) — Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) — interactive tutorial.

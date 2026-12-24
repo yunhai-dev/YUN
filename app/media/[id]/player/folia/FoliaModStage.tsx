@@ -21,7 +21,7 @@ import type {
 } from "./mods/types";
 import type { AudioBands, Line, Theme } from "./types";
 import type { VisualizerMode } from "../visualizers/types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 import { resolveThemeFontStack, resolveThemeFontWeight } from "./utils/fontStacks";
 
 interface FoliaModStageProps {

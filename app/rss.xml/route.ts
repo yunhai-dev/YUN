@@ -1,4 +1,4 @@
-import { getAllBlogPosts } from "@/lib/blog-posts";
+import { getAllBlogPosts, parsePublishedDate } from "@/lib/blog-posts";
 import { markdownToHtml } from "@/lib/markdown";
 import { baseUrl, siteName } from "@/lib/site";
 import type { BlogPost } from "@/types/blog";
@@ -31,17 +31,6 @@ function escapeXml(value: string): string {
 
 function escapeCdata(value: string): string {
   return sanitizeXml(value).replace(/\]\]>/g, "]]]]><![CDATA[>");
-}
-
-function parsePublishedDate(value: string | undefined): Date | null {
-  if (!value) return null;
-  const trimmed = value.trim().replace(/^["']|["']$/g, "");
-  const match = trimmed.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日$/);
-  const iso = match
-    ? `${match[1]}-${match[2].padStart(2, "0")}-${match[3].padStart(2, "0")}T00:00:00+08:00`
-    : trimmed;
-  const date = new Date(iso);
-  return Number.isNaN(date.getTime()) ? null : date;
 }
 
 async function renderItem(post: BlogPost): Promise<string> {

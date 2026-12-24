@@ -2,7 +2,7 @@
 
 import { Suspense, lazy, memo, useMemo, type RefObject } from "react";
 import type { Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 import type { LatentBackgroundTuning } from "./backgrounds/types";
 import type { BackgroundRenderProps, BackgroundType } from "./backgrounds/definition";
 

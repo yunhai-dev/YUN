@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ToolsPwaRegister } from "@/components/tools-pwa-register";
+import { ToolsPwaRegister } from "@/components/tools/ToolsPwaRegister";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {

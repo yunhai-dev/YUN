@@ -1,27 +1,20 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { getAllMediaItems } from "@/data/media";
-import { avatarImage, baseUrl, siteName } from "@/lib/site";
+import { baseUrl, siteName } from "@/lib/site";
+import { createPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { MediaLibrary } from "./MediaLibrary";
 
 const title = `音乐收藏 | ${siteName}`;
 const description = `在${siteName}音乐收藏中探索原创歌曲、音乐作品与歌词可视化体验。`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title,
   description,
-  alternates: { canonical: `${baseUrl}/media` },
-  openGraph: {
-    type: "website",
-    title,
-    description,
-    url: `${baseUrl}/media`,
-    siteName,
-    locale: "zh_CN",
-    images: [avatarImage],
-  },
-  twitter: { card: "summary_large_image", title, description, images: [avatarImage] },
-};
+  path: "/media",
+  openGraphTitle: title,
+  twitterTitle: title,
+});
 
 const MediaPage = () => {
   const musicItems = getAllMediaItems();
@@ -45,13 +38,7 @@ const MediaPage = () => {
 
   return (
     <>
-      <Script
-        id="media-collection-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd id="media-collection-schema" data={structuredData} />
       <main className="min-h-screen bg-[#070707]">
         <MediaLibrary items={musicItems} />
       </main>

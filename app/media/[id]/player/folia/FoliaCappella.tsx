@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import VisualizerCappella from "./cappella/VisualizerCappella";
 import { resolveLineIndex } from "./lineIndex";
 import { DEFAULT_CAPPELLA_TUNING, type Line, type Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 
 interface FoliaCappellaProps {
   audioRef: RefObject<HTMLAudioElement | null>;

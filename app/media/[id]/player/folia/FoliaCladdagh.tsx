@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import VisualizerCladdagh from "./claddagh/VisualizerCladdagh";
 import { resolveLineIndex } from "./lineIndex";
 import { DEFAULT_CLADDAGH_TUNING, type Line, type Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 
 interface FoliaCladdaghProps {
   audioRef: RefObject<HTMLAudioElement | null>;

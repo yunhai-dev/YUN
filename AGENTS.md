@@ -44,7 +44,7 @@ Internationalization: **x18n** is the chosen i18n solution (not yet implemented 
 | `.next/`                              | Generated build output; ignored by git, do not edit                                                                                                                                                                           |
 | Root configs                          | `next.config.ts`, `tsconfig.json`, `.oxlintrc.json`, `.oxfmtrc.json`, `package.json`, `bun.lock`                                                                                                                              |
 
-No `src/`, `scripts/`, or test directories exist yet. Place new App Router files under `app/` (not `src/app/`). Use the `@/*` path alias (maps to repo root) for imports. Shared components live in `components/`, hooks in `hooks/`, shared logic/config in `lib/`.
+No `src/`, `scripts/`, or test directories exist yet. Place new App Router files under `app/` (not `src/app/`). Use the `@/*` path alias (maps to repo root) for imports that cross areas (routes, shared components, hooks, lib, data). Inside a self-contained feature folder (`app/media/...`, `app/(reading)/tools/<tool>/`, `app/(reading)/tools/expense-tracker/`) relative imports among its own files are fine. Shared components live in `components/`, hooks in `hooks/`, shared logic/config in `lib/`.
 
 ## Development Commands
 
@@ -61,12 +61,10 @@ bun run format:check # oxfmt --check
 bunx tsc --noEmit    # standalone type check (no dedicated script)
 ```
 
-`README.md` still shows npm/yarn/pnpm alternatives from the generator; use Bun.
-
 ## Code Conventions & Common Patterns
 
 - **TypeScript**: `strict: true`, `noEmit`, `jsx: "react-jsx"`, bundler module resolution, `isolatedModules`. Keep types explicit; prefer generated route types (`LayoutProps<"/">`, `PageProps<...>`) over manual props.
-- **Naming**: App Router files follow Next conventions (`layout.tsx`, `page.tsx`, `route.ts`); components are PascalCase; default-export route components and layouts; named exports for `metadata` and configs.
+- **Naming**: App Router files follow Next conventions (`layout.tsx`, `page.tsx`, `route.ts`); components are PascalCase filenames and exports (`BlogClient.tsx`, `DocsClient.tsx`); copied library primitives under `components/ui/` and `components/ai-elements/` keep upstream kebab-case names. Hooks are kebab-case `use-*.ts` everywhere, including feature-local hook folders. Default-export route components and layouts; named exports for `metadata` and configs.
 - **Components**: Default to Server Components. Add `"use client"` only when interactivity/hooks are required. There is no component library or `components.json` yet — extract shared components per Agent Development Conventions; do not add another styling system beyond the Tailwind + styled-components split below.
 - **Styling**: Inline Tailwind utility classes with responsive (`sm:`, `md:`) and `dark:` variants. Use theme tokens (`bg-background`, `text-foreground`) from `app/globals.css`; arbitrary values are acceptable (`bg-black/[.06]`). Dark mode follows `prefers-color-scheme` via CSS variables, not a class toggle.
 - **Internationalization (i18n)**: Use **x18n** (`x18n@^2.0.3`, installed) as the single i18n solution for multilingual content. No locale dictionaries, language detection, or React bindings exist yet; when localization is implemented, use x18n (`x18n.register` + `x18n.t` / pluralization) rather than introducing another library (e.g., `next-intl`, `i18next`). x18n is a client-side library and ships no TypeScript types (nor `@types/x18n`); add a local `*.d.ts` module declaration when importing it. Components using it need `"use client"`.
@@ -80,8 +78,8 @@ bunx tsc --noEmit    # standalone type check (no dedicated script)
 - **Styling split**: Use Tailwind utilities and theme tokens for generic/universal styles. For non-universal (page/feature-specific) styles, encapsulate them in a standalone **styled-components** component instead of scattering them in page markup.
   - Keep styled primitives colocated with the component they style (same file, or adjacent `*.styles.ts` when shared); export only the semantic component.
   - `styled-components@^6.7.0` is installed and wired for Next.js: `compiler.styledComponents: true` in `next.config.ts`, SSR registry in `lib/registry.tsx` (`ServerStyleSheet` + `StyleSheetManager` + `useServerInsertedHTML`), wrapped around the root layout children. Keep this setup in place; mark components using styled-components with `"use client"`.
-- **Reusable hooks**: Extract repeated or stateful logic into custom hooks in `hooks/use*.ts` (typed, single responsibility, `"use client"` when they rely on browser APIs). Do not duplicate logic across components.
-- **Reusable components**: Extract repeated UI into shared components under `components/` (PascalCase file per component, e.g. `components/NoteCard.tsx`), import via the `@/*` alias, and reuse existing components before creating new ones. Keep props typed explicitly.
+- **Reusable hooks**: Extract repeated or stateful logic into custom hooks (`hooks/use-*.ts` for app-wide hooks, or a kebab-case `use-*.ts` next to a feature page/folder for feature-local ones; typed, single responsibility, `"use client"` when they rely on browser APIs). Do not duplicate logic across components or pages.
+- **Reusable components**: Extract repeated UI into shared components under `components/` (PascalCase file per component, e.g. `components/tools/ToolbarButton.tsx`), import via the `@/*` alias, and reuse existing components before creating new ones. Keep props typed explicitly.
 
 ## Important Files
 
@@ -95,6 +93,10 @@ bunx tsc --noEmit    # standalone type check (no dedicated script)
 - `components/noomo/NoomoExperienceShell.tsx` — GSAP ScrollSmoother, WebGL canvas, header/menu, preloader, cursor, audio, release spirit, route transitions.
 - `components/noomo/webgl/Sweet3Canvas.tsx` + `sweet3-runtime.js` — vendored WebGL engine wrapper/runtime (runtime ignored by oxlint/oxfmt).
 - `lib/noomo/store.ts` — external store + frame channel (`noomoStore`, `useNoomoStore` hook in `hooks/use-noomo-store.ts`).
+- `lib/seo.ts` — `createPageMetadata` (canonical, Open Graph, Twitter card) and `buildBreadcrumbList`; `components/seo/JsonLd.tsx` renders JSON-LD blocks.
+- `components/docs/DocsClient.tsx` — docs three-column shell composed from `DocNavigation.tsx`, `TableOfContents.tsx` and `DocsMobilePanels.tsx`.
+- `components/tools/ToolbarButton.tsx` — shared toolbar icon button with tooltip for the JSON and Markdown editors.
+- `app/(reading)/tools/expense-tracker/` — fixed-expense tracker split into `model.ts` (pure logic + localStorage), `use-expense-tracker.ts` (state/actions) and `components/*` views/dialogs.
 - `hooks/use-noomo-navigation.ts` — navigation context/hook used by transitions.
 - `hooks/use-case-video-stream.ts` — offscreen canvas → hidden video stream for case hero blur.
 - `hooks/use-case-scroll-frost.ts` — case scroll frost/vignette driver.

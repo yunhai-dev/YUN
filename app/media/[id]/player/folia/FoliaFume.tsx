@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import VisualizerFume from "./fume/VisualizerFume";
 import { resolveLineIndex } from "./lineIndex";
 import { DEFAULT_FUME_TUNING, type Line, type LyricRenderScale, type Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 import type { PlayerFpsCap } from "./fpsCap";
 
 interface FoliaFumeProps {

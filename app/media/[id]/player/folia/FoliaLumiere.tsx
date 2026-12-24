@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import VisualizerLumiere from "./lumiere/VisualizerLumiere";
 import { resolveLineIndex } from "./lineIndex";
 import { DEFAULT_LUMIERE_TUNING, type Line, type LyricRenderScale, type Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 
 interface FoliaLumiereProps {
   audioRef: RefObject<HTMLAudioElement | null>;

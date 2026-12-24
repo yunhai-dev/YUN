@@ -8,7 +8,7 @@ import { SonnetPixiRuntime, type SonnetSongContext } from "./sonnet/createSonnet
 import { useVisualizerPixiHost } from "./pixi/pixiRuntimeHost";
 import { resolveLineIndex } from "./lineIndex";
 import { DEFAULT_SONNET_TUNING, type Line, type LyricRenderScale, type Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 import { resolveThemeFontStack, resolveThemeFontWeight } from "./utils/fontStacks";
 
 interface FoliaSonnetProps {

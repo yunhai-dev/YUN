@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import VisualizerPendolo from "./pendolo/VisualizerPendolo";
 import { resolveLineIndex } from "./lineIndex";
 import { DEFAULT_PENDOLO_TUNING, type Line, type LyricRenderScale, type Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 
 interface FoliaPendoloProps {
   audioRef: RefObject<HTMLAudioElement | null>;

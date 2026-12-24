@@ -1,9 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { usePlaybackSelector } from "../hooks/usePlaybackSelector";
+import { usePlaybackSelector } from "../hooks/use-playback-selector";
 import type { Line, Theme } from "./types";
-import { colorWithAlpha } from "./backgrounds/colorMix";
+import { colorWithAlpha } from "./colorMix";
 
 interface FoliaSubtitleProps {
   lines: Line[];

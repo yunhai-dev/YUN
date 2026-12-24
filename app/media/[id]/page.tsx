@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { getAllMediaItems, getMediaItemById } from "@/data/media";
 import type { MediaItem } from "@/types/media";
 import { siteName, baseUrl } from "@/lib/site";
+import { createPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import MusicDetail from "./MusicDetail";
 
 export async function generateStaticParams() {
@@ -21,32 +23,17 @@ export async function generateMetadata({
     return { title: "音乐未找到", robots: { index: false, follow: false } };
   }
 
-  return {
+  const description = `在${siteName}欣赏 ${musicItem.title} 的音乐作品与介绍`;
+  return createPageMetadata({
     title: `${musicItem.title} - ${musicItem.author}`,
-    description: `在${siteName}欣赏 ${musicItem.title} 的音乐作品与介绍`,
-    openGraph: {
-      title: `${musicItem.title} | ${siteName}音乐`,
-      description: `在${siteName}欣赏 ${musicItem.title} 的音乐作品与介绍`,
-      type: "music.song",
-      url: `${baseUrl}/media/${musicItem.id}`,
-      locale: "zh_CN",
-      images: musicItem.imageUrl ? [{ url: musicItem.imageUrl, alt: musicItem.title }] : undefined,
-      siteName,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${musicItem.title} | ${siteName}音乐`,
-      description: `在${siteName}欣赏 ${musicItem.title} 的音乐作品与介绍`,
-      images: musicItem.imageUrl ? [musicItem.imageUrl] : undefined,
-    },
-    alternates: {
-      canonical: `${baseUrl}/media/${musicItem.id}`,
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  };
+    description,
+    path: `/media/${musicItem.id}`,
+    robots: { index: true, follow: true },
+    openGraphTitle: `${musicItem.title} | ${siteName}音乐`,
+    openGraphType: "music.song",
+    images: musicItem.imageUrl ? [musicItem.imageUrl] : [],
+    twitterTitle: `${musicItem.title} | ${siteName}音乐`,
+  });
 }
 
 export default function MediaDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -77,12 +64,7 @@ async function MediaDetailContent({ params }: { params: Promise<{ id: string }> 
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={structuredData} />
       <MusicDetail musicItem={musicItem} />
     </>
   );

@@ -28,7 +28,7 @@ import {
 } from "./pendoloClockworkScene";
 import { PendoloClockworkRenderer } from "./pendoloClockworkWebGL";
 import type { PendoloDialProjection } from "./pendoloDialProjection";
-import type { PendoloBeatFxShared } from "./usePendoloBeatFx";
+import type { PendoloBeatFxShared } from "./use-pendolo-beat-fx";
 
 // src/components/visualizer/pendolo/PendoloClockworkCanvas.tsx
 

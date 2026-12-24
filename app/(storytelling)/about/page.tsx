@@ -1,26 +1,21 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+import { avatarImage, baseUrl } from "@/lib/site";
+import { createPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { AboutPage } from "@/components/noomo/about/AboutPage";
-import { avatarImage, baseUrl, siteName } from "@/lib/site";
 
 const title = "关于我 - 全栈开发者 YunHai";
 const description = "认识 YunHai（云云亦海），一名专注于全栈工程与 AI 应用的独立开发者。";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title,
   description,
-  alternates: { canonical: `${baseUrl}/about` },
-  openGraph: {
-    type: "profile",
-    title,
-    description,
-    url: `${baseUrl}/about`,
-    siteName,
-    locale: "zh_CN",
-    images: [avatarImage],
-  },
-  twitter: { card: "summary", title, description, images: [avatarImage] },
-};
+  path: "/about",
+  openGraphTitle: title,
+  openGraphType: "profile",
+  twitterCard: "summary",
+  twitterTitle: title,
+});
 
 export default function AboutRoute() {
   const structuredData = {
@@ -41,13 +36,7 @@ export default function AboutRoute() {
 
   return (
     <>
-      <Script
-        id="about-profile-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd id="about-profile-schema" data={structuredData} />
       <AboutPage />
     </>
   );

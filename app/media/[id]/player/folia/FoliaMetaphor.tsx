@@ -6,7 +6,7 @@ import { DEFAULT_METAPHOR_TUNING } from "./metaphor/types";
 import { MetaphorRuntime, type MetaphorSong } from "./metaphor/createMetaphorRuntime";
 import { useVisualizerPixiHost } from "./pixi/pixiRuntimeHost";
 import type { Line, LyricRenderScale, Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 import { resolveThemeFontStack, resolveThemeFontWeight } from "./utils/fontStacks";
 
 interface FoliaMetaphorProps {

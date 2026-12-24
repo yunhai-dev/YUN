@@ -5,7 +5,7 @@ import VisualizerMachi from "./machi/VisualizerMachi";
 import { DEFAULT_MACHI_TUNING } from "./machi/types";
 import { resolveLineIndex } from "./lineIndex";
 import type { Line, LyricRenderScale, Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 
 interface FoliaMachiProps {
   audioRef: RefObject<HTMLAudioElement | null>;

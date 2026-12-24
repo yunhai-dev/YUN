@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import VisualizerCadenza from "./cadenza/VisualizerCadenza";
 import { resolveLineIndex } from "./lineIndex";
 import { DEFAULT_CADENZA_TUNING, type Line, type Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 
 interface FoliaCadenzaProps {
   audioRef: RefObject<HTMLAudioElement | null>;

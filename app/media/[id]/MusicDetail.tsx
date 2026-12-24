@@ -3,8 +3,8 @@
 import { notFound } from "next/navigation";
 import { MediaItem } from "@/types/media";
 import { getAllMediaItems } from "@/data/media";
-import { useAudio } from "./player/hooks/useAudio";
-import { useLyrics } from "./player/hooks/useLyrics";
+import { useAudio } from "./player/hooks/use-audio";
+import { useLyrics } from "./player/hooks/use-lyrics";
 import { VisualizerPlayer } from "./player/styles/VisualizerPlayer";
 
 interface Props {

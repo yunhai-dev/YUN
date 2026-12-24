@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import Visualizer from "./classic/Visualizer";
 import { resolveLineIndex } from "./lineIndex";
 import { DEFAULT_CLASSIC_TUNING, type Line, type Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 
 interface FoliaClassicProps {
   audioRef: RefObject<HTMLAudioElement | null>;

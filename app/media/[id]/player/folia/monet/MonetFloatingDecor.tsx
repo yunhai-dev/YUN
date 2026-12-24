@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { motion } from "framer-motion";
 import type { Theme } from "../types";
-import { useLucideIcons } from "../hooks/useLucideIcons";
+import { useLucideIcons } from "../hooks/use-lucide-icons";
 import { resolveLucideIcon } from "../services/lucideIconResolver";
 
 // Vendored from Folia's src/components/visualizer/monet/MonetFloatingDecor.tsx (AGPL-3.0 — see

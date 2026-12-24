@@ -7,8 +7,8 @@ import { getMediaTheme } from "@/data/mediaThemes";
 import type { MediaItem } from "@/types/media";
 import { playbackEngine } from "../playback/playbackEngine";
 import { preloadLyrics, preloadPalette } from "../playback/mediaCache";
-import { usePlayerPrefs } from "./usePlayerPrefs";
-import { usePlaybackSelector } from "./usePlaybackSelector";
+import { usePlayerPrefs } from "./use-player-prefs";
+import { usePlaybackSelector } from "./use-playback-selector";
 
 /**
  * Adapter between the player UI and the shared PlaybackEngine.

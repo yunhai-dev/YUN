@@ -6,7 +6,7 @@ import { useVisualizerPixiHost } from "./pixi/pixiRuntimeHost";
 import { createRuntime, type RuntimeProps, type Song, type TuneRuntime } from "./tune/runtime";
 import { DEFAULT_TUNE_TUNING } from "./tune/tuning";
 import type { Line, Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 import { resolveThemeFontStack, resolveThemeFontWeight } from "./utils/fontStacks";
 
 interface FoliaTuneProps {

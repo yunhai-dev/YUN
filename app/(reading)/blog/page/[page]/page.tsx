@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllBlogPosts } from "@/lib/blog-posts";
 import { getBlogArchivePageCount } from "@/lib/blog-pagination";
-import { avatarImage, baseUrl, siteName } from "@/lib/site";
+import { createPageMetadata } from "@/lib/seo";
+import { siteName } from "@/lib/site";
 import BlogArchivePage from "@/components/blog/BlogArchivePage";
-import { BlogScrollRestoration } from "../../BlogScrollRestoration";
+import { BlogScrollRestoration } from "@/app/(reading)/blog/BlogScrollRestoration";
 
 export async function generateStaticParams() {
   const posts = await getAllBlogPosts();
@@ -29,22 +30,13 @@ export async function generateMetadata({
 
   const title = `博客文章第 ${page} 页`;
   const description = `${siteName} 博客第 ${page} 页，收录 AI 开发、全栈工程与项目实践文章。`;
-  const url = `${baseUrl}/blog/page/${page}`;
-  return {
+  return createPageMetadata({
     title,
     description,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "website",
-      title: `${title} | ${siteName}`,
-      description,
-      url,
-      siteName,
-      locale: "zh_CN",
-      images: [avatarImage],
-    },
-    twitter: { card: "summary_large_image", title, description, images: [avatarImage] },
-  };
+    path: `/blog/page/${page}`,
+    openGraphTitle: `${title} | ${siteName}`,
+    twitterTitle: title,
+  });
 }
 
 export default async function BlogArchiveRoute({ params }: { params: Promise<{ page: string }> }) {

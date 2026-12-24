@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import MarkdownView from "@/components/blog/markdown-view";
+import MarkdownView from "@/components/blog/MarkdownView";
 
 const BlogClient = ({ content }: { content: string }) => {
   const [copied, setCopied] = useState(false);

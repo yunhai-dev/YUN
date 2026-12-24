@@ -11,7 +11,7 @@ import {
   getActiveColor,
 } from "./partitaLayout";
 import { type PartitaRowSpacing } from "./partitaOverlap";
-import { OVERLAP_FIT_ROW_ATTRIBUTE } from "../useOverlapFit";
+import { OVERLAP_FIT_ROW_ATTRIBUTE } from "../use-overlap-fit";
 
 // src/components/visualizer/partita/PartitaChunk.tsx
 // 一列中的一个 chunk：组合 GlowWord 与引导线，chunk 自身只订阅粗粒度状态。

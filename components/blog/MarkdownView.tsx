@@ -10,7 +10,7 @@ const MarkdownView = ({ contentHtml }: { contentHtml: string }) => {
     if (!container) return;
 
     if (container.querySelector("terminal-player")) {
-      void import("./terminal-player-element").catch((error) => {
+      void import("./TerminalPlayerElement").catch((error) => {
         console.error("[markdown-view] terminal player load failed:", error);
       });
     }

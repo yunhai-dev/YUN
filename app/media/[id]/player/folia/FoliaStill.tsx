@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import VisualizerStill from "./still/VisualizerStill";
 import { resolveLineIndex } from "./lineIndex";
 import type { Line, Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 
 interface FoliaStillProps {
   audioRef: RefObject<HTMLAudioElement | null>;

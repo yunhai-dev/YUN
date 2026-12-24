@@ -1,7 +1,4 @@
-import { colorWithAlpha } from "../colorMix";
-// backgrounds/colorMix.ts keeps only the subset the shell backdrops need; the channel parser
-// lives in the visualizer-wide copy this player also vendors.
-import { parseColorChannels } from "../../colorMix";
+import { colorWithAlpha, parseColorChannels } from "../../colorMix";
 import type { Theme } from "../../types";
 import type { MonetBackgroundTuning } from "./tuning";
 

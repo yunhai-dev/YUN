@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { resolveLineIndex } from "./lineIndex";
 import VisualizerMonet from "./monet/VisualizerMonet";
 import { DEFAULT_MONET_TUNING, type Line, type Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 
 interface FoliaMonetProps {
   audioRef: RefObject<HTMLAudioElement | null>;

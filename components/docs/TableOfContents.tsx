@@ -2,98 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import Link from "next/link";
-import { ChevronDown, ChevronRight, List, Menu, TextAlignStart, X } from "lucide-react";
+import { TextAlignStart } from "lucide-react";
 import type { TableOfContents as TocItem } from "@/lib/markdown";
-import type { DocItem } from "@/types/docs";
-import BlogClient from "@/components/blog/blog-client";
 import { cn } from "@/lib/utils";
-
-interface DocsClientProps {
-  allDocs: DocItem[];
-  currentSlug: string;
-  contentHtml: string;
-  headings: TocItem[];
-  title: string;
-}
-
-function DocNavItem({ doc, currentSlug }: { doc: DocItem; currentSlug: string }) {
-  const isActive = doc.slug === currentSlug;
-  const hasChildren = !!doc.items?.length;
-  const shouldBeOpen = currentSlug.startsWith(doc.slug);
-  const [open, setOpen] = useState(shouldBeOpen);
-
-  useEffect(() => {
-    if (shouldBeOpen) setOpen(true);
-  }, [shouldBeOpen]);
-
-  if (hasChildren) {
-    return (
-      <li className="docs-nav-item">
-        <button
-          type="button"
-          className="docs-nav-row"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-expanded={open}
-        >
-          <span className="min-w-0 flex-1 truncate text-left">{doc.title}</span>
-          {open ? (
-            <ChevronDown className="h-4 w-4 shrink-0" />
-          ) : (
-            <ChevronRight className="h-4 w-4 shrink-0" />
-          )}
-        </button>
-        {open && (
-          <div className="docs-nav-children">
-            <DocNavList docs={doc.items ?? []} currentSlug={currentSlug} />
-          </div>
-        )}
-      </li>
-    );
-  }
-
-  return (
-    <li className="docs-nav-item">
-      <Link
-        href={`/docs/${doc.slug}`}
-        className={cn("docs-nav-row", isActive && "is-active")}
-        aria-current={isActive ? "page" : undefined}
-      >
-        <span className="min-w-0 flex-1 truncate">{doc.title}</span>
-      </Link>
-    </li>
-  );
-}
-
-function DocNavList({ docs, currentSlug }: { docs: DocItem[]; currentSlug: string }) {
-  return (
-    <ul className="docs-nav-list">
-      {docs.map((doc) => (
-        <DocNavItem key={doc.slug} doc={doc} currentSlug={currentSlug} />
-      ))}
-    </ul>
-  );
-}
-
-export function DocNavigation({
-  docs,
-  currentSlug,
-  className,
-}: {
-  docs: DocItem[];
-  currentSlug: string;
-  className?: string;
-}) {
-  return (
-    <div className={className}>
-      <div className="docs-sidebar-sticky">
-        <nav className="docs-sidebar-nav" aria-label="文档导航">
-          <DocNavList docs={docs} currentSlug={currentSlug} />
-        </nav>
-      </div>
-    </div>
-  );
-}
 
 interface FlatTocItem extends TocItem {
   depth: number;
@@ -389,7 +300,7 @@ function TocTree({ headings }: { headings: TocItem[] }) {
   );
 }
 
-function TocContent({ headings }: { headings: TocItem[] }) {
+export function TocContent({ headings }: { headings: TocItem[] }) {
   const hasHeadings = headings.some((heading) => heading.level > 1);
   if (!hasHeadings) return null;
   return (
@@ -403,7 +314,13 @@ function TocContent({ headings }: { headings: TocItem[] }) {
   );
 }
 
-function TableOfContents({ headings, className }: { headings: TocItem[]; className?: string }) {
+export function TableOfContents({
+  headings,
+  className,
+}: {
+  headings: TocItem[];
+  className?: string;
+}) {
   if (!headings.some((heading) => heading.level > 1)) return null;
   return (
     <div className={className}>
@@ -412,173 +329,6 @@ function TableOfContents({ headings, className }: { headings: TocItem[]; classNa
           <TocContent headings={headings} />
         </nav>
       </div>
-    </div>
-  );
-}
-
-function MobileNavigation({
-  isOpen,
-  onClose,
-  docs,
-  currentSlug,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-  docs: DocItem[];
-  currentSlug: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "fixed inset-0 z-[60] bg-black/25 backdrop-blur-xs transition-opacity duration-200 lg:hidden",
-        isOpen ? "opacity-100" : "pointer-events-none opacity-0",
-      )}
-      aria-hidden={!isOpen}
-      inert={!isOpen}
-      onClick={onClose}
-    >
-      <div
-        className={cn(
-          "reading-portal fixed left-0 top-0 h-full w-64 border-r border-border bg-card shadow-xl transition-transform duration-200",
-          isOpen ? "translate-x-0" : "-translate-x-full",
-        )}
-        onClick={(event) => event.stopPropagation()}
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          className="docs-icon-button absolute right-3 top-3"
-          aria-label="关闭文档导航"
-        >
-          <X className="h-5 w-5" />
-        </button>
-        {isOpen && (
-          <nav className="docs-mobile-nav" aria-label="文档导航">
-            <DocNavList docs={docs} currentSlug={currentSlug} />
-          </nav>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function MobileTOC({
-  isOpen,
-  onClose,
-  headings,
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-  headings: TocItem[];
-}) {
-  return (
-    <div
-      className={cn(
-        "fixed inset-0 z-[60] bg-black/25 backdrop-blur-xs transition-opacity duration-200 lg:hidden",
-        isOpen ? "opacity-100" : "pointer-events-none opacity-0",
-      )}
-      aria-hidden={!isOpen}
-      inert={!isOpen}
-      onClick={onClose}
-    >
-      <div
-        className={cn(
-          "reading-portal docs-mobile-toc fixed right-0 top-0 h-full w-72 overflow-y-auto border-l border-border bg-card px-5 pb-6 pt-16 shadow-xl transition-transform duration-200",
-          isOpen ? "translate-x-0" : "translate-x-full",
-        )}
-        onClick={(event) => event.stopPropagation()}
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          className="docs-icon-button absolute right-3 top-3"
-          aria-label="关闭目录"
-        >
-          <X className="h-5 w-5" />
-        </button>
-        {isOpen && <TocContent headings={headings} />}
-      </div>
-    </div>
-  );
-}
-
-function MobileControls({
-  onToggleSidebar,
-  onToggleTOC,
-  isSidebarOpen,
-  isTocOpen,
-}: {
-  onToggleSidebar: () => void;
-  onToggleTOC: () => void;
-  isSidebarOpen: boolean;
-  isTocOpen: boolean;
-}) {
-  return (
-    <div className="fixed bottom-4 right-4 z-[55] flex flex-col gap-2 lg:hidden">
-      <button
-        type="button"
-        onClick={onToggleTOC}
-        className="docs-mobile-control"
-        aria-label={isTocOpen ? "关闭目录" : "打开目录"}
-      >
-        {isTocOpen ? <X className="h-5 w-5" /> : <List className="h-5 w-5" />}
-      </button>
-      <button
-        type="button"
-        onClick={onToggleSidebar}
-        className="docs-mobile-control"
-        aria-label={isSidebarOpen ? "关闭文档导航" : "打开文档导航"}
-      >
-        {isSidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-      </button>
-    </div>
-  );
-}
-
-export function DocsClient({
-  allDocs,
-  title,
-  currentSlug,
-  contentHtml,
-  headings,
-}: DocsClientProps) {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [isTocOpen, setIsTocOpen] = useState(false);
-
-  return (
-    <div className="reading-docs page-container">
-      <div className="reading-docs-layout">
-        <DocNavigation
-          docs={allDocs}
-          currentSlug={currentSlug}
-          className="docs-sidebar hidden lg:block"
-        />
-        <MobileNavigation
-          isOpen={isSidebarOpen}
-          onClose={() => setIsSidebarOpen(false)}
-          docs={allDocs}
-          currentSlug={currentSlug}
-        />
-
-        <article className="reading-article reading-docs-article min-w-0 flex-1">
-          <h1 className="reading-docs-title font-serif-sc">{title}</h1>
-          <div className="paper-divider my-8" />
-          {contentHtml ? (
-            <BlogClient content={contentHtml} />
-          ) : (
-            <div className="text-sm text-destructive">文档内容为空，请检查文档文件。</div>
-          )}
-        </article>
-
-        <TableOfContents headings={headings} className="docs-toc hidden lg:block" />
-        <MobileTOC isOpen={isTocOpen} onClose={() => setIsTocOpen(false)} headings={headings} />
-      </div>
-      <MobileControls
-        onToggleSidebar={() => setIsSidebarOpen((prev) => !prev)}
-        onToggleTOC={() => setIsTocOpen((prev) => !prev)}
-        isSidebarOpen={isSidebarOpen}
-        isTocOpen={isTocOpen}
-      />
     </div>
   );
 }

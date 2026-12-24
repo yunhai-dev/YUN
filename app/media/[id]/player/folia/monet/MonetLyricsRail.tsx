@@ -3,7 +3,7 @@ import { AnimatePresence, MotionValue } from "framer-motion";
 import { type Theme, type AudioBands, type Line, type SubtitleContentMode } from "../types";
 import { resolveThemeFontWeight } from "../utils/fontStacks";
 import { SECONDARY_TRACK_FONT_WEIGHT_FALLBACK } from "../utils/lyrics/subtitleTrackStyle";
-import { useFontsEpoch } from "../useFontsEpoch";
+import { useFontsEpoch } from "../use-fonts-epoch";
 import { prepareWordColorMatchers } from "../wordColoring";
 import {
   MONET_RAIL_BASE_MAX_HEIGHT_PX,
@@ -24,7 +24,7 @@ import {
   clampScrollSteps,
   getScrollDirection,
 } from "./monetRailLayout";
-import { useMonetRailSize } from "./useMonetRailSize";
+import { useMonetRailSize } from "./use-monet-rail-size";
 import { MonetRailLine } from "./MonetRailLine";
 
 // src/components/visualizer/monet/MonetLyricsRail.tsx

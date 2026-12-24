@@ -47,6 +47,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { ToolbarButton } from "@/components/tools/ToolbarButton";
 import { useAIGenerate } from "@/hooks/use-ai-generate";
 import { Loader } from "@/components/ai-elements/loader";
 import dynamic from "next/dynamic";
@@ -594,35 +595,6 @@ ${selection}
     }
   };
 
-  // 工具栏按钮组件
-  const ToolbarBtn = ({
-    icon: Icon,
-    title,
-    action,
-    active = false,
-  }: {
-    icon: React.ComponentType<{ className?: string }>;
-    title: string;
-    action: () => void;
-    active?: boolean;
-  }) => (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={action}
-          className={`h-8 w-8 p-0 hover:bg-muted ${active ? "bg-muted text-primary" : "text-muted-foreground"}`}
-        >
-          <Icon className="h-4 w-4" />
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent>
-        <p>{title}</p>
-      </TooltipContent>
-    </Tooltip>
-  );
-
   return (
     <TooltipProvider>
       <main className="min-h-screen flex flex-col">
@@ -646,17 +618,20 @@ ${selection}
             <div className="flex flex-wrap items-center p-2 border-b border-input bg-card gap-1">
               {/* 标题组 */}
               <div className="flex items-center gap-0.5 border-r border-input pr-2 mr-1">
-                <ToolbarBtn
+                <ToolbarButton
+                  compact
                   icon={Heading1}
                   title="一级标题"
                   action={() => handleToolbarAction("heading", 1)}
                 />
-                <ToolbarBtn
+                <ToolbarButton
+                  compact
                   icon={Heading2}
                   title="二级标题"
                   action={() => handleToolbarAction("heading", 2)}
                 />
-                <ToolbarBtn
+                <ToolbarButton
+                  compact
                   icon={Heading3}
                   title="三级标题"
                   action={() => handleToolbarAction("heading", 3)}
@@ -671,17 +646,20 @@ ${selection}
                   title="斜体"
                   action={() => handleToolbarAction("italic")}
                 />
-                <ToolbarBtn
+                <ToolbarButton
+                  compact
                   icon={Strikethrough}
                   title="删除线"
                   action={() => handleToolbarAction("strikethrough")}
                 />
-                <ToolbarBtn
+                <ToolbarButton
+                  compact
                   icon={Code}
                   title="行内代码"
                   action={() => handleToolbarAction("code")}
                 />
-                <ToolbarBtn
+                <ToolbarButton
+                  compact
                   icon={Eraser}
                   title="清除格式"
                   action={() => handleToolbarAction("clear")}
@@ -696,12 +674,14 @@ ${selection}
                   title="无序列表"
                   action={() => handleToolbarAction("list")}
                 />
-                <ToolbarBtn
+                <ToolbarButton
+                  compact
                   icon={ListOrdered}
                   title="有序列表"
                   action={() => handleToolbarAction("ordered-list")}
                 />
-                <ToolbarBtn
+                <ToolbarButton
+                  compact
                   icon={CheckSquare}
                   title="任务列表"
                   action={() => handleToolbarAction("task-list")}
@@ -710,12 +690,14 @@ ${selection}
 
               {/* 插入组 */}
               <div className="flex items-center gap-0.5 border-r border-input pr-2 mr-1">
-                <ToolbarBtn
+                <ToolbarButton
+                  compact
                   icon={LinkIcon}
                   title="链接"
                   action={() => handleToolbarAction("link")}
                 />
-                <ToolbarBtn
+                <ToolbarButton
+                  compact
                   icon={ImageIcon}
                   title="图片"
                   action={() => handleToolbarAction("image")}
@@ -731,7 +713,8 @@ ${selection}
 
               {/* AI 生成 */}
               <div className="flex items-center gap-0.5 border-r border-input pr-2 mr-1">
-                <ToolbarBtn
+                <ToolbarButton
+                  compact
                   icon={Sparkles}
                   title="AI 写作"
                   active={aiMode}

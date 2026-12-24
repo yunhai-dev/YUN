@@ -5,7 +5,7 @@ import VisualizerHanabi from "./hanabi/VisualizerHanabi";
 import { DEFAULT_HANABI_TUNING } from "./hanabi/types";
 import { resolveLineIndex } from "./lineIndex";
 import type { Line, LyricRenderScale, Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 
 interface FoliaHanabiProps {
   audioRef: RefObject<HTMLAudioElement | null>;

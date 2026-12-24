@@ -2,12 +2,14 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog-posts";
+import { formatPublishedDateISO, getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog-posts";
 import { markdownToHtml } from "@/lib/markdown";
 import { avatarImage, baseUrl, siteName, storageHost } from "@/lib/site";
+import { buildBreadcrumbList, createPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { CalendarDays, Clock3, Layers, Share2, UserRound } from "lucide-react";
-import BlogClient from "@/components/blog/blog-client";
-import { ReadingProgress } from "@/components/blog/reading-progress";
+import BlogClient from "@/components/blog/BlogClient";
+import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { ResourceCard, type BlogResourceSummary } from "@/components/blog/ResourceCard";
 import { ArticleToc } from "@/components/blog/ArticleToc";
 import { ArticleShareButton } from "@/components/blog/ArticleShareButton";
@@ -27,33 +29,14 @@ export async function generateMetadata({
   if (!post) return { title: "文章未找到", robots: { index: false, follow: false } };
 
   const imageUrl = post.imageUrl || avatarImage;
-  const keywords = post.tags.join(", ");
-  const canonicalUrl = `${baseUrl}/blog/${slug}`;
+  const description = post.excerpt ?? "";
 
-  return {
+  return createPageMetadata({
     title: post.title,
-    description: post.excerpt,
-    keywords,
+    description,
+    path: `/blog/${slug}`,
+    keywords: post.tags.join(", "),
     authors: [{ name: post.author }],
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: "article",
-      publishedTime: formatDateToISO(post.lastEdited),
-      authors: [post.author],
-      images: [imageUrl],
-      url: canonicalUrl,
-      siteName,
-      locale: "zh_CN",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
-      images: [imageUrl],
-      creator: post.author,
-    },
-    alternates: { canonical: canonicalUrl },
     robots: {
       index: true,
       follow: true,
@@ -61,20 +44,16 @@ export async function generateMetadata({
       "max-image-preview": "large",
       "max-video-preview": -1,
     },
-  };
-}
-
-function formatDateToISO(dateStr: string): string | undefined {
-  const match = dateStr.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
-  if (match) {
-    const year = match[1];
-    const month = match[2].padStart(2, "0");
-    const day = match[3].padStart(2, "0");
-    const parsed = new Date(`${year}-${month}-${day}T00:00:00+08:00`);
-    return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
-  }
-  const parsed = new Date(dateStr);
-  return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
+    openGraphTitle: post.title,
+    openGraphType: "article",
+    images: [imageUrl],
+    article: {
+      publishedTime: formatPublishedDateISO(post.lastEdited),
+      authors: [post.author],
+    },
+    twitterTitle: post.title,
+    twitterCreator: post.author,
+  });
 }
 
 export default function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -102,7 +81,7 @@ async function BlogArticle({ params }: { params: Promise<{ slug: string }> }) {
   }
 
   const { content, headings } = await markdownToHtml(post.content, { headingOffset: 1 });
-  const isoDate = formatDateToISO(post.lastEdited);
+  const isoDate = formatPublishedDateISO(post.lastEdited);
   const articleUrl = `${baseUrl}/blog/${slug}`;
 
   const primaryCat = post.category.split(",")[0]?.trim();
@@ -173,27 +152,8 @@ async function BlogArticle({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <>
       <ReadingProgress />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: breadcrumbItems.map((item, index) => ({
-              "@type": "ListItem",
-              position: index + 1,
-              name: item.name,
-              item: item.url.startsWith("http") ? item.url : `${baseUrl}${item.url}`,
-            })),
-          }).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={structuredData} />
+      <JsonLd data={buildBreadcrumbList(breadcrumbItems)} />
 
       <main className="article-detail page-container">
         <header className="article-hero">

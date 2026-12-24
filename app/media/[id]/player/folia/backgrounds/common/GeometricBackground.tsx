@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useSpring, useTransform } from "framer-motion"
 import type { MotionValue } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 import type { AudioBands, Theme } from "../../types";
-import { useLucideIcons } from "../../hooks/useLucideIcons";
+import { useLucideIcons } from "../../hooks/use-lucide-icons";
 import { getLucideIconStatus, resolveLucideIcon } from "../../services/lucideIconResolver";
 import "./GeometricBackground.css";
 

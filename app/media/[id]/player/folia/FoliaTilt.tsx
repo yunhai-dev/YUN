@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 import { resolveLineIndex } from "./lineIndex";
 import VisualizerTilt from "./tilt/VisualizerTilt";
 import { DEFAULT_TILT_TUNING, type Line, type Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 
 interface FoliaTiltProps {
   audioRef: RefObject<HTMLAudioElement | null>;

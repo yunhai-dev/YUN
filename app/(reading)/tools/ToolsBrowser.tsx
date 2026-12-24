@@ -14,7 +14,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { ToolsInstallButton } from "@/components/tools-install-button";
+import { ToolsInstallButton } from "@/components/tools/ToolsInstallButton";
 import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
 
 function ToolRow({ tool }: { tool: Tool }) {

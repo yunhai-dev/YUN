@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { mixColors } from "./colorMix";
+import { mixColors } from "../colorMix";
 
 // Copied from Folia's backgrounds/useBlendedColors.ts without the song-handoff progress input:
 // this port has no style transitions, so colours blend over `durationMs` from the moment they

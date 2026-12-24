@@ -75,7 +75,7 @@ import { createMachiSnowUniforms, setMachiSnowRoofs } from "./engine/snow";
 import { resolveMachiSceneId } from "./machiTuning";
 import { MACHI_SCENES } from "./scenes";
 import type { MachiScene, MachiSceneContent, MachiSceneContext } from "./scenes/types";
-import { useVisualizerSettingsStore } from "../stores/useVisualizerSettingsStore";
+import { useVisualizerSettingsStore } from "../stores/use-visualizer-settings-store";
 import type { MachiCameraView, MachiQuality, MachiSceneId, MachiTuning } from "./types";
 
 // src/components/visualizer/machi/createMachiRuntime.ts

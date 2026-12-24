@@ -9,7 +9,7 @@ import { getBeatEffectStrength, isBeatFxReady } from "../services/beatFx/beatFxL
 import { BEAT_EFFECT_IDS } from "../services/beatFx/beatEffects";
 import { createPaperShaderReleaseRef, PAPER_SHADER_CONTEXT_ATTRIBUTES } from "./paperShaderContext";
 import { updatePaperShaderUniforms } from "./paperShaderUniforms";
-import { useBlendedColors } from "./useBlendedColors";
+import { useBlendedColors } from "./use-blended-colors";
 import {
   DEFAULT_LATENT_BACKGROUND_TUNING,
   type LatentBackgroundColorSource,

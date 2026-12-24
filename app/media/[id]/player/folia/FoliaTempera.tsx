@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { resolveLineIndex } from "./lineIndex";
 import VisualizerTempera from "./tempera/VisualizerTempera";
 import { DEFAULT_TEMPERA_TUNING, type Line, type LyricRenderScale, type Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 
 interface FoliaTemperaProps {
   audioRef: RefObject<HTMLAudioElement | null>;

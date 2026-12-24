@@ -28,7 +28,7 @@ import { resolveFumePassedFadeDuration } from "./fumeTextStyle";
 import { buildArticleLayout, buildLayoutCacheKey, runLayoutInSlices } from "./fumeArticleLayout";
 import { resolveArticleOverviewCamera } from "./fumeCamera";
 import type { FumeStageDriver, FumeStageScene } from "./fumeStage";
-import { useFumeCanvasStage } from "./useFumeCanvasStage";
+import { useFumeCanvasStage } from "./use-fume-canvas-stage";
 
 // This mode is basically "turn the whole lyric into an article, then move a camera through it".
 // So the pipeline is much bigger than the others: prebuild the article layout, split it into blocks/render lines/graphemes,

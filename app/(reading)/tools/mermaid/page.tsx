@@ -3,9 +3,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import type { Mermaid } from "mermaid";
-import { Expand } from "@/components/icon/expand";
-import { Collapse } from "@/components/icon/collapse";
-import { Reset } from "@/components/icon/reset";
+import { Expand } from "@/components/icon/Expand";
+import { Collapse } from "@/components/icon/Collapse";
+import { Reset } from "@/components/icon/Reset";
 import { useFullscreen } from "@/hooks/use-fullscreen";
 import { useAIGenerate } from "@/hooks/use-ai-generate";
 import { Loader } from "@/components/ai-elements/loader";

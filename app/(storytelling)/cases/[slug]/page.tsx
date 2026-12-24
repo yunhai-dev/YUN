@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { baseUrl, siteName } from "@/lib/site";
+import { createPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { NOOMO_CASES, NOOMO_CASE_SLUGS } from "@/components/noomo/cases/cases-data";
 import { NoomoCaseView } from "@/components/noomo/cases/NoomoCaseView";
 
@@ -27,24 +29,17 @@ export async function generateMetadata({
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 180);
-  const url = `${baseUrl}/cases/${slug}`;
-
-  return {
+  return createPageMetadata({
     title: `${title} 项目案例`,
     description,
+    path: `/cases/${slug}`,
     keywords: data.hero.tags.map((tag) => tag.replace(/<[^>]*>/g, "").trim()),
-    alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      title: `${title} 项目案例 | ${siteName}`,
-      description,
-      url,
-      siteName,
-      locale: "zh_CN",
-      images: [{ url: data.image, alt: `${title} 项目` }],
-    },
-    twitter: { card: "summary_large_image", title, description, images: [data.image] },
-  };
+    openGraphTitle: `${title} 项目案例 | ${siteName}`,
+    openGraphType: "article",
+    images: [{ url: data.image, alt: `${title} 项目` }],
+    twitterTitle: title,
+    twitterImages: [data.image],
+  });
 }
 
 export default function CaseDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -81,12 +76,7 @@ async function CaseContent({ params }: { params: Promise<{ slug: string }> }) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={structuredData} />
       <NoomoCaseView data={data} />
     </>
   );

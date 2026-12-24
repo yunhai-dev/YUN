@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Theme } from "../../types";
-import { colorWithAlpha } from "../colorMix";
+import { colorWithAlpha } from "../../colorMix";
 import {
   getMonetBackgroundCacheKey,
   wantMonetBackgroundUrl,

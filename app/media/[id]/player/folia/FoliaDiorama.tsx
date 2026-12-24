@@ -15,7 +15,7 @@ import {
 } from "./diorama/dioramaSequencer";
 import { resolveLineIndex } from "./lineIndex";
 import { DEFAULT_DIORAMA_TUNING, type Line, type LyricRenderScale, type Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 
 interface FoliaDioramaProps {
   audioRef: RefObject<HTMLAudioElement | null>;

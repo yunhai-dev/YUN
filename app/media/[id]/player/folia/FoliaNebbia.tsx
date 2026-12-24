@@ -5,7 +5,7 @@ import VisualizerNebbia from "./nebbia/VisualizerNebbia";
 import { resolveLineIndex } from "./lineIndex";
 import { DEFAULT_NEBBIA_TUNING } from "./nebbia/types";
 import type { Line, LyricRenderScale, Theme } from "./types";
-import { useAudioSignals } from "./useAudioSignals";
+import { useAudioSignals } from "./use-audio-signals";
 
 interface FoliaNebbiaProps {
   audioRef: RefObject<HTMLAudioElement | null>;

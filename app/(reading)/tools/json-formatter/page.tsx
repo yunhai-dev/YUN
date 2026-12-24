@@ -36,7 +36,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { ToolbarButton } from "@/components/tools/ToolbarButton";
 import { SUPPORTED_LANGUAGES, jsonToCode, SupportedLanguage } from "@/lib/json-to-code";
 
 // 注册语言
@@ -352,37 +353,6 @@ const JsonFormatterPage = () => {
     return () => clearTimeout(timer);
   }, [inputJson]);
 
-  const ToolbarBtn = ({
-    icon: Icon,
-    title,
-    action,
-    active = false,
-    label,
-  }: {
-    icon: React.ComponentType<{ className?: string }>;
-    title: string;
-    action: () => void;
-    active?: boolean;
-    label?: string;
-  }) => (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={action}
-          className={`h-8 px-2 gap-1.5 hover:bg-muted ${active ? "bg-muted text-primary" : "text-muted-foreground"}`}
-        >
-          <Icon className="h-4 w-4" />
-          {label && <span className="text-xs">{label}</span>}
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent>
-        <p>{title}</p>
-      </TooltipContent>
-    </Tooltip>
-  );
-
   return (
     <TooltipProvider>
       <main className="min-h-screen flex flex-col">
@@ -489,10 +459,10 @@ const JsonFormatterPage = () => {
               <div className="flex-1"></div>
 
               <div className="flex items-center gap-1">
-                <ToolbarBtn icon={Copy} title="复制内容" action={handleCopy} />
-                <ToolbarBtn icon={Download} title="下载 JSON" action={handleDownload} />
-                <ToolbarBtn icon={Eraser} title="清空" action={handleClear} />
-                <ToolbarBtn
+                <ToolbarButton icon={Copy} title="复制内容" action={handleCopy} />
+                <ToolbarButton icon={Download} title="下载 JSON" action={handleDownload} />
+                <ToolbarButton icon={Eraser} title="清空" action={handleClear} />
+                <ToolbarButton
                   icon={isFullscreen ? Minimize : Maximize}
                   title={isFullscreen ? "退出全屏" : "全屏"}
                   action={toggleFullscreen}

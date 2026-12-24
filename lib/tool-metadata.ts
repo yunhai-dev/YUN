@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getAllTools } from "@/data/tools";
-import { avatarImage, baseUrl, siteName } from "@/lib/site";
+import { createPageMetadata } from "@/lib/seo";
+import { siteName } from "@/lib/site";
 
 export const localToolSlugs = [
   "code-to-card",
@@ -54,29 +55,11 @@ export function getLocalToolMetadata(slug: LocalToolSlug): Metadata {
     throw new Error(`Missing local tool copy for ${slug}`);
   }
 
-  const url = `${baseUrl}${copy.href}`;
-  const socialTitle = `${copy.name} | ${siteName}`;
-
-  return {
+  return createPageMetadata({
     title: copy.name,
     description: copy.description,
-    alternates: {
-      canonical: url,
-    },
-    openGraph: {
-      title: socialTitle,
-      description: copy.description,
-      url,
-      siteName,
-      locale: "zh_CN",
-      type: "website",
-      images: [avatarImage],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: socialTitle,
-      description: copy.description,
-      images: [avatarImage],
-    },
-  };
+    path: copy.href,
+    openGraphTitle: `${copy.name} | ${siteName}`,
+    twitterTitle: `${copy.name} | ${siteName}`,
+  });
 }

@@ -5,9 +5,11 @@ import { notFound } from "next/navigation";
 import matter from "gray-matter";
 import { markdownToHtml } from "@/lib/markdown";
 import { avatarImage, baseUrl, siteName } from "@/lib/site";
+import { buildBreadcrumbList, createPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { docsNavigation, docsSlugs } from "@/data/docs-structure";
-import { DocsClient } from "@/components/docs-client";
-import { ReadingProgress } from "@/components/blog/reading-progress";
+import { DocsClient } from "@/components/docs/DocsClient";
+import { ReadingProgress } from "@/components/blog/ReadingProgress";
 
 const getDocBySlug = cache(async (slug: string) => {
   const file = Object.hasOwn(docFiles, slug) ? docFiles[slug] : undefined;
@@ -44,30 +46,20 @@ export async function generateMetadata({
     };
   }
 
-  const url = `${baseUrl}/docs/${slug}`;
   const description = doc.description || `${doc.title} 的详细文档、教程与使用说明。`;
 
-  return {
+  return createPageMetadata({
     title: doc.title,
     description,
+    path: `/docs/${slug}`,
     keywords: doc.keywords?.length ? doc.keywords : [doc.title, "YunHai", "文档", "教程"],
-    openGraph: {
-      title: `${doc.title} | ${siteName}`,
-      description,
-      type: "article",
-      url,
-      images: [{ url: avatarImage, width: 1200, height: 630, alt: doc.title }],
-      siteName,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${doc.title} | ${siteName}`,
-      description,
-      images: [avatarImage],
-    },
-    alternates: { canonical: url },
     robots: { index: true, follow: true },
-  };
+    openGraphTitle: `${doc.title} | ${siteName}`,
+    openGraphType: "article",
+    images: [{ url: avatarImage, width: 1200, height: 630, alt: doc.title }],
+    twitterTitle: `${doc.title} | ${siteName}`,
+    twitterImages: [avatarImage],
+  });
 }
 
 function DocsFallback() {
@@ -122,27 +114,8 @@ async function DocContent({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <>
       <ReadingProgress />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: breadcrumbItems.map((item, index) => ({
-              "@type": "ListItem",
-              position: index + 1,
-              name: item.name,
-              item: item.url.startsWith("http") ? item.url : `${baseUrl}${item.url}`,
-            })),
-          }).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={structuredData} />
+      <JsonLd data={buildBreadcrumbList(breadcrumbItems)} />
       <DocsClient
         allDocs={docsNavigation}
         title={doc.title}

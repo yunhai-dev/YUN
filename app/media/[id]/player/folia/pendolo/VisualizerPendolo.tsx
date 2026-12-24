@@ -9,7 +9,7 @@ import {
   resolveLyricRenderQuality,
 } from "../utils/lyricRenderQuality";
 import { colorWithAlpha } from "../colorMix";
-import { useLucideIcons } from "../hooks/useLucideIcons";
+import { useLucideIcons } from "../hooks/use-lucide-icons";
 import { resolveLucideIcon } from "../services/lucideIconResolver";
 import PendoloClockworkCanvas from "./PendoloClockworkCanvas";
 import {
@@ -41,8 +41,8 @@ import {
 import { resolvePendoloPointWave } from "./pendoloBeatFx";
 import { resolvePendoloFallbackAnchorIndex } from "./pendoloTimeline";
 import PendoloRotatingLine, { type PendoloStandUp } from "./PendoloRotatingLine";
-import { resolvePendoloWaveReach, usePendoloBeatFx } from "./usePendoloBeatFx";
-import { useVisualizerSettingsStore } from "../stores/useVisualizerSettingsStore";
+import { resolvePendoloWaveReach, usePendoloBeatFx } from "./use-pendolo-beat-fx";
+import { useVisualizerSettingsStore } from "../stores/use-visualizer-settings-store";
 import { smartBeatActive } from "../services/beatFx/beatEffects";
 
 const PENDOLO_SCROLL_IDLE_RESET_MS = 2500;

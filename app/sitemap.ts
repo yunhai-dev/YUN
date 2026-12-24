@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllBlogPosts } from "@/lib/blog-posts";
+import { getAllBlogPosts, parsePublishedDate } from "@/lib/blog-posts";
 import { getBlogArchivePageCount } from "@/lib/blog-pagination";
 import { getAllMediaItems } from "@/data/media";
 import { getAllTools } from "@/data/tools";
@@ -12,17 +12,6 @@ import type { DocItem } from "@/types/docs";
 export const dynamic = "force-static";
 
 const siteUrl = baseUrl.replace(/\/+$/, "");
-
-function parsePublishedDate(value: string | undefined): Date | null {
-  if (!value) return null;
-  const trimmed = value.trim().replace(/^["']|["']$/g, "");
-  const match = trimmed.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日$/);
-  const iso = match
-    ? `${match[1]}-${match[2].padStart(2, "0")}-${match[3].padStart(2, "0")}T00:00:00+08:00`
-    : trimmed;
-  const date = new Date(iso);
-  return Number.isNaN(date.getTime()) ? null : date;
-}
 
 function normalizePath(pathname: string): string {
   const [withoutHash] = pathname.split("#");

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as twgl from "twgl.js";
 import type { Theme } from "../../types";
-import { parseColorChannels } from "./colorChannels";
-import { useBlendedColors } from "../useBlendedColors";
+import { parseColorChannels } from "../../colorMix";
+import { useBlendedColors } from "../use-blended-colors";
 
 // src/components/visualizer/backgrounds/sora/SoraBackground.tsx
 // SoraBackground component is a shader-based space starfield background.

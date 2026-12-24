@@ -12,7 +12,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { RotateCcw } from "lucide-react";
-import { useElementWidth } from "../useElementWidth";
+import { useElementWidth } from "../use-element-width";
 import {
   DEFAULT_LYRIC_RENDER_QUALITY,
   resolveLyricRenderQuality,

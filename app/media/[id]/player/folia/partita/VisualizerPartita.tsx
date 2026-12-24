@@ -16,7 +16,7 @@ import {
   resolvePartitaTuning,
 } from "./partitaLayout";
 import { PartitaChunk } from "./PartitaChunk";
-import { OVERLAP_FIT_LINE_ATTRIBUTE, useOverlapFit } from "../useOverlapFit";
+import { OVERLAP_FIT_LINE_ATTRIBUTE, useOverlapFit } from "../use-overlap-fit";
 import { measureGlowWordWidth } from "../glowWordOverlap";
 import { resolveThemeFontStack, resolveThemeFontWeight } from "../utils/fontStacks";
 import { resolveLyricTextDirection } from "../utils/lyrics/textDirection";

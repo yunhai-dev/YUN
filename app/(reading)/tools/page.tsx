@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { getAllTools } from "@/data/tools";
-import { avatarImage, baseUrl, siteName } from "@/lib/site";
+import { baseUrl, siteName } from "@/lib/site";
+import { createPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import ToolsBrowser from "./ToolsBrowser";
 
 const pageUrl = `${baseUrl}/tools`;
@@ -8,22 +10,14 @@ const title = `在线工具箱 - 开发者实用工具 | ${siteName}`;
 const description =
   "精选开发者在线工具，包含 JSON 格式化、Markdown 编辑、文本对比、URL 编码、P2P 传输等功能。";
 
-export const metadata: Metadata = {
-  title: "在线工具箱 - 开发者实用工具",
+export const metadata: Metadata = createPageMetadata({
+  title,
   description,
+  path: "/tools",
   keywords: ["在线工具", "JSON 格式化", "Markdown 编辑器", "文本对比", "开发工具"],
-  alternates: { canonical: pageUrl },
-  openGraph: {
-    type: "website",
-    title,
-    description,
-    url: pageUrl,
-    siteName,
-    locale: "zh_CN",
-    images: [avatarImage],
-  },
-  twitter: { card: "summary_large_image", title, description, images: [avatarImage] },
-};
+  openGraphTitle: title,
+  twitterTitle: title,
+});
 
 export default function ToolsPage() {
   const tools = getAllTools();
@@ -46,12 +40,7 @@ export default function ToolsPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={structuredData} />
       <ToolsBrowser />
     </>
   );

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { createRoot, type Root } from "react-dom/client";
-import TerminalPlayer, { TerminalCommand } from "@/components/blog/terminal-player";
+import TerminalPlayer, { TerminalCommand } from "@/components/blog/TerminalPlayer";
 
 export interface TerminalPlayerComponentProps {
   commands: TerminalCommand[];
