@@ -554,7 +554,6 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollStart2: e(1),
       scrollEnd2: e(1) + 150 / n,
       text: `<p class='lg:text-sans-50 xs:text-sans-30 text-center'>
-        <span class="text-icon-bird ic mb-20 inline-block"></span>
         <span class="text-line from-scale half ic lg:!w-300 xs:!w-200 xs:-translate-y-5 lg:-translate-y-0 xs:translate-x-1/2 lg:translate-x-1/3"></span>
         很多事情的开始<br>
         <span class="text-line from-scale ic translate-x-[10%] xs:!hidden lg:!block -translate-y-[200%] xs:!w-350 lg:!w-500"></span>
@@ -590,7 +589,6 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollStart2: e(5),
       scrollEnd2: e(5) + 100 / n,
       text: `<p class='lg:text-sans-50 xs:text-sans-30 text-center'>
-        <span class="text-icon-bird-2 rotate-180 ic mb-20 inline-block"></span>
         <span class="text-line from-scale half ic xs:!w-250 lg:!w-320 xs:translate-x-[-10%] lg:translate-x-[15%]"></span>
         看着零散的 <i class="lg:text-serif-50 xs:text-serif-30 xs:-translate-x-2 xs:-translate-y-1 lg:translate-x-0 lg:translate-y-0">脚本</i> 慢慢长成系统<br>
         <span class="text-line from-scale ic half xs:translate-x-[10%] lg:translate-x-[10%] translate-y-4 xs:!w-200 lg:!w-400"></span>
@@ -644,7 +642,6 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollStart2: e(10) + 50,
       scrollEnd2: e(10) + 170,
       text: `<p class='xs:text-sans-38 lg:text-sans-50 text-center'>
-        <span class="text-icon-flower-white ic mb-26 !mx-auto !block"></span>
         好用的 <i class="xs:text-serif-38 lg:text-serif-50">工具</i><br>
         <span class="text-line xs:!hidden lg:!block from-scale -translate-y-4 dark ic !w-280"></span>
         <span class="relative z-2">从不炫耀复杂度</span><br>
@@ -705,7 +702,6 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollEnd2: e(11) + 420 - (winHeight < 850 ? 40 : 0),
       toTop: 110,
       text: `<p class='xs:text-sans-18 lg:text-sans-26 text-center'>
-        <span class="text-icon-feather-white ic xs:mb-20 lg:mb-56 !block mx-auto"></span>
         <span class="inline-block xs:mb-8 lg:mb-0">在终端与界面之间，</span><br>
         <span class="xs:text-sans-38 lg:text-sans-66">我最在意的 <i class="xs:text-serif-38 lg:text-serif-66">四件事</i></span><br>
       </p>`,
