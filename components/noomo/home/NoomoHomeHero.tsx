@@ -15,7 +15,7 @@ export const NoomoScrollToExploreHint: React.FC<{ visible: boolean }> = ({ visib
       }`}
     >
       <span className="text-sans-14 lg:text-sans-18 text-brand-black/70">
-        Scroll to explore · 向下滚动
+        Scroll to explore　向下滚动
       </span>
       <span className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-5 w-full text-line half" />
     </div>
@@ -169,7 +169,7 @@ export const NoomoHomeHero: React.FC<{ onStartByClick?: () => void }> = ({ onSta
           >
             <div className="backdrop-blur-sm border-white/41 border-1 bg-white/11 w-full h-full rounded-full px-11 flex items-center justify-between">
               <img alt="star" src="/noomo/images/svg/buttonStar.svg" />
-              <span className="text-sans-18 text-brand-blue-500">Tap to explore · 轻触开启</span>
+              <span className="text-sans-18 text-brand-blue-500">Tap to explore　轻触开启</span>
               <img alt="star" src="/noomo/images/svg/buttonStar.svg" />
             </div>
           </div>

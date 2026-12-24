@@ -568,11 +568,11 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollStart2: e(2) + 70 / n,
       scrollEnd2: e(2) + 200 / n,
       text: `<p class='lg:text-sans-50 xs:text-sans-30 text-right'>
-        <span class="inline-block xs:mr-20 lg:mr-110 relative z-2">有一步总要手动做。</span><br>
+        <span class="inline-block xs:mr-20 lg:mr-110 relative z-2">有一步总要手动做</span><br>
         <span class="text-line from-scale xs:!hidden lg:!block ic half !w-300 xs:translate-x-[110%] lg:translate-x-4/5"></span>
-        <span class="inline-block xs:mr-25 lg:mr-115 relative z-2">有一天嫌麻烦，</span><br>
+        <span class="inline-block xs:mr-25 lg:mr-115 relative z-2">有一天嫌麻烦</span><br>
         <span class="text-line from-scale xs:!hidden lg:!block ic half !w-400 translate-x-4/6"></span>
-        <span class="inline-block xs:mr-20 lg:mr-166">就顺手写了<i class="lg:text-serif-50 xs:text-serif-30">几行</i>。</span><br>
+        <span class="inline-block xs:mr-20 lg:mr-166">就顺手写了<i class="lg:text-serif-50 xs:text-serif-30">几行</i></span><br>
         <span class="text-line from-scale ic half xs:-translate-y-[0%] lg:-translate-y-[200%] xs:!w-300 lg:!w-600 xs:translate-x-[5%] lg:-translate-x-1/3"></span>
       </p>`,
     },
@@ -638,12 +638,12 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollStart2: e(10) + 50,
       scrollEnd2: e(10) + 170,
       text: `<p class='xs:text-sans-38 lg:text-sans-50 text-center'>
-        工具用顺手了，<br>
+        工具用顺手了<br>
         <span class="text-line xs:!hidden lg:!block from-scale -translate-y-4 dark ic !w-280"></span>
-        <span class="relative z-2">有时会忘记它在那里。</span><br>
-        <span class="relative z-2 mt-5 inline-block">只记得以前这一步，</span><br>
+        <span class="relative z-2">有时会忘记它在那里</span><br>
+        <span class="relative z-2 mt-5 inline-block">只记得以前这一步</span><br>
         <span class="text-line xs:!hidden lg:!block from-scale dark -translate-y-4 ic !w-300 translate-x-[1%]"></span>
-        <span class="relative z-2">总要<i class="xs:text-serif-38 lg:text-serif-50">停一下</i>。</span><br>
+        <span class="relative z-2">总要<i class="xs:text-serif-38 lg:text-serif-50">停一下</i></span><br>
         <span class="text-line from-scale dark ic !w-300 lg:-translate-y-2 xs:translate-x-[2%] lg:translate-x-[7%]"></span>
       </p>`,
     },
@@ -653,7 +653,7 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollEnd: e(17) - 90 + (isMobile ? -100 : 0),
       scrollStart2: e(17) - 10 + (isMobile ? -20 : 0),
       scrollEnd2: e(17) + 60 + (isMobile ? -20 : 0),
-      text: `<p class='xs:text-sans-18 lg:text-sans-26 text-center'>最初只是为了解决 <br>自己手边的一个小麻烦。</p>`,
+      text: `<p class='xs:text-sans-18 lg:text-sans-26 text-center'>最初只是为了解决<br>自己手边的一个小麻烦</p>`,
     },
     {
       className: "xs:bottom-1/8 lg:bottom-1/6 left-1/2 -translate-x-1/2",
@@ -675,9 +675,9 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollStart2: e(17) + 300,
       scrollEnd2: e(17) + 400,
       text: `<p class='xs:text-sans-38 lg:text-sans-66 text-center xs:w-[100vw] lg:w-auto xs:px-0 lg:px-0'>
-        <span>技术应当服务于人，</span><br>
+        <span>技术应当服务于人</span><br>
         <span class="text-line xs:!hidden lg:!block -translate-y-6 from-scale dark ic !w-700 -translate-x-[8%]"></span>
-        <span>而不是</span>&nbsp;<span class="xs:block lg:inline"><i class="xs:text-serif-38 lg:text-serif-66">让生活更复杂</i>。</span>
+        <span>而不是</span>&nbsp;<span class="xs:block lg:inline"><i class="xs:text-serif-38 lg:text-serif-66">让生活更复杂</i></span>
         <span class="text-line lg:-translate-y-6 from-scale dark ic xs:!w-250 lg:!w-600 xs:translate-x-[25%] md:translate-x-[90%] lg:-translate-x-[5%]"></span>
       </p>`,
     },
@@ -693,7 +693,7 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollEnd2: e(11) + 420 - (winHeight < 850 ? 40 : 0),
       toTop: 110,
       text: `<p class='xs:text-sans-18 lg:text-sans-26 text-center'>
-        <span class="inline-block xs:mb-8 lg:mb-0">在终端与界面之间，</span><br>
+        <span class="inline-block xs:mb-8 lg:mb-0">在终端与界面之间</span><br>
         <span class="xs:text-sans-38 lg:text-sans-66">我最在意的 <i class="xs:text-serif-38 lg:text-serif-66">四件事</i></span><br>
       </p>`,
     },
@@ -705,12 +705,12 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollEnd2: e(11) + 360,
       toTop: 120,
       text: `<p class='xs:text-sans-18 lg:text-sans-26 text-left'>
-        <span class="xs:text-sans-26 lg:text-sans-38">AI 与全栈 · <i class="xs:text-serif-26 lg:text-serif-38">落地生产</i></span><br>
+        <span class="xs:text-sans-26 lg:text-sans-38">AI 与全栈 <i class="xs:text-serif-26 lg:text-serif-38">落地生产</i></span><br>
         <span class="text-line from-scale dark xs:my-10 lg:my-20 ic !w-600 -translate-x-[30%]"></span>
-        <span class="lg:lines-text-gradient">代码不是写给架构图看的。</span><br>
-        <span class="lg:lines-text-gradient">无论是 FastAPI 后端服务，</span><br>
-        <span class="lg:lines-text-gradient">还是多模型 Agent 与 RAG 编排，</span><br>
-        <span class="lg:lines-text-gradient">最终都要稳稳地跑在真实场景里。</span><br>
+        <span class="lg:lines-text-gradient">代码不是写给架构图看的</span><br>
+        <span class="lg:lines-text-gradient">无论是 FastAPI 后端服务</span><br>
+        <span class="lg:lines-text-gradient">还是多模型 Agent 与 RAG 编排</span><br>
+        <span class="lg:lines-text-gradient">最终都要稳稳地跑在真实场景里</span><br>
       </p>`,
     },
     {
@@ -723,9 +723,9 @@ export const NoomoAnimatedTexts: React.FC = () => {
       text: `<p class='xs:text-sans-18 lg:text-sans-26 text-right'>
         <span class="xs:text-sans-26 lg:text-sans-38">图像标注</span><br>
         <span class="text-line from-scale dark xs:my-10 lg:my-20 ic !w-500 -translate-x-[5%]"></span>
-        <span class="lg:lines-text-gradient-left">一张图标完，</span><br>
-        <span class="lg:lines-text-gradient-left">还有下一张。</span><br>
-        <span class="lg:lines-text-gradient-left">做得多了，就知道哪一步最想省掉。</span><br>
+        <span class="lg:lines-text-gradient-left">一张图标完</span><br>
+        <span class="lg:lines-text-gradient-left">还有下一张</span><br>
+        <span class="lg:lines-text-gradient-left">做得多了<br>就知道哪一步最想省掉</span><br>
       </p>`,
     },
     {
@@ -736,12 +736,12 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollEnd2: e(11) + 490 + 10,
       toTop: 120,
       text: `<p class='xs:text-sans-18 lg:text-sans-26 text-left'>
-        <span class="xs:text-sans-26 lg:text-sans-38">逆向与数据 · <i class="xs:text-serif-26 lg:text-serif-38">直面复杂</i></span><br>
+        <span class="xs:text-sans-26 lg:text-sans-38">逆向与数据 <i class="xs:text-serif-26 lg:text-serif-38">直面复杂</i></span><br>
         <span class="text-line from-scale dark xs:my-10 lg:my-20 ic !w-550 -translate-x-[30%]"></span>
-        <span class="lg:lines-text-gradient">遇到黑盒，就去拆开它。</span><br>
-        <span class="lg:lines-text-gradient">从加密协议解析到异步高速下载，</span><br>
-        <span class="lg:lines-text-gradient">在杂乱的网页与数据流里，</span><br>
-        <span class="lg:lines-text-gradient">理出一条清晰可靠的通道。</span><br>
+        <span class="lg:lines-text-gradient">遇到黑盒就去拆开它</span><br>
+        <span class="lg:lines-text-gradient">从加密协议解析到异步高速下载</span><br>
+        <span class="lg:lines-text-gradient">在杂乱的网页与数据流里</span><br>
+        <span class="lg:lines-text-gradient">理出一条清晰可靠的通道</span><br>
       </p>`,
     },
     {
@@ -752,12 +752,12 @@ export const NoomoAnimatedTexts: React.FC = () => {
       scrollEnd2: e(11) + 560 + 10,
       toTop: 120,
       text: `<p class='xs:text-sans-18 lg:text-sans-26 text-right'>
-        <span class="xs:text-sans-26 lg:text-sans-38">开源与笔记 · <i class="xs:text-serif-26 lg:text-serif-38">留给后来人</i></span><br>
+        <span class="xs:text-sans-26 lg:text-sans-38">开源与笔记 <i class="xs:text-serif-26 lg:text-serif-38">留给后来人</i></span><br>
         <span class="text-line from-scale dark xs:my-10 lg:my-20 ic !w-600 -translate-x-[15%]"></span>
-        <span class="lg:lines-text-gradient-left">写给自己，也分享给社区。</span><br>
-        <span class="lg:lines-text-gradient-left">把踩过的坑整理成博客文章，</span><br>
-        <span class="whitespace-nowrap lg:lines-text-gradient-left">把顺手的工具放到 GitHub 上，</span><br>
-        <span class="lg:lines-text-gradient-left">让后来的人少走一点弯路。</span>
+        <span class="lg:lines-text-gradient-left">写给自己也分享给社区</span><br>
+        <span class="lg:lines-text-gradient-left">把踩过的坑整理成博客文章</span><br>
+        <span class="whitespace-nowrap lg:lines-text-gradient-left">把顺手的工具放到 GitHub 上</span><br>
+        <span class="lg:lines-text-gradient-left">让后来的人少走一点弯路</span>
       </p>`,
     },
     {
