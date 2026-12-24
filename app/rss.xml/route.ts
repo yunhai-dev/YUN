@@ -1,8 +1,9 @@
-import { cacheLife } from "next/cache";
 import { getAllBlogPosts } from "@/lib/blog-posts";
 import { markdownToHtml } from "@/lib/markdown";
 import { baseUrl, siteName } from "@/lib/site";
 import type { BlogPost } from "@/types/blog";
+
+export const dynamic = "force-static";
 
 const siteUrl = baseUrl.replace(/\/+$/, "");
 const feedUrl = `${siteUrl}/rss.xml`;
@@ -62,9 +63,6 @@ async function renderItem(post: BlogPost): Promise<string> {
 }
 
 async function buildFeed(): Promise<string> {
-  "use cache";
-  cacheLife("hours");
-
   const posts = (await getAllBlogPosts()).slice(0, MAX_ITEMS);
   const items = await Promise.all(posts.map(renderItem));
   const latest = posts

@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { cacheLife } from "next/cache";
 import { getAllBlogPosts } from "@/lib/blog-posts";
 import { getBlogArchivePageCount } from "@/lib/blog-pagination";
 import { getAllMediaItems } from "@/data/media";
@@ -9,6 +8,8 @@ import { NOOMO_CASE_SLUGS } from "@/components/noomo/cases/cases-data";
 import { localToolSlugs } from "@/lib/tool-metadata";
 import { baseUrl } from "@/lib/site";
 import type { DocItem } from "@/types/docs";
+
+export const dynamic = "force-static";
 
 const siteUrl = baseUrl.replace(/\/+$/, "");
 
@@ -42,9 +43,6 @@ function collectDocMtimes(items: DocItem[], mtimes: Map<string, number>) {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  "use cache";
-  cacheLife("max");
-
   const entries = new Map<string, MetadataRoute.Sitemap[number]>();
   const add = (pathname: string, lastModified?: string) => {
     const normalized = normalizePath(pathname);

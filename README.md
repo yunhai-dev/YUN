@@ -11,6 +11,10 @@ Visit `/about` from the site menu to meet YunHai and read about his work and Yun
 - `/robots.txt` points to `/sitemap.xml`, which lists the site's canonical pages. Subscribe to recent blog posts at `/rss.xml`.
 - The installable tools app opens at `/tools` and includes the individual tool pages.
 
+## Cloudflare Workers
+
+The site uses standard Next.js prerendering on Workers. Keep Cache Components disabled with OpenNext because the Workers timer implementation can cause requests to hang. RSS and the sitemap are regenerated on each build from the repository content.
+
 ## Getting Started
 
 First, run the development server:
