@@ -17,10 +17,11 @@ const MONTH_FORMAT = new Intl.DateTimeFormat("zh-CN", {
 const CalendarTable = styled.table`
   width: 100%;
   table-layout: fixed;
+  border-collapse: separate;
   border-spacing: 4px;
 
   th {
-    height: 2rem;
+    height: 1.75rem;
     color: var(--muted-foreground);
     font-size: 0.75rem;
     font-weight: 500;
@@ -36,13 +37,9 @@ const CalendarTable = styled.table`
 
   td > :is(a, span) {
     display: grid;
-    min-height: clamp(2.4rem, 7vw, 4.125rem);
+    min-height: 2.25rem;
     place-items: center;
     border-radius: 0.625rem;
-  }
-
-  td > span {
-    background: var(--muted);
   }
 
   td > a {
@@ -62,7 +59,7 @@ const CalendarTable = styled.table`
     z-index: 2;
     bottom: 100%;
     left: 50%;
-    width: min(17rem, 54vw);
+    width: min(12rem, 52vw);
     transform: translateX(-50%);
     border: 1px solid var(--border);
     border-radius: 0.75rem;
@@ -124,17 +121,20 @@ export function DailyCalendar({ issues }: { issues: Issue[] }) {
   const weekCount = Math.ceil((startOffset + daysInMonth) / WEEKDAYS.length);
 
   return (
-    <section aria-labelledby="daily-history" className="mt-12">
-      <h2 id="daily-history" className="mb-4 font-serif-sc text-2xl font-semibold">
+    <section
+      aria-labelledby="daily-history"
+      className="min-w-0 rounded-2xl border border-border bg-card p-4 shadow-sm xl:p-6"
+    >
+      <h2 id="daily-history" className="mb-4 font-serif-sc text-xl font-semibold">
         往期早报
       </h2>
-      <div className="rounded-2xl border border-border bg-card p-2 shadow-sm sm:p-5">
-        <div className="mb-3 flex items-center justify-between gap-2 px-1">
+      <div>
+        <div className="mb-2 flex items-center justify-between gap-2 px-1">
           <select
             aria-label="归档月份"
             value={monthIndex}
             onChange={(event) => setMonthIndex(Number(event.target.value))}
-            className="min-h-11 max-w-full rounded-lg border border-border bg-card px-2 text-sm font-semibold"
+            className="min-h-9 min-w-0 rounded-lg border border-border bg-card px-2 text-sm font-medium"
           >
             {months.map(([value], index) => (
               <option key={value} value={index}>
@@ -148,7 +148,7 @@ export function DailyCalendar({ issues }: { issues: Issue[] }) {
               aria-label="查看较早的月份"
               onClick={() => setMonthIndex(monthIndex + 1)}
               disabled={monthIndex === months.length - 1}
-              className="grid size-11 place-items-center rounded-lg hover:bg-muted disabled:opacity-30"
+              className="grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30"
             >
               <ChevronLeft size={19} aria-hidden="true" />
             </button>
@@ -157,7 +157,7 @@ export function DailyCalendar({ issues }: { issues: Issue[] }) {
               aria-label="查看较新的月份"
               onClick={() => setMonthIndex(monthIndex - 1)}
               disabled={monthIndex === 0}
-              className="grid size-11 place-items-center rounded-lg hover:bg-muted disabled:opacity-30"
+              className="grid size-9 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-30"
             >
               <ChevronRight size={19} aria-hidden="true" />
             </button>
