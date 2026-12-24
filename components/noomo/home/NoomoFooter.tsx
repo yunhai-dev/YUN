@@ -58,20 +58,11 @@ export const NoomoFooter: React.FC = () => {
     >
       <div />
       <div className="stagger-item opacity-0 flex flex-col items-center">
-        <p className="xs:text-sans-16 xs:max-w-261 lg:max-w-520 lg:text-sans-26 mt-10 text-white text-center">
-          有些代码后来成了工具
-          <br />
-          有些问题过几个月还会遇到
-          <br />
-          我就把解法留在这里
-        </p>
-        <div className="mb-30 mt-30 relative xs:h-100 lg:h-130 w-full flex items-center justify-center">
-          <span className="absolute blur-lg xs:text-serif-66 lg:text-serif-145 text-white/70 select-none tracking-widest">
+        <div className="mb-30 relative flex w-full items-center justify-center whitespace-nowrap font-serif text-[clamp(4rem,12vw,10rem)] leading-none tracking-widest">
+          <span aria-hidden="true" className="absolute select-none text-white/70 blur-lg">
             云云亦海
           </span>
-          <span className="relative xs:text-serif-66 lg:text-serif-145 text-white select-none tracking-widest">
-            云云亦海
-          </span>
+          <span className="relative select-none text-white">云云亦海</span>
         </div>
         <a
           onMouseEnter={() => noomoStore.setCursorHover(true)}
