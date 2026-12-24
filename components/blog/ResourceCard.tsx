@@ -17,7 +17,6 @@ export interface BlogResourceSummary {
 
 interface ResourceCardProps {
   post: BlogResourceSummary;
-  href?: string;
   featured?: boolean;
   className?: string;
   accentIndex?: number;
@@ -36,7 +35,6 @@ function cleanExcerpt(raw?: string): string {
 
 export function ResourceCard({
   post,
-  href = `/blog/${post.slug}`,
   featured = false,
   className,
   accentIndex = 0,
@@ -58,7 +56,7 @@ export function ResourceCard({
 
   return (
     <Link
-      href={href}
+      href={`/blog/${post.slug}`}
       className={cn(
         "group paper-card relative flex flex-col overflow-hidden",
         featured ? "md:min-h-[300px]" : "min-h-[220px]",

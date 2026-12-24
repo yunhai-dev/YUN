@@ -18,7 +18,6 @@ export interface SiteMenuLink {
 export const siteMenuPrimaryItems: SiteMenuLink[] = [
   { href: "/", label: "Home", zh: "首页" },
   { href: "/blog/", label: "Blog", zh: "博客" },
-  { href: "/daily", label: "Tech Digest", zh: "科技早报" },
   { href: "/docs/", label: "Docs", zh: "文档" },
   { href: "/tools/", label: "Tools", zh: "工具" },
   { href: "/media/", label: "Media", zh: "音乐" },
