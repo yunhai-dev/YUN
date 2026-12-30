@@ -41,6 +41,7 @@ const STYLE_OPTIONS: Array<{ id: VisualizerMode; label: string }> = [
   { id: "claddagh", label: "Claddagh" },
   { id: "classic", label: "Luminous" },
   { id: "nebbia", label: "雾笺" },
+  { id: "miro", label: "米偌" },
   { id: "fume", label: "浮名" },
   { id: "hanabi", label: "花火" },
   { id: "lumiere", label: "绘光" },
@@ -68,6 +69,19 @@ const FPS_CAP_OPTIONS: Array<{ value: PlayerFpsCap; label: string }> = [
   { value: 60, label: "60 fps" },
   { value: 30, label: "30 fps" },
 ];
+
+const NEBBIA_BEHIND_LABELS: Record<NebbiaBehind, string> = {
+  night: "细雨都市",
+  snowNight: "雪夜街道",
+  aquarium: "水族箱",
+  backdrop: "共用背景",
+};
+
+const NEBBIA_GLASS_LABELS: Record<NebbiaGlass, string> = {
+  rain: "雨窗",
+  dew: "凝露",
+  snow: "融雪",
+};
 
 const optionGrid = "grid grid-cols-3 gap-0.5 rounded-lg border border-white/10 bg-white/5 p-0.5";
 const focusOutline =
@@ -251,6 +265,38 @@ export const PlayerSettingsPanel = ({
     : undefined;
   const modOverrides = useModSettingOverrides(activeMod?.modeId ?? "");
   const modValues = activeMod ? resolveModSettingValues(activeMod.settings, modOverrides) : null;
+  const styleOverrides = useStyleTuningOverrides(mode);
+  const nebbiaBehind = NEBBIA_BEHIND.includes(styleOverrides.behind as NebbiaBehind)
+    ? (styleOverrides.behind as NebbiaBehind)
+    : DEFAULT_NEBBIA_TUNING.behind;
+  const nebbiaGlass = NEBBIA_GLASS.includes(styleOverrides.glass as NebbiaGlass)
+    ? (styleOverrides.glass as NebbiaGlass)
+    : DEFAULT_NEBBIA_TUNING.glass;
+  const nebbiaDirectWrite =
+    typeof styleOverrides.directWrite === "boolean"
+      ? styleOverrides.directWrite
+      : DEFAULT_NEBBIA_TUNING.directWrite;
+  const miroSnowNight =
+    typeof styleOverrides.snowNight === "boolean"
+      ? styleOverrides.snowNight
+      : DEFAULT_MIRO_TUNING.snowNight;
+  const miroSwapTranslation =
+    typeof styleOverrides.swapTranslation === "boolean"
+      ? styleOverrides.swapTranslation
+      : DEFAULT_MIRO_TUNING.swapTranslation;
+  const miroTransparent =
+    typeof styleOverrides.transparent === "boolean"
+      ? styleOverrides.transparent
+      : DEFAULT_MIRO_TUNING.transparent;
+  const miroKeywordColors =
+    typeof styleOverrides.keywordColors === "boolean"
+      ? styleOverrides.keywordColors
+      : DEFAULT_MIRO_TUNING.keywordColors;
+  const miroThemeColorMix =
+    typeof styleOverrides.themeColorMix === "number" &&
+    Number.isFinite(styleOverrides.themeColorMix)
+      ? Math.min(1, Math.max(0, styleOverrides.themeColorMix))
+      : DEFAULT_MIRO_TUNING.themeColorMix;
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();

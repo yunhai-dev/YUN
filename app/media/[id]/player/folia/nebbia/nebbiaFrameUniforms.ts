@@ -1,5 +1,6 @@
 import { NEBBIA_FIXED } from "./nebbiaConstants";
 import type { NebbiaAquaUniforms, NebbiaUniforms } from "./nebbiaGlUtils";
+import { nebbiaDayMode } from "./nebbiaPalette";
 import type { NebbiaSpot } from "./nebbiaSpot";
 import type { NebbiaRain, NebbiaSceneryPart, NebbiaTuning } from "./types";
 
@@ -17,6 +18,12 @@ const SCENERY_BITS: Partial<Record<NebbiaSceneryPart, number>> = {
 /** 雨：下（16）、斜着落（32）。 */
 const RAIN_BITS: Record<NebbiaRain, number> = { slant: 16 | 32, straight: 16, off: 0 };
 
+/** 雪地光照滑杆（0..1）映射到这一主题下的实际亮度：深色 0..0.33，浅色 0.67..1。 */
+const snowLightForTheme = (strength: number, daylight: boolean) => {
+  const v = Math.min(1, Math.max(0, strength));
+  return daylight ? 0.67 + 0.33 * v : 0.33 * v;
+};
+
 export const nebbiaFrameUniforms = (
   t: NebbiaTuning,
   [sx, sy]: [number, number],
@@ -25,10 +32,12 @@ export const nebbiaFrameUniforms = (
   H: number,
   time: number,
   aqua: NebbiaAquaUniforms | null = null,
+  daylight = false,
 ): NebbiaUniforms => {
   const asp = W / H;
   const srcY = aqua ? -0.04 : 0.595;
   return {
+    directWrite: t.directWrite,
     time,
     mist: t.mist,
     edge: NEBBIA_FIXED.edge,
@@ -45,8 +54,11 @@ export const nebbiaFrameUniforms = (
     spotI: t.scenery.includes("spot") ? spot.i * t.spot : 0,
     scenery: t.scenery.reduce(
       (bits, part) => bits | (SCENERY_BITS[part] ?? 0),
-      t.glass === "snow" && !aqua ? 0 : RAIN_BITS[t.rain],
+      (t.behind === "snowNight" || t.glass === "snow") && !aqua ? 0 : RAIN_BITS[t.rain],
     ),
+    snowNight: !aqua && t.behind === "snowNight" ? 1 : 0,
+    day: !aqua && nebbiaDayMode(t.behind, daylight) !== "none" ? 1 : 0,
+    snowLight: snowLightForTheme(t.snowGroundLight, daylight),
     dewGlint: t.dewGlint,
     aqua,
   };

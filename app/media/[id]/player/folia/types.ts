@@ -26,6 +26,8 @@ export interface Word {
 
 export interface Line {
   words: Word[];
+  /** Parser supplied placeholder word timings for a line without an explicit word timeline. */
+  estimatedWordTiming?: boolean;
   startTime: number;
   endTime: number;
   fullText: string;

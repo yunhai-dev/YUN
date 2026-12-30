@@ -3,7 +3,15 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import VisualizerNebbia from "./nebbia/VisualizerNebbia";
 import { resolveLineIndex } from "./lineIndex";
-import { DEFAULT_NEBBIA_TUNING } from "./nebbia/types";
+import {
+  DEFAULT_NEBBIA_TUNING,
+  NEBBIA_BEHIND,
+  NEBBIA_GLASS,
+  type NebbiaBehind,
+  type NebbiaGlass,
+  type NebbiaTuning,
+} from "./nebbia/types";
+import { useStyleTuningOverrides } from "./styleTuning";
 import type { Line, LyricRenderScale, Theme } from "./types";
 import { useAudioSignals } from "./use-audio-signals";
 
@@ -30,15 +38,28 @@ export const FoliaNebbia = ({
   renderScale = 1,
 }: FoliaNebbiaProps) => {
   const { currentTime, audioBands } = useAudioSignals(audioRef);
+  const overrides = useStyleTuningOverrides("nebbia");
   const [lineIndex, setLineIndex] = useState(0);
   const lineIndexRef = useRef(0);
-  const nebbiaTuning = useMemo(
-    () => ({
+  const nebbiaTuning = useMemo<NebbiaTuning>(() => {
+    const behind = NEBBIA_BEHIND.includes(overrides.behind as NebbiaBehind)
+      ? (overrides.behind as NebbiaBehind)
+      : DEFAULT_NEBBIA_TUNING.behind;
+    const glass = NEBBIA_GLASS.includes(overrides.glass as NebbiaGlass)
+      ? (overrides.glass as NebbiaGlass)
+      : DEFAULT_NEBBIA_TUNING.glass;
+    const directWrite =
+      typeof overrides.directWrite === "boolean"
+        ? overrides.directWrite
+        : DEFAULT_NEBBIA_TUNING.directWrite;
+    return {
       ...DEFAULT_NEBBIA_TUNING,
+      behind,
+      glass,
+      directWrite,
       render: { ...DEFAULT_NEBBIA_TUNING.render, scale: renderScale },
-    }),
-    [renderScale],
-  );
+    };
+  }, [overrides, renderScale]);
 
   useEffect(() => {
     lineIndexRef.current = 0;

@@ -1,9 +1,10 @@
 import type { Theme } from "../types";
 import { parseColorChannels } from "../colorMix";
+import type { NebbiaBehind } from "./types";
 
 // src/components/visualizer/nebbia/nebbiaPalette.ts
-// 主题 → 窗外的夜景配色：天色两档（主题背景压成夜里的深色），三个灯光色（强调色打头，是聚光灯和霓虹的颜色；
-// 另外两个取主题里够鲜艳的颜色，不够就把强调色转色相补上）。都是 0..1 的 RGB。
+// 主题 → 窗外街景配色：天色两档（默认压成夜里的深色；浅色主题的白天，细雨都市用阴天的灰、风雪街道用亮的天光），
+// 三个灯光色（强调色打头，是聚光灯和霓虹的颜色；另外两个取主题里够鲜艳的颜色，不够就把强调色转色相补上）。都是 0..1 的 RGB。
 
 type Rgb = [number, number, number];
 export interface NebbiaPalette {

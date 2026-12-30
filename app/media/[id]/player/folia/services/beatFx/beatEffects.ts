@@ -6,6 +6,7 @@ export const BEAT_EFFECT_IDS = {
   latentPulse: "latent.pulse",
   temperaInkFlash: "tempera.inkFlash",
   nebbiaDrizzleRide: "nebbia.drizzleRide",
+  nebbiaSnowRide: "nebbia.snowRide",
   nebbiaAquaBeat: "nebbia.aquaBeat",
   hanabiBeatBursts: "hanabi.beatBursts",
   hanabiBeatPulse: "hanabi.beatPulse",

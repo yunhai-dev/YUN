@@ -13,7 +13,7 @@ import {
 } from "../utils/lyricRenderQuality";
 import { useVisualizerRuntime } from "../runtime";
 import { NebbiaRuntime } from "./createNebbiaRuntime";
-import { DEFAULT_NEBBIA_TUNING, type NebbiaTuning } from "./types";
+import { DEFAULT_NEBBIA_TUNING, nebbiaRenderTuning, type NebbiaTuning } from "./types";
 
 // src/components/visualizer/nebbia/VisualizerNebbia.tsx
 // 雾笺的 React 外壳：运行时建一次，换歌、tuning、主题、暂停都就地推给它。
@@ -53,8 +53,9 @@ const VisualizerNebbia: React.FC<Props> = (props) => {
     songTitle,
     songArtist,
     isDaylight = false,
-    nebbiaTuning = DEFAULT_NEBBIA_TUNING,
+    nebbiaTuning: saved = DEFAULT_NEBBIA_TUNING,
   } = props;
+  const nebbiaTuning = useMemo(() => nebbiaRenderTuning(saved), [saved]);
   const hostRef = useRef<HTMLDivElement>(null);
   const runtimeRef = useRef<NebbiaRuntime | null>(null);
   const [failed, setFailed] = useState(false);
@@ -68,8 +69,18 @@ const VisualizerNebbia: React.FC<Props> = (props) => {
   const renderScale = renderQuality.scale;
   const seeThrough = nebbiaTuning.behind === "backdrop";
   // 透出后面时（播放页透明）窗外不画，但选了水族箱时水珠里折射的还是水族箱（水母照样游，车不颠）；选了共用背景就折射街景
-  const scene = nebbiaTuning.behind === "aquarium" ? "aquarium" : "night";
+  const scene =
+    nebbiaTuning.behind === "aquarium"
+      ? "aquarium"
+      : nebbiaTuning.behind === "snowNight"
+        ? "snowNight"
+        : "night";
   const glass = nebbiaTuning.glass;
+  // 共用背景在 WebGL 画布之外，只模糊下层，透明输出不铺底色。
+  const backdropFilter =
+    nebbiaTuning.directWrite && seeThrough && nebbiaTuning.behind === "backdrop"
+      ? `blur(${nebbiaTuning.mist * 2.4}vmin)`
+      : undefined;
 
   // The player hands over the current song directly; there is no lag across a track switch.
   const committedLines = lines.length === 0 ? EMPTY_LINES : lines;
@@ -198,7 +209,10 @@ const VisualizerNebbia: React.FC<Props> = (props) => {
     >
       <div
         className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
-        style={{ background: seeThrough ? undefined : "#05070a" }}
+        style={{
+          ...(backdropFilter ? { backdropFilter } : {}),
+          background: seeThrough ? undefined : "#05070a",
+        }}
       >
         <div ref={hostRef} className="absolute inset-0" aria-hidden="true" />
         {failed && (

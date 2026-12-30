@@ -55,6 +55,8 @@ export const pushMonetPortraitLayer = (
   key: string,
   handoffAt?: number,
 ): MonetPortraitLayer[] => {
+  // Entering Monet partway through a paused blend must not freeze the only image at zero opacity.
+  if (!layers.length) return [{ key, src }];
   if (monetPortraitTargetSource(layers) === src) {
     return layers;
   }
@@ -66,9 +68,14 @@ export const pushMonetPortraitLayer = (
     ...layers,
     handoffAt === undefined ? { key, src } : { key, src, handoffFrom: handoffAt },
   ];
-  return next.length > MONET_PORTRAIT_MAX_LAYERS
-    ? next.slice(next.length - MONET_PORTRAIT_MAX_LAYERS)
-    : next;
+  if (next.length <= MONET_PORTRAIT_MAX_LAYERS) return next;
+  // Several blends can be cancelled before any fade ends. Evict a retiring cover first so
+  // another cancellation can still return to the song that is actually playing.
+  const evict = Math.max(
+    1,
+    next.findIndex((layer) => layer.leaving),
+  );
+  return next.filter((_, index) => index !== evict);
 };
 
 /**
@@ -98,9 +105,11 @@ export const endMonetPortraitHandoff = (
 ): MonetPortraitLayer[] => {
   const handoffIndex = layers.findIndex((layer) => layer.handoffFrom !== undefined);
   if (handoffIndex < 0) return layers;
+  // An older occurrence of the incoming cover can still be visible below the outgoing song.
   const wentBack =
     Boolean(src) &&
-    layers.slice(0, handoffIndex).some((layer) => layer.src === src && !layer.leaving);
+    layers[handoffIndex].src !== src &&
+    monetPortraitTargetSource(layers.slice(0, handoffIndex)) === src;
   return layers.map((layer) => {
     if (layer.handoffFrom === undefined) return layer;
     return wentBack
@@ -109,8 +118,14 @@ export const endMonetPortraitHandoff = (
   });
 };
 
-/** The stack once the covers going back out have faded away. */
+export const monetPortraitLeavingKey = (layers: MonetPortraitLayer[]) =>
+  layers.filter((layer) => layer.leaving).at(-1)?.key;
+
+/** A second cancellation needs a full fade of its own before both covers can be retired. */
 export const dropLeavingMonetPortraitLayers = (
   layers: MonetPortraitLayer[],
+  key = monetPortraitLeavingKey(layers),
 ): MonetPortraitLayer[] =>
-  layers.some((layer) => layer.leaving) ? layers.filter((layer) => !layer.leaving) : layers;
+  key && key === monetPortraitLeavingKey(layers)
+    ? layers.filter((layer) => !layer.leaving)
+    : layers;

@@ -79,6 +79,17 @@
   2. [x] Remove verified dead code and fix measurable overhead
   3. [x] Verify affected routes and record remaining findings
 
+## Folia 0.8.6 visual effects (non-handwriting) port
+
+- Status: completed; browser/GPU smoke not run
+- Detailed plan: [docs/plan/folia-0.8.6-visual-effects.md](./plan/folia-0.8.6-visual-effects.md)
+- Phases:
+  1. [x] Shared types/helpers and Nebbia tuning/beat IDs
+  2. [x] Miro style (no stroke service) + registration
+  3. [x] Nebbia 0.8.6 updates trimmed of font-stroke paths
+  4. [x] Monet portrait loader fix
+  5. [x] Verification (format, lint, typecheck, build)
+
 ## SEO remediation
 
 - Status: completed. Browser and deployed-site checks remain unverified.

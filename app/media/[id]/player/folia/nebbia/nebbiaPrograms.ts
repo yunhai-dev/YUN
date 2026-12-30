@@ -94,7 +94,8 @@ export class NebbiaProgramBuild {
         scene === "night" ? startProgram(gl, vs, frag(NEBBIA_BLD_FILL_FS), { aPos: 0 }) : null,
       noise: startProgram(gl, vs, frag(NEBBIA_NOISE_FS), { aPos: 0 }),
       flake:
-        glass === "snow"
+        // 雪夜街道窗外的落雪和融雪玻璃上贴窗的雪都在雪花程序里画
+        scene === "snowNight" || glass === "snow"
           ? startProgram(
               gl,
               compileShader(gl, gl.VERTEX_SHADER, NEBBIA_FLAKE_VS),

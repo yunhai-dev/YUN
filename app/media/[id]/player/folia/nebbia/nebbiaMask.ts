@@ -60,6 +60,7 @@ export class NebbiaMask {
       this.wetAt = now;
     }
     const ink: InkContext = {
+      directWrite: tuning.directWrite,
       ctx,
       motion,
       strokeWidth: tuning.strokeWidth,
@@ -85,6 +86,7 @@ export class NebbiaMask {
       if (T >= line.t - 0.5) this.drawLine(ink, line, i, T, tuning);
     });
     this.breath.end();
+    if (tuning.directWrite) return;
     hits.draw(ctx, motion, T, tuning.refog, NEBBIA_FIXED.beadHold, rainSize);
     this.drawTrails(motion, now, tuning);
   }

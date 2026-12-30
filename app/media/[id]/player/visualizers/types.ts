@@ -10,6 +10,7 @@ export const BUILTIN_VISUALIZER_MODES = [
   "claddagh",
   "classic",
   "nebbia",
+  "miro",
   "fume",
   "hanabi",
   "lumiere",

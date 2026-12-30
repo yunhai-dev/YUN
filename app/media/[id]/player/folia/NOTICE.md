@@ -3,7 +3,9 @@
 The code in this directory is vendored from **Folia**:
 
 - Project: Folia (https://github.com/chthollyphile/folia-major)
-- Version: 0.8.4
+- Version: 0.8.4 (selected visualizer updates from 0.8.5/0.8.6 are ported below;
+  the font-stroke handwriting service `services/fontStrokes`, `services/analysis/strokesWgsl`,
+  its Dexie cache and the per-style handwriting toggles are not vendored)
 - License: GNU Affero General Public License v3.0 (see `LICENSE` in this directory)
 - Modifications: removed application shell, settings panels, i18n and song-transition UI;
   rewrote import paths; replaced missing app-level services with neutral stubs
@@ -60,6 +62,12 @@ The code in this directory is vendored from **Folia**:
   `hanabi/text/` → `hanabi/textLayers/` (with `layout.ts` → `textLayout.ts`) and
   `lumiere/text/` → `lumiere/textLayers/`; the Machi scene `layout.ts` files became
   `sceneLayout.ts` for the same reason.
+  From 0.8.5/0.8.6 the non-handwriting visual effects are ported: `miro/*` (new lyric style,
+  hosted by `FoliaMiro.tsx`; per-character reveal replaces the font-stroke handwriting path),
+  Nebbia's direct write (`directWrite`), snow-night street scene (`behind: "snowNight"`), day/night
+  street palette, snow ground/ride fallback (`nebbiaSnowRide.ts`), and Monet's portrait loader
+  retry/cancel fix (`monet/monetPortraitLoader.ts`). The local `folia/styleTuning.ts` store and
+  `PlayerSettingsPanel` controls expose the new Nebbia/Miro options.
   `services/lucideIconResolver.ts` is implemented locally against a closed 37-icon vocabulary,
   using static deep imports of `lucide-react` icon modules.
   Additional neutral stubs: `services/analysis/{drumHits,vocalEnvelope}`,

@@ -176,7 +176,7 @@ const density = (sh: ReturnType<typeof shape>, blur: number): Uint8ClampedArray 
     x.moveTo(0, 0);
     x.lineTo(a.len * R, 0);
     x.stroke();
-    x.strokeStyle = "rgba(255,255,255,0.42)";
+    x.strokeStyle = "rgba(215,215,215,0.42)";
     x.lineWidth = a.w * R * 0.75;
     for (const b of a.branches)
       for (const s of [-1, 1]) {

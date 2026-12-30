@@ -47,6 +47,7 @@ const FoliaCappella = lazy(() => import("../folia/FoliaCappella"));
 const FoliaCladdagh = lazy(() => import("../folia/FoliaCladdagh"));
 const FoliaClassic = lazy(() => import("../folia/FoliaClassic"));
 const FoliaNebbia = lazy(() => import("../folia/FoliaNebbia"));
+const FoliaMiro = lazy(() => import("../folia/FoliaMiro"));
 const FoliaFume = lazy(() => import("../folia/FoliaFume"));
 const FoliaHanabi = lazy(() => import("../folia/FoliaHanabi"));
 const FoliaLumiere = lazy(() => import("../folia/FoliaLumiere"));
@@ -81,6 +82,7 @@ export const MODE_LABELS: Record<BuiltinVisualizerMode, string> = {
   claddagh: "Claddagh",
   classic: "Luminous",
   nebbia: "雾笺",
+  miro: "米偌",
   fume: "浮名",
   hanabi: "花火",
   lumiere: "绘光",
@@ -280,6 +282,15 @@ export const VisualizerStage = memo(
                 songTitle={title}
                 songArtist={author}
                 isPlaying={effectiveIsPlaying}
+                renderScale={renderScale}
+              />
+            ) : mode === "miro" ? (
+              <FoliaMiro
+                audioRef={audioRef}
+                lines={foliaLines}
+                theme={foliaTheme}
+                songTitle={title}
+                songArtist={author}
                 renderScale={renderScale}
               />
             ) : mode === "fume" ? (

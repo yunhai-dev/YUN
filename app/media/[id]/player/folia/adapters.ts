@@ -76,15 +76,23 @@ export const toFoliaLines = (lyrics: LyricLine[], duration = 0): Line[] => {
     if (duration > startTime) endTime = Math.min(endTime, duration);
 
     let words: Word[];
+    let estimatedWordTiming: boolean | undefined;
     if (source.words && source.words.length > 0) {
       const timings = buildWordTimings(source.words, startTime, endTime, nextLineStart);
       words = timings.words;
       endTime = timings.endTime;
     } else {
       words = buildTimedWords(text, startTime, endTime);
+      estimatedWordTiming = true;
     }
 
-    const line = { words, startTime, endTime, fullText: text };
+    const line = {
+      words,
+      startTime,
+      endTime,
+      fullText: text,
+      ...(estimatedWordTiming ? { estimatedWordTiming: true } : {}),
+    };
     lines.push({ ...line, renderHints: buildLineRenderHints(line) });
   }
 
