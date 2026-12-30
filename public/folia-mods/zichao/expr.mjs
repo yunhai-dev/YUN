@@ -402,6 +402,7 @@ export class ExpressionRuntime {
             acos: (value) => Math.acos(Math.min(1, Math.max(-1, value))),
             atan: Math.atan,
             atan2: Math.atan2,
+            pi: Math.PI,
             pow: Math.pow,
             mod: (a, b) => (b === 0 ? 0 : a - b * Math.floor(a / b)),
             step: (edge, value) => (value < edge ? 0 : 1),
