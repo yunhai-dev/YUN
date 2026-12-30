@@ -71,6 +71,12 @@ export class NebbiaMask {
       ice: this.ice ? { out: this.ice, k: this.H / 1000, H: this.H } : null,
     };
     laid.forEach((line, i) => {
+      if (tuning.directWrite) {
+        if (T < line.t - 0.5) return;
+        const opacity = (1 - smooth(clamp((T - line.fogAt) / tuning.refog))) * yieldFactor(line, T);
+        if (opacity > 0.002) for (const c of line.chars) drawChar(ink, c, T, opacity, 0);
+        return;
+      }
       if (line.breathAt < Infinity)
         this.breath.drawLine(line, i, T, line.breathAt, line.breathUntil, line.breathDur, true);
       if (line.appearBreathAt < Infinity)

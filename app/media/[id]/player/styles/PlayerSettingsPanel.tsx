@@ -18,6 +18,15 @@ import {
   useModSettingOverrides,
 } from "../folia/mods/modSettings";
 import type { ModManifestEntry, ModSettingField, ModSettingValue } from "../folia/mods/types";
+import {
+  DEFAULT_NEBBIA_TUNING,
+  NEBBIA_BEHIND,
+  NEBBIA_GLASS,
+  type NebbiaBehind,
+  type NebbiaGlass,
+} from "../folia/nebbia/types";
+import { DEFAULT_MIRO_TUNING } from "../folia/miro/tuning";
+import { resetStyleTuning, setStyleTuning, useStyleTuningOverrides } from "../folia/styleTuning";
 import type { VisualizerMode } from "../visualizers/types";
 
 interface PlayerSettingsPanelProps {
@@ -372,6 +381,127 @@ export const PlayerSettingsPanel = ({
                 恢复默认
               </button>
             </details>
+          </SettingsSection>
+        )}
+
+        {(mode === "nebbia" || mode === "miro") && (
+          <SettingsSection title={`样式参数 · ${mode === "nebbia" ? "雾笺" : "米偌"}`}>
+            {mode === "nebbia" ? (
+              <>
+                <SettingRow label="窗外" description="雾笺自绘的街景，或透出播放器背景">
+                  <select
+                    value={nebbiaBehind}
+                    onChange={(event) => setStyleTuning("nebbia", { behind: event.target.value })}
+                    aria-label="窗外场景"
+                    className={modInputClass}
+                    style={{ width: "auto" }}
+                  >
+                    {NEBBIA_BEHIND.map((behind) => (
+                      <option key={behind} value={behind}>
+                        {NEBBIA_BEHIND_LABELS[behind]}
+                      </option>
+                    ))}
+                  </select>
+                </SettingRow>
+                <SettingRow label="玻璃" description="雾前玻璃上的水或雪">
+                  <select
+                    value={nebbiaGlass}
+                    onChange={(event) => setStyleTuning("nebbia", { glass: event.target.value })}
+                    aria-label="玻璃效果"
+                    className={modInputClass}
+                    style={{ width: "auto" }}
+                  >
+                    {NEBBIA_GLASS.map((glass) => (
+                      <option key={glass} value={glass}>
+                        {NEBBIA_GLASS_LABELS[glass]}
+                      </option>
+                    ))}
+                  </select>
+                </SettingRow>
+                <SettingRow label="直接手写" description="歌词直接写在玻璃上，不显示擦痕和水滴">
+                  <Toggle
+                    active={nebbiaDirectWrite}
+                    label="直接手写"
+                    onToggle={() => setStyleTuning("nebbia", { directWrite: !nebbiaDirectWrite })}
+                  />
+                </SettingRow>
+              </>
+            ) : (
+              <>
+                <SettingRow
+                  label="雪夜街道"
+                  description="用轻量街景和飘雪替换纸面（与背景透明互斥）"
+                >
+                  <Toggle
+                    active={miroSnowNight}
+                    label="雪夜街道"
+                    onToggle={() => {
+                      const next = !miroSnowNight;
+                      setStyleTuning("miro", {
+                        snowNight: next,
+                        ...(next ? { transparent: false } : {}),
+                      });
+                    }}
+                  />
+                </SettingRow>
+                <SettingRow label="主歌词与译文互换" description="译文写在主行，原文显示在下方">
+                  <Toggle
+                    active={miroSwapTranslation}
+                    label="主歌词与译文互换"
+                    onToggle={() =>
+                      setStyleTuning("miro", { swapTranslation: !miroSwapTranslation })
+                    }
+                  />
+                </SettingRow>
+                <SettingRow label="背景透明" description="隐藏纸面和波纹，显示所选背景">
+                  <Toggle
+                    active={miroTransparent}
+                    label="背景透明"
+                    onToggle={() => {
+                      const next = !miroTransparent;
+                      setStyleTuning("miro", {
+                        transparent: next,
+                        ...(next ? { snowNight: false } : {}),
+                      });
+                    }}
+                  />
+                </SettingRow>
+                <SettingRow label="关键字着色" description="按主题词色给歌词上色">
+                  <Toggle
+                    active={miroKeywordColors}
+                    label="关键字着色"
+                    onToggle={() => setStyleTuning("miro", { keywordColors: !miroKeywordColors })}
+                  />
+                </SettingRow>
+                <div className="grid gap-1">
+                  <div className="flex items-center justify-between gap-2 text-[11px] leading-4">
+                    <span className="text-white/55">主题色占比</span>
+                    <span className="tabular-nums text-white/75">
+                      {Math.round(miroThemeColorMix * 100)}%
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={miroThemeColorMix}
+                    onChange={(event) =>
+                      setStyleTuning("miro", { themeColorMix: Number(event.target.value) })
+                    }
+                    aria-label="主题色占比"
+                    className="h-5 w-full cursor-pointer accent-violet-300"
+                  />
+                </div>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={() => resetStyleTuning(mode)}
+              className="rounded-md border border-white/10 px-2 py-1 text-[11px] text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              恢复默认
+            </button>
           </SettingsSection>
         )}
 

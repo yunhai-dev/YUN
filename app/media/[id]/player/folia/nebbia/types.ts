@@ -208,6 +208,10 @@ export const DEFAULT_NEBBIA_TUNING: NebbiaTuning = {
   snowGroundLight: 0.55,
 };
 
+/** 雾笺直接手写时覆盖雾窗的出入场和玻璃，关掉时恢复原来的组合。 */
+export const nebbiaRenderTuning = (tuning: NebbiaTuning): NebbiaTuning =>
+  tuning.directWrite ? { ...tuning, appear: ["write"], fade: ["fog"], glass: "rain" } : tuning;
+
 /** 运行时（createNebbiaRuntime.ts）的歌：歌词、随机种子，片尾写的曲名和歌手。 */
 export interface NebbiaSong {
   lines: Line[];

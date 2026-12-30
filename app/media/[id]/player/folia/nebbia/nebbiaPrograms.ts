@@ -91,7 +91,7 @@ export class NebbiaProgramBuild {
         { aCorner: 0, aSeg: 1, aParam: 2 },
       ),
       bldFill:
-        scene === "night" ? startProgram(gl, vs, frag(NEBBIA_BLD_FILL_FS), { aPos: 0 }) : null,
+        scene !== "aquarium" ? startProgram(gl, vs, frag(NEBBIA_BLD_FILL_FS), { aPos: 0 }) : null,
       noise: startProgram(gl, vs, frag(NEBBIA_NOISE_FS), { aPos: 0 }),
       flake:
         // 雪夜街道窗外的落雪和融雪玻璃上贴窗的雪都在雪花程序里画
